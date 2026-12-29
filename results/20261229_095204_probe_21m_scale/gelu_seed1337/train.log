@@ -1,0 +1,7 @@
+2026-12-29 09:52:35,160 | INFO | [gelu seed=1337] params=20946836 (raw=20946816, act=0, dummy=20) steps=123 tokens=1007616
+2026-12-29 09:52:35,683 | INFO | [gelu seed=1337] step=0 val_loss=9.10952 ppl=9040.99
+2026-12-29 09:52:40,712 | INFO | [gelu seed=1337] step=100/123 tokens=819200 train_loss=5.52054 lr=0.001 step_ms=50.073 tok/s=163601 peakMB=2229.6 wall=5.0s
+2026-12-29 09:52:41,915 | INFO | [gelu seed=1337] step=123/123 tokens=1007616 train_loss=4.04444 lr=0.000104 step_ms=52.086 tok/s=157279 peakMB=2229.6 wall=6.2s
+2026-12-29 09:52:42,472 | INFO | [gelu seed=1337] EVAL step=123 tokens=1007616 val_loss=4.00192 ppl=54.70 (554.4 ms)
+2026-12-29 09:52:42,474 | INFO | [gelu seed=1337] DONE final_val_loss=4.00192 tokens/s(wall)=148447 peakMB=2229.6 wall=6.8s
+2026-12-29 09:52:42,474 | INFO | [gelu seed=1337] Crunch final params: []

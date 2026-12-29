@@ -1,0 +1,8 @@
+2026-12-29 09:52:24,445 | INFO | Experiment directory: C:\Users\Andrew\Desktop\Andrew's AI research\results\20261229_095204_probe_21m_scale
+2026-12-29 09:52:24,445 | INFO | Environment: {"python": "3.12.0", "torch": "2.12.0.dev20260408+cu128", "cuda_available": true, "cuda": "12.8", "platform": "win32", "triton": "3.9.0", "gpu": "NVIDIA GeForce RTX 5060 Ti", "vram_gb": 15.9, "compute_capability": [12, 0]}
+2026-12-29 09:52:24,445 | INFO | Data: 24000000 train tokens, 2000000 val tokens, vocab=8192, tokenizer=byte-level BPE (tokenizers BPE + ByteLevel)
+2026-12-29 09:52:24,446 | INFO | === Starting run gelu_seed1337 ===
+2026-12-29 09:52:42,591 | INFO | === Finished run gelu_seed1337: val_loss=4.00192 ===
+2026-12-29 09:52:42,593 | INFO | === Starting run crunchrelu_v3_a0_b0_seed1337 ===
+2026-12-29 09:52:59,474 | INFO | === Finished run crunchrelu_v3_a0_b0_seed1337: val_loss=3.98743 ===
+2026-12-29 09:52:59,475 | INFO | All runs done. Summary: C:\Users\Andrew\Desktop\Andrew's AI research\results\20261229_095204_probe_21m_scale\run_summary.json
