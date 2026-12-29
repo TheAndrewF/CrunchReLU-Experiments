@@ -65,7 +65,9 @@ Conservative interpretation:
 - This is one controlled small-scale, three-seed setting without a clear
   efficiency advantage; it does not establish universal superiority.
 
-Canonical report: `results/20261228_131037_analysis_20m_3seed_canonical_final/`.
+Canonical report: `results/20261228_131037_analysis_20m_3seed_canonical_final/`
+(original pure-PyTorch V2/V3 run; a kernel-backed 3-seed rerun is reported
+below).
 
 ## Result summary at 100M tokens (`exp-100m`)
 
@@ -149,6 +151,46 @@ Conservative reading:
 
 Probe outputs: `results/20261229_141240_probe_21m_scale_pure_torch/` and
 `results/20261229_141126_probe_21m_scale_fused_kernel/`.
+
+### Kernel-backed 20M-token 3-seed rerun
+
+The full canonical 30-run 20M suite (10 activations × seeds 1337–1339,
+6.88M-param GPT) was rerun with the fused V2/V3 path enabled. The fixed V2/V3
+diagnostic ablations and all baseline/control activations use their existing
+implementations. The kernel-backed run matches the original 20M loss results
+within run-to-run variation and removes the V2/V3 step-time and memory penalty:
+
+| Activation | Path | Final val loss | Step ms (event) | Event tok/s | Peak MB |
+|---|---|---:|---:|---:|---:|
+| GELU | 20M original | 2.30551 | 23.03 | 355,851 | 1,369.5 |
+| GELU | 20M kernel run | 2.30549 | 21.96 | 373,128 | 1,369.5 |
+| ReLU² | 20M original | 2.25643 | 30.82 | 265,875 | 1,561.5 |
+| ReLU² | 20M kernel run | 2.25504 | 29.57 | 277,023 | 1,561.5 |
+| V2 (learned) | 20M original (pure PyTorch) | 2.30261 | 42.97 | 190,670 | 1,849.5 |
+| V2 (learned) | 20M kernel run | 2.30240 | **22.39** | **365,877** | **1,369.5** |
+| V3 (learned) | 20M original (pure PyTorch) | 2.24879 | 45.29 | 180,895 | 1,849.5 |
+| V3 (learned) | 20M kernel run | 2.25047 | **22.66** | **361,636** | **1,369.5** |
+
+Conservative reading:
+
+- The fused path is **1.92× faster per step for V2** (42.97 → 22.39 ms) and
+  **2.00× faster for V3** (45.29 → 22.66 ms), reaching GELU-level step time,
+  and peak memory falls by **480 MB** (1,849.5 → 1,369.5 MB, GELU-level).
+- **V2 statistically ties GELU** in the kernel-backed rerun: paired 95% CI for
+  V2 − GELU is `[-0.03389, +0.02769]` (includes zero). It remains worse than
+  ReLU² (`+0.04736 [+0.03159, +0.06313]`).
+- **V3 is lower than GELU** (`-0.05503 [-0.08854, -0.02152]`, excludes zero),
+  while **V3 − ReLU²** is `-0.00457 [-0.01604, +0.00690]`, which still includes
+  zero. V3 has the best mean but the 20M result versus ReLU² remains
+  inconclusive, matching the original run.
+- The kernel computes internally in fp32 and is not bitwise identical to the
+  pure-PyTorch bf16 path. The V3 mean loss moved by `+0.00168` and V2 by
+  `-0.00022` versus the original run; baseline GELU/ReLU² also shifted
+  slightly from run-to-run nondeterminism. This is not a quality claim.
+
+Run output: `results/20261229_141737_llm_20m_3seed_fused_kernel/`;
+canonical report:
+`results/20261229_145413_analysis_20m_3seed_fused_kernel_canonical/`.
 
 ## Reproducing
 

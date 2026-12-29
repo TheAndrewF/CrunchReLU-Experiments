@@ -1,0 +1,1532 @@
+{
+  "finished": "2026-12-29T14:54:05.217054",
+  "experiment_dir": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261229_141737_llm_20m_3seed_fused_kernel",
+  "run_config": {
+    "args": {
+      "activations": [
+        "gelu",
+        "silu",
+        "relu2",
+        "crunchrelu",
+        "crunchrelu_fixed",
+        "crunchrelu_v1_scaled",
+        "crunchrelu_v2",
+        "crunchrelu_v2_fixed",
+        "crunchrelu_v3",
+        "crunchrelu_v3_fixed"
+      ],
+      "seeds": [
+        1337,
+        1338,
+        1339
+      ],
+      "run_label": "llm_20m_3seed_fused_kernel",
+      "data_dir": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\data\\tinystories_bpe8k",
+      "results_dir": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results",
+      "max_tokens": 20000000,
+      "batch_size": 32,
+      "block_size": 256,
+      "n_layer": 6,
+      "n_head": 4,
+      "n_embd": 256,
+      "d_ff": 1024,
+      "lr": 0.001,
+      "min_lr_ratio": 0.1,
+      "warmup_steps": 100,
+      "weight_decay": 0.1,
+      "beta1": 0.9,
+      "beta2": 0.95,
+      "grad_clip": 1.0,
+      "eval_interval": 250,
+      "eval_batches": 32,
+      "val_batch_size": 32,
+      "log_interval": 100,
+      "crunch_init_a": null,
+      "crunch_init_b": null,
+      "amp_dtype": "bfloat16",
+      "compile": false,
+      "no_cuda_kernel": false,
+      "no_match_parameters": false,
+      "dry_run": false
+    },
+    "data_manifest": {
+      "created_utc": "2026-12-28T13:26:11.841541+00:00",
+      "dataset": "roneneldan/TinyStories",
+      "splits": {
+        "train": "train",
+        "validation": "validation"
+      },
+      "seed": 1337,
+      "streaming_shuffle": true,
+      "shuffle_buffer_size": 10000,
+      "tokenizer": {
+        "type": "byte-level BPE (tokenizers BPE + ByteLevel)",
+        "vocab_size": 8192,
+        "eos_token": "<|endoftext|>",
+        "eos_id": 0,
+        "training_stories": 20000,
+        "file": "tokenizer.json",
+        "sha256": "60f122523e3c8c92275a5c452fc805af15c9b099e8bee61dbce2d387a5ae3bcf"
+      },
+      "train": {
+        "file": "train.bin",
+        "dtype": "uint16",
+        "tokens": 24000000,
+        "stories": 109568,
+        "sha256": "254f9009fd6da6f977e35bf9dd1c7fbfc957e514f50a1990e14b90430f6c3564"
+      },
+      "validation": {
+        "file": "val.bin",
+        "dtype": "uint16",
+        "tokens": 2000000,
+        "stories": 10240,
+        "sha256": "ce2336e21a83032052b4773d584fcbd6e5b752f89dc3d9038f95019bf7afa52a"
+      }
+    },
+    "environment": {
+      "python": "3.12.0",
+      "torch": "2.12.0.dev20260408+cu128",
+      "cuda_available": true,
+      "cuda": "12.8",
+      "platform": "win32",
+      "triton": "3.9.0",
+      "gpu": "NVIDIA GeForce RTX 5060 Ti",
+      "vram_gb": 15.9,
+      "compute_capability": [
+        12,
+        0
+      ]
+    },
+    "created": "2026-12-29T14:17:42.368338"
+  },
+  "runs": [
+    {
+      "subdir": "gelu_seed1337",
+      "status": "completed",
+      "activation": "gelu",
+      "seed": 1337,
+      "summary_path": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261229_141737_llm_20m_3seed_fused_kernel\\gelu_seed1337\\summary.json",
+      "final_val_loss": 2.304539877921343,
+      "training": {
+        "steps": 2442,
+        "tokens_requested": 20000000,
+        "tokens_seen": 20004864,
+        "total_wall_s": 56.37713090000034,
+        "wall_tokens_per_sec": 354840.05093277775,
+        "peak_mem_allocated_mb": 1369.4990234375,
+        "peak_mem_reserved_mb": 1612.0,
+        "final_train_loss_interval": 2.2297877357119607,
+        "final_grad_norm_interval": 0.8374919564951033
+      },
+      "parameter_counts": {
+        "raw": 6884608,
+        "activation": 0,
+        "param_match_dummy": 12,
+        "total": 6884620,
+        "trainable": 6884620,
+        "matched_target": 6884620
+      },
+      "crunch_final_params": []
+    },
+    {
+      "subdir": "gelu_seed1338",
+      "status": "completed",
+      "activation": "gelu",
+      "seed": 1338,
+      "summary_path": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261229_141737_llm_20m_3seed_fused_kernel\\gelu_seed1338\\summary.json",
+      "final_val_loss": 2.3079689256846905,
+      "training": {
+        "steps": 2442,
+        "tokens_requested": 20000000,
+        "tokens_seen": 20004864,
+        "total_wall_s": 56.362305200000264,
+        "wall_tokens_per_sec": 354933.38906230376,
+        "peak_mem_allocated_mb": 1369.4990234375,
+        "peak_mem_reserved_mb": 1648.0,
+        "final_train_loss_interval": 2.2219725847244263,
+        "final_grad_norm_interval": 0.8481984110105605
+      },
+      "parameter_counts": {
+        "raw": 6884608,
+        "activation": 0,
+        "param_match_dummy": 12,
+        "total": 6884620,
+        "trainable": 6884620,
+        "matched_target": 6884620
+      },
+      "crunch_final_params": []
+    },
+    {
+      "subdir": "gelu_seed1339",
+      "status": "completed",
+      "activation": "gelu",
+      "seed": 1339,
+      "summary_path": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261229_141737_llm_20m_3seed_fused_kernel\\gelu_seed1339\\summary.json",
+      "final_val_loss": 2.303975958377123,
+      "training": {
+        "steps": 2442,
+        "tokens_requested": 20000000,
+        "tokens_seen": 20004864,
+        "total_wall_s": 56.79418359999909,
+        "wall_tokens_per_sec": 352234.3791556909,
+        "peak_mem_allocated_mb": 1369.4990234375,
+        "peak_mem_reserved_mb": 1648.0,
+        "final_train_loss_interval": 2.234125500633603,
+        "final_grad_norm_interval": 0.8096906230563209
+      },
+      "parameter_counts": {
+        "raw": 6884608,
+        "activation": 0,
+        "param_match_dummy": 12,
+        "total": 6884620,
+        "trainable": 6884620,
+        "matched_target": 6884620
+      },
+      "crunch_final_params": []
+    },
+    {
+      "subdir": "silu_seed1337",
+      "status": "completed",
+      "activation": "silu",
+      "seed": 1337,
+      "summary_path": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261229_141737_llm_20m_3seed_fused_kernel\\silu_seed1337\\summary.json",
+      "final_val_loss": 2.4178959652781487,
+      "training": {
+        "steps": 2442,
+        "tokens_requested": 20000000,
+        "tokens_seen": 20004864,
+        "total_wall_s": 56.94750380000187,
+        "wall_tokens_per_sec": 351286.05584287865,
+        "peak_mem_allocated_mb": 1369.4990234375,
+        "peak_mem_reserved_mb": 1648.0,
+        "final_train_loss_interval": 2.3497087898708524,
+        "final_grad_norm_interval": 0.8544169806298756
+      },
+      "parameter_counts": {
+        "raw": 6884608,
+        "activation": 0,
+        "param_match_dummy": 12,
+        "total": 6884620,
+        "trainable": 6884620,
+        "matched_target": 6884620
+      },
+      "crunch_final_params": []
+    },
+    {
+      "subdir": "silu_seed1338",
+      "status": "completed",
+      "activation": "silu",
+      "seed": 1338,
+      "summary_path": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261229_141737_llm_20m_3seed_fused_kernel\\silu_seed1338\\summary.json",
+      "final_val_loss": 2.4111822843551636,
+      "training": {
+        "steps": 2442,
+        "tokens_requested": 20000000,
+        "tokens_seen": 20004864,
+        "total_wall_s": 57.15637449999849,
+        "wall_tokens_per_sec": 350002.325637371,
+        "peak_mem_allocated_mb": 1369.4990234375,
+        "peak_mem_reserved_mb": 1648.0,
+        "final_train_loss_interval": 2.3351141044071744,
+        "final_grad_norm_interval": 0.852118011031832
+      },
+      "parameter_counts": {
+        "raw": 6884608,
+        "activation": 0,
+        "param_match_dummy": 12,
+        "total": 6884620,
+        "trainable": 6884620,
+        "matched_target": 6884620
+      },
+      "crunch_final_params": []
+    },
+    {
+      "subdir": "silu_seed1339",
+      "status": "completed",
+      "activation": "silu",
+      "seed": 1339,
+      "summary_path": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261229_141737_llm_20m_3seed_fused_kernel\\silu_seed1339\\summary.json",
+      "final_val_loss": 2.426814556121826,
+      "training": {
+        "steps": 2442,
+        "tokens_requested": 20000000,
+        "tokens_seen": 20004864,
+        "total_wall_s": 56.35049810000055,
+        "wall_tokens_per_sec": 355007.7581301771,
+        "peak_mem_allocated_mb": 1369.4990234375,
+        "peak_mem_reserved_mb": 1648.0,
+        "final_train_loss_interval": 2.3631111780802407,
+        "final_grad_norm_interval": 0.8454058752173469
+      },
+      "parameter_counts": {
+        "raw": 6884608,
+        "activation": 0,
+        "param_match_dummy": 12,
+        "total": 6884620,
+        "trainable": 6884620,
+        "matched_target": 6884620
+      },
+      "crunch_final_params": []
+    },
+    {
+      "subdir": "relu2_seed1337",
+      "status": "completed",
+      "activation": "relu2",
+      "seed": 1337,
+      "summary_path": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261229_141737_llm_20m_3seed_fused_kernel\\relu2_seed1337\\summary.json",
+      "final_val_loss": 2.256665512919426,
+      "training": {
+        "steps": 2442,
+        "tokens_requested": 20000000,
+        "tokens_seen": 20004864,
+        "total_wall_s": 75.82133210000029,
+        "wall_tokens_per_sec": 263842.1595338856,
+        "peak_mem_allocated_mb": 1561.4990234375,
+        "peak_mem_reserved_mb": 1856.0,
+        "final_train_loss_interval": 2.182808666002183,
+        "final_grad_norm_interval": 0.8010983211653573
+      },
+      "parameter_counts": {
+        "raw": 6884608,
+        "activation": 0,
+        "param_match_dummy": 12,
+        "total": 6884620,
+        "trainable": 6884620,
+        "matched_target": 6884620
+      },
+      "crunch_final_params": []
+    },
+    {
+      "subdir": "relu2_seed1338",
+      "status": "completed",
+      "activation": "relu2",
+      "seed": 1338,
+      "summary_path": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261229_141737_llm_20m_3seed_fused_kernel\\relu2_seed1338\\summary.json",
+      "final_val_loss": 2.2453802712261677,
+      "training": {
+        "steps": 2442,
+        "tokens_requested": 20000000,
+        "tokens_seen": 20004864,
+        "total_wall_s": 76.19398870000077,
+        "wall_tokens_per_sec": 262551.7359219153,
+        "peak_mem_allocated_mb": 1561.4990234375,
+        "peak_mem_reserved_mb": 1856.0,
+        "final_train_loss_interval": 2.1596424466087702,
+        "final_grad_norm_interval": 0.7937637340454828
+      },
+      "parameter_counts": {
+        "raw": 6884608,
+        "activation": 0,
+        "param_match_dummy": 12,
+        "total": 6884620,
+        "trainable": 6884620,
+        "matched_target": 6884620
+      },
+      "crunch_final_params": []
+    },
+    {
+      "subdir": "relu2_seed1339",
+      "status": "completed",
+      "activation": "relu2",
+      "seed": 1339,
+      "summary_path": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261229_141737_llm_20m_3seed_fused_kernel\\relu2_seed1339\\summary.json",
+      "final_val_loss": 2.263065531849861,
+      "training": {
+        "steps": 2442,
+        "tokens_requested": 20000000,
+        "tokens_seen": 20004864,
+        "total_wall_s": 75.84568290000243,
+        "wall_tokens_per_sec": 263757.45111788507,
+        "peak_mem_allocated_mb": 1561.4990234375,
+        "peak_mem_reserved_mb": 1856.0,
+        "final_train_loss_interval": 2.1956747486477806,
+        "final_grad_norm_interval": 0.7933660660471235
+      },
+      "parameter_counts": {
+        "raw": 6884608,
+        "activation": 0,
+        "param_match_dummy": 12,
+        "total": 6884620,
+        "trainable": 6884620,
+        "matched_target": 6884620
+      },
+      "crunch_final_params": []
+    },
+    {
+      "subdir": "crunchrelu_a0.5_b0_seed1337",
+      "status": "completed",
+      "activation": "crunchrelu",
+      "seed": 1337,
+      "summary_path": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261229_141737_llm_20m_3seed_fused_kernel\\crunchrelu_a0.5_b0_seed1337\\summary.json",
+      "final_val_loss": 2.489221766591072,
+      "training": {
+        "steps": 2442,
+        "tokens_requested": 20000000,
+        "tokens_seen": 20004864,
+        "total_wall_s": 59.66801999999734,
+        "wall_tokens_per_sec": 335269.445843869,
+        "peak_mem_allocated_mb": 1369.52197265625,
+        "peak_mem_reserved_mb": 1648.0,
+        "final_train_loss_interval": 2.4236827237265453,
+        "final_grad_norm_interval": 0.9303626929010663
+      },
+      "parameter_counts": {
+        "raw": 6884620,
+        "activation": 12,
+        "param_match_dummy": 0,
+        "total": 6884620,
+        "trainable": 6884620,
+        "matched_target": 6884620
+      },
+      "crunch_final_params": [
+        {
+          "module": "blocks.0.mlp.act",
+          "module_class": "CrunchReLU",
+          "a": 1.2117542028427124,
+          "b": -1.0384492874145508,
+          "a_norm": 1.2117542028427124,
+          "b_norm": 1.0384492874145508
+        },
+        {
+          "module": "blocks.1.mlp.act",
+          "module_class": "CrunchReLU",
+          "a": 1.214423656463623,
+          "b": -0.9855556488037109,
+          "a_norm": 1.214423656463623,
+          "b_norm": 0.9855556488037109
+        },
+        {
+          "module": "blocks.2.mlp.act",
+          "module_class": "CrunchReLU",
+          "a": 0.7222222685813904,
+          "b": -1.020153522491455,
+          "a_norm": 0.7222222685813904,
+          "b_norm": 1.020153522491455
+        },
+        {
+          "module": "blocks.3.mlp.act",
+          "module_class": "CrunchReLU",
+          "a": 0.3240146040916443,
+          "b": -0.7899202704429626,
+          "a_norm": 0.3240146040916443,
+          "b_norm": 0.7899202704429626
+        },
+        {
+          "module": "blocks.4.mlp.act",
+          "module_class": "CrunchReLU",
+          "a": -0.31976526975631714,
+          "b": -0.36120596528053284,
+          "a_norm": 0.31976526975631714,
+          "b_norm": 0.36120596528053284
+        },
+        {
+          "module": "blocks.5.mlp.act",
+          "module_class": "CrunchReLU",
+          "a": -0.023426391184329987,
+          "b": -0.22013099491596222,
+          "a_norm": 0.023426391184329987,
+          "b_norm": 0.22013099491596222
+        }
+      ]
+    },
+    {
+      "subdir": "crunchrelu_a0.5_b0_seed1338",
+      "status": "completed",
+      "activation": "crunchrelu",
+      "seed": 1338,
+      "summary_path": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261229_141737_llm_20m_3seed_fused_kernel\\crunchrelu_a0.5_b0_seed1338\\summary.json",
+      "final_val_loss": 2.486435890197754,
+      "training": {
+        "steps": 2442,
+        "tokens_requested": 20000000,
+        "tokens_seen": 20004864,
+        "total_wall_s": 59.66308610000124,
+        "wall_tokens_per_sec": 335297.17129398684,
+        "peak_mem_allocated_mb": 1369.52197265625,
+        "peak_mem_reserved_mb": 1648.0,
+        "final_train_loss_interval": 2.4080950986771357,
+        "final_grad_norm_interval": 0.9473722719010853
+      },
+      "parameter_counts": {
+        "raw": 6884620,
+        "activation": 12,
+        "param_match_dummy": 0,
+        "total": 6884620,
+        "trainable": 6884620,
+        "matched_target": 6884620
+      },
+      "crunch_final_params": [
+        {
+          "module": "blocks.0.mlp.act",
+          "module_class": "CrunchReLU",
+          "a": 1.1363720893859863,
+          "b": -0.9694733023643494,
+          "a_norm": 1.1363720893859863,
+          "b_norm": 0.9694733023643494
+        },
+        {
+          "module": "blocks.1.mlp.act",
+          "module_class": "CrunchReLU",
+          "a": 1.2987382411956787,
+          "b": -1.081324577331543,
+          "a_norm": 1.2987382411956787,
+          "b_norm": 1.081324577331543
+        },
+        {
+          "module": "blocks.2.mlp.act",
+          "module_class": "CrunchReLU",
+          "a": 0.9147586226463318,
+          "b": -1.0221762657165527,
+          "a_norm": 0.9147586226463318,
+          "b_norm": 1.0221762657165527
+        },
+        {
+          "module": "blocks.3.mlp.act",
+          "module_class": "CrunchReLU",
+          "a": -0.12786386907100677,
+          "b": -0.7345807552337646,
+          "a_norm": 0.12786386907100677,
+          "b_norm": 0.7345807552337646
+        },
+        {
+          "module": "blocks.4.mlp.act",
+          "module_class": "CrunchReLU",
+          "a": -0.35316571593284607,
+          "b": -0.388778418302536,
+          "a_norm": 0.35316571593284607,
+          "b_norm": 0.388778418302536
+        },
+        {
+          "module": "blocks.5.mlp.act",
+          "module_class": "CrunchReLU",
+          "a": 0.07999330759048462,
+          "b": -0.24347198009490967,
+          "a_norm": 0.07999330759048462,
+          "b_norm": 0.24347198009490967
+        }
+      ]
+    },
+    {
+      "subdir": "crunchrelu_a0.5_b0_seed1339",
+      "status": "completed",
+      "activation": "crunchrelu",
+      "seed": 1339,
+      "summary_path": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261229_141737_llm_20m_3seed_fused_kernel\\crunchrelu_a0.5_b0_seed1339\\summary.json",
+      "final_val_loss": 2.4952818751335144,
+      "training": {
+        "steps": 2442,
+        "tokens_requested": 20000000,
+        "tokens_seen": 20004864,
+        "total_wall_s": 59.683410300000105,
+        "wall_tokens_per_sec": 335182.9913780909,
+        "peak_mem_allocated_mb": 1369.52197265625,
+        "peak_mem_reserved_mb": 1648.0,
+        "final_train_loss_interval": 2.4307518345969066,
+        "final_grad_norm_interval": 0.9543764009362176
+      },
+      "parameter_counts": {
+        "raw": 6884620,
+        "activation": 12,
+        "param_match_dummy": 0,
+        "total": 6884620,
+        "trainable": 6884620,
+        "matched_target": 6884620
+      },
+      "crunch_final_params": [
+        {
+          "module": "blocks.0.mlp.act",
+          "module_class": "CrunchReLU",
+          "a": 1.187543511390686,
+          "b": -1.0390267372131348,
+          "a_norm": 1.187543511390686,
+          "b_norm": 1.0390267372131348
+        },
+        {
+          "module": "blocks.1.mlp.act",
+          "module_class": "CrunchReLU",
+          "a": 1.394576072692871,
+          "b": -1.0006827116012573,
+          "a_norm": 1.394576072692871,
+          "b_norm": 1.0006827116012573
+        },
+        {
+          "module": "blocks.2.mlp.act",
+          "module_class": "CrunchReLU",
+          "a": 1.0065033435821533,
+          "b": -1.0228674411773682,
+          "a_norm": 1.0065033435821533,
+          "b_norm": 1.0228674411773682
+        },
+        {
+          "module": "blocks.3.mlp.act",
+          "module_class": "CrunchReLU",
+          "a": -0.1318599134683609,
+          "b": -0.6876360774040222,
+          "a_norm": 0.1318599134683609,
+          "b_norm": 0.6876360774040222
+        },
+        {
+          "module": "blocks.4.mlp.act",
+          "module_class": "CrunchReLU",
+          "a": -0.3485799729824066,
+          "b": -0.5483720302581787,
+          "a_norm": 0.3485799729824066,
+          "b_norm": 0.5483720302581787
+        },
+        {
+          "module": "blocks.5.mlp.act",
+          "module_class": "CrunchReLU",
+          "a": 0.08292809128761292,
+          "b": -0.22387245297431946,
+          "a_norm": 0.08292809128761292,
+          "b_norm": 0.22387245297431946
+        }
+      ]
+    },
+    {
+      "subdir": "crunchrelu_fixed_a0.5_b0_seed1337",
+      "status": "completed",
+      "activation": "crunchrelu_fixed",
+      "seed": 1337,
+      "summary_path": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261229_141737_llm_20m_3seed_fused_kernel\\crunchrelu_fixed_a0.5_b0_seed1337\\summary.json",
+      "final_val_loss": 2.563279055058956,
+      "training": {
+        "steps": 2442,
+        "tokens_requested": 20000000,
+        "tokens_seen": 20004864,
+        "total_wall_s": 80.80159149999963,
+        "wall_tokens_per_sec": 247580.0739642621,
+        "peak_mem_allocated_mb": 1369.5107421875,
+        "peak_mem_reserved_mb": 1684.0,
+        "final_train_loss_interval": 2.5009615194229853,
+        "final_grad_norm_interval": 0.9096294300896781
+      },
+      "parameter_counts": {
+        "raw": 6884608,
+        "activation": 0,
+        "param_match_dummy": 12,
+        "total": 6884620,
+        "trainable": 6884620,
+        "matched_target": 6884620
+      },
+      "crunch_final_params": []
+    },
+    {
+      "subdir": "crunchrelu_fixed_a0.5_b0_seed1338",
+      "status": "completed",
+      "activation": "crunchrelu_fixed",
+      "seed": 1338,
+      "summary_path": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261229_141737_llm_20m_3seed_fused_kernel\\crunchrelu_fixed_a0.5_b0_seed1338\\summary.json",
+      "final_val_loss": 2.558454841375351,
+      "training": {
+        "steps": 2442,
+        "tokens_requested": 20000000,
+        "tokens_seen": 20004864,
+        "total_wall_s": 81.1791591000001,
+        "wall_tokens_per_sec": 246428.5688812952,
+        "peak_mem_allocated_mb": 1369.5107421875,
+        "peak_mem_reserved_mb": 1684.0,
+        "final_train_loss_interval": 2.4843764759245373,
+        "final_grad_norm_interval": 0.9172501564025879
+      },
+      "parameter_counts": {
+        "raw": 6884608,
+        "activation": 0,
+        "param_match_dummy": 12,
+        "total": 6884620,
+        "trainable": 6884620,
+        "matched_target": 6884620
+      },
+      "crunch_final_params": []
+    },
+    {
+      "subdir": "crunchrelu_fixed_a0.5_b0_seed1339",
+      "status": "completed",
+      "activation": "crunchrelu_fixed",
+      "seed": 1339,
+      "summary_path": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261229_141737_llm_20m_3seed_fused_kernel\\crunchrelu_fixed_a0.5_b0_seed1339\\summary.json",
+      "final_val_loss": 2.5613436549901962,
+      "training": {
+        "steps": 2442,
+        "tokens_requested": 20000000,
+        "tokens_seen": 20004864,
+        "total_wall_s": 82.28795549999995,
+        "wall_tokens_per_sec": 243108.04513790613,
+        "peak_mem_allocated_mb": 1369.5107421875,
+        "peak_mem_reserved_mb": 1684.0,
+        "final_train_loss_interval": 2.501744060289292,
+        "final_grad_norm_interval": 0.9374002175671714
+      },
+      "parameter_counts": {
+        "raw": 6884608,
+        "activation": 0,
+        "param_match_dummy": 12,
+        "total": 6884620,
+        "trainable": 6884620,
+        "matched_target": 6884620
+      },
+      "crunch_final_params": []
+    },
+    {
+      "subdir": "crunchrelu_v1_scaled_a0.5_b0_seed1337",
+      "status": "completed",
+      "activation": "crunchrelu_v1_scaled",
+      "seed": 1337,
+      "summary_path": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261229_141737_llm_20m_3seed_fused_kernel\\crunchrelu_v1_scaled_a0.5_b0_seed1337\\summary.json",
+      "final_val_loss": 2.4813330322504044,
+      "training": {
+        "steps": 2442,
+        "tokens_requested": 20000000,
+        "tokens_seen": 20004864,
+        "total_wall_s": 62.61844619999829,
+        "wall_tokens_per_sec": 319472.3793705464,
+        "peak_mem_allocated_mb": 1369.52197265625,
+        "peak_mem_reserved_mb": 1648.0,
+        "final_train_loss_interval": 2.417603407587324,
+        "final_grad_norm_interval": 0.9335573556877318
+      },
+      "parameter_counts": {
+        "raw": 6884620,
+        "activation": 12,
+        "param_match_dummy": 0,
+        "total": 6884620,
+        "trainable": 6884620,
+        "matched_target": 6884620
+      },
+      "crunch_final_params": [
+        {
+          "module": "blocks.0.mlp.act",
+          "module_class": "ScaledCrunchReLUV1",
+          "a": 1.1700692176818848,
+          "b": -0.9553325176239014,
+          "a_norm": 1.1700692176818848,
+          "b_norm": 0.9553325176239014
+        },
+        {
+          "module": "blocks.1.mlp.act",
+          "module_class": "ScaledCrunchReLUV1",
+          "a": 1.4518071413040161,
+          "b": -1.103283166885376,
+          "a_norm": 1.4518071413040161,
+          "b_norm": 1.103283166885376
+        },
+        {
+          "module": "blocks.2.mlp.act",
+          "module_class": "ScaledCrunchReLUV1",
+          "a": 1.2510160207748413,
+          "b": -1.0694904327392578,
+          "a_norm": 1.2510160207748413,
+          "b_norm": 1.0694904327392578
+        },
+        {
+          "module": "blocks.3.mlp.act",
+          "module_class": "ScaledCrunchReLUV1",
+          "a": 0.13189731538295746,
+          "b": -0.7177915573120117,
+          "a_norm": 0.13189731538295746,
+          "b_norm": 0.7177915573120117
+        },
+        {
+          "module": "blocks.4.mlp.act",
+          "module_class": "ScaledCrunchReLUV1",
+          "a": -0.42717957496643066,
+          "b": -0.3311457335948944,
+          "a_norm": 0.42717957496643066,
+          "b_norm": 0.3311457335948944
+        },
+        {
+          "module": "blocks.5.mlp.act",
+          "module_class": "ScaledCrunchReLUV1",
+          "a": 0.1519155204296112,
+          "b": -0.23751084506511688,
+          "a_norm": 0.1519155204296112,
+          "b_norm": 0.23751084506511688
+        }
+      ]
+    },
+    {
+      "subdir": "crunchrelu_v1_scaled_a0.5_b0_seed1338",
+      "status": "completed",
+      "activation": "crunchrelu_v1_scaled",
+      "seed": 1338,
+      "summary_path": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261229_141737_llm_20m_3seed_fused_kernel\\crunchrelu_v1_scaled_a0.5_b0_seed1338\\summary.json",
+      "final_val_loss": 2.475816234946251,
+      "training": {
+        "steps": 2442,
+        "tokens_requested": 20000000,
+        "tokens_seen": 20004864,
+        "total_wall_s": 62.14204519999839,
+        "wall_tokens_per_sec": 321921.5578698159,
+        "peak_mem_allocated_mb": 1369.52197265625,
+        "peak_mem_reserved_mb": 1648.0,
+        "final_train_loss_interval": 2.3968482925778343,
+        "final_grad_norm_interval": 0.9180548602626437
+      },
+      "parameter_counts": {
+        "raw": 6884620,
+        "activation": 12,
+        "param_match_dummy": 0,
+        "total": 6884620,
+        "trainable": 6884620,
+        "matched_target": 6884620
+      },
+      "crunch_final_params": [
+        {
+          "module": "blocks.0.mlp.act",
+          "module_class": "ScaledCrunchReLUV1",
+          "a": 1.2067769765853882,
+          "b": -0.9290341138839722,
+          "a_norm": 1.2067769765853882,
+          "b_norm": 0.9290341138839722
+        },
+        {
+          "module": "blocks.1.mlp.act",
+          "module_class": "ScaledCrunchReLUV1",
+          "a": 1.3857382535934448,
+          "b": -1.0611836910247803,
+          "a_norm": 1.3857382535934448,
+          "b_norm": 1.0611836910247803
+        },
+        {
+          "module": "blocks.2.mlp.act",
+          "module_class": "ScaledCrunchReLUV1",
+          "a": 1.0342984199523926,
+          "b": -0.9339231848716736,
+          "a_norm": 1.0342984199523926,
+          "b_norm": 0.9339231848716736
+        },
+        {
+          "module": "blocks.3.mlp.act",
+          "module_class": "ScaledCrunchReLUV1",
+          "a": 0.16936522722244263,
+          "b": -0.758547306060791,
+          "a_norm": 0.16936522722244263,
+          "b_norm": 0.758547306060791
+        },
+        {
+          "module": "blocks.4.mlp.act",
+          "module_class": "ScaledCrunchReLUV1",
+          "a": -0.40395408868789673,
+          "b": -0.40646371245384216,
+          "a_norm": 0.40395408868789673,
+          "b_norm": 0.40646371245384216
+        },
+        {
+          "module": "blocks.5.mlp.act",
+          "module_class": "ScaledCrunchReLUV1",
+          "a": 0.30850014090538025,
+          "b": -0.256059855222702,
+          "a_norm": 0.30850014090538025,
+          "b_norm": 0.256059855222702
+        }
+      ]
+    },
+    {
+      "subdir": "crunchrelu_v1_scaled_a0.5_b0_seed1339",
+      "status": "completed",
+      "activation": "crunchrelu_v1_scaled",
+      "seed": 1339,
+      "summary_path": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261229_141737_llm_20m_3seed_fused_kernel\\crunchrelu_v1_scaled_a0.5_b0_seed1339\\summary.json",
+      "final_val_loss": 2.4835574626922607,
+      "training": {
+        "steps": 2442,
+        "tokens_requested": 20000000,
+        "tokens_seen": 20004864,
+        "total_wall_s": 62.77041610000015,
+        "wall_tokens_per_sec": 318698.9228831949,
+        "peak_mem_allocated_mb": 1369.52197265625,
+        "peak_mem_reserved_mb": 1648.0,
+        "final_train_loss_interval": 2.417230390367054,
+        "final_grad_norm_interval": 0.9325642812819708
+      },
+      "parameter_counts": {
+        "raw": 6884620,
+        "activation": 12,
+        "param_match_dummy": 0,
+        "total": 6884620,
+        "trainable": 6884620,
+        "matched_target": 6884620
+      },
+      "crunch_final_params": [
+        {
+          "module": "blocks.0.mlp.act",
+          "module_class": "ScaledCrunchReLUV1",
+          "a": 1.2532460689544678,
+          "b": -0.9909367561340332,
+          "a_norm": 1.2532460689544678,
+          "b_norm": 0.9909367561340332
+        },
+        {
+          "module": "blocks.1.mlp.act",
+          "module_class": "ScaledCrunchReLUV1",
+          "a": 1.4129747152328491,
+          "b": -0.9521802663803101,
+          "a_norm": 1.4129747152328491,
+          "b_norm": 0.9521802663803101
+        },
+        {
+          "module": "blocks.2.mlp.act",
+          "module_class": "ScaledCrunchReLUV1",
+          "a": 1.1287033557891846,
+          "b": -0.966172993183136,
+          "a_norm": 1.1287033557891846,
+          "b_norm": 0.966172993183136
+        },
+        {
+          "module": "blocks.3.mlp.act",
+          "module_class": "ScaledCrunchReLUV1",
+          "a": -0.09852731227874756,
+          "b": -0.7044581174850464,
+          "a_norm": 0.09852731227874756,
+          "b_norm": 0.7044581174850464
+        },
+        {
+          "module": "blocks.4.mlp.act",
+          "module_class": "ScaledCrunchReLUV1",
+          "a": -0.22788289189338684,
+          "b": -0.5780704617500305,
+          "a_norm": 0.22788289189338684,
+          "b_norm": 0.5780704617500305
+        },
+        {
+          "module": "blocks.5.mlp.act",
+          "module_class": "ScaledCrunchReLUV1",
+          "a": 0.23978236317634583,
+          "b": -0.23016799986362457,
+          "a_norm": 0.23978236317634583,
+          "b_norm": 0.23016799986362457
+        }
+      ]
+    },
+    {
+      "subdir": "crunchrelu_v2_a0_b0_seed1337",
+      "status": "completed",
+      "activation": "crunchrelu_v2",
+      "seed": 1337,
+      "summary_path": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261229_141737_llm_20m_3seed_fused_kernel\\crunchrelu_v2_a0_b0_seed1337\\summary.json",
+      "final_val_loss": 2.296763226389885,
+      "training": {
+        "steps": 2442,
+        "tokens_requested": 20000000,
+        "tokens_seen": 20004864,
+        "total_wall_s": 57.581870699999854,
+        "wall_tokens_per_sec": 347416.01404763066,
+        "peak_mem_allocated_mb": 1369.52197265625,
+        "peak_mem_reserved_mb": 1648.0,
+        "final_train_loss_interval": 2.222784235363915,
+        "final_grad_norm_interval": 0.8814116148721605
+      },
+      "parameter_counts": {
+        "raw": 6884620,
+        "activation": 12,
+        "param_match_dummy": 0,
+        "total": 6884620,
+        "trainable": 6884620,
+        "matched_target": 6884620
+      },
+      "crunch_final_params": [
+        {
+          "module": "blocks.0.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.3482089638710022,
+          "b": -0.02208101935684681,
+          "a_norm": 0.3482089638710022,
+          "b_norm": 0.02208101935684681
+        },
+        {
+          "module": "blocks.1.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.2585049271583557,
+          "b": -0.002066741930320859,
+          "a_norm": 0.2585049271583557,
+          "b_norm": 0.002066741930320859
+        },
+        {
+          "module": "blocks.2.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.3530959486961365,
+          "b": -0.003367098281159997,
+          "a_norm": 0.3530959486961365,
+          "b_norm": 0.003367098281159997
+        },
+        {
+          "module": "blocks.3.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.5878868699073792,
+          "b": -0.02597983181476593,
+          "a_norm": 0.5878868699073792,
+          "b_norm": 0.02597983181476593
+        },
+        {
+          "module": "blocks.4.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.6467560529708862,
+          "b": -0.0546070896089077,
+          "a_norm": 0.6467560529708862,
+          "b_norm": 0.0546070896089077
+        },
+        {
+          "module": "blocks.5.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.5373104810714722,
+          "b": -0.07874301075935364,
+          "a_norm": 0.5373104810714722,
+          "b_norm": 0.07874301075935364
+        }
+      ]
+    },
+    {
+      "subdir": "crunchrelu_v2_a0_b0_seed1338",
+      "status": "completed",
+      "activation": "crunchrelu_v2",
+      "seed": 1338,
+      "summary_path": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261229_141737_llm_20m_3seed_fused_kernel\\crunchrelu_v2_a0_b0_seed1338\\summary.json",
+      "final_val_loss": 2.29549653083086,
+      "training": {
+        "steps": 2442,
+        "tokens_requested": 20000000,
+        "tokens_seen": 20004864,
+        "total_wall_s": 57.45427059999929,
+        "wall_tokens_per_sec": 348187.58973158465,
+        "peak_mem_allocated_mb": 1369.52197265625,
+        "peak_mem_reserved_mb": 1648.0,
+        "final_train_loss_interval": 2.21112589041392,
+        "final_grad_norm_interval": 0.8931175399394262
+      },
+      "parameter_counts": {
+        "raw": 6884620,
+        "activation": 12,
+        "param_match_dummy": 0,
+        "total": 6884620,
+        "trainable": 6884620,
+        "matched_target": 6884620
+      },
+      "crunch_final_params": [
+        {
+          "module": "blocks.0.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.36776992678642273,
+          "b": -0.03217385336756706,
+          "a_norm": 0.36776992678642273,
+          "b_norm": 0.03217385336756706
+        },
+        {
+          "module": "blocks.1.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.27927902340888977,
+          "b": -0.003532124450430274,
+          "a_norm": 0.27927902340888977,
+          "b_norm": 0.003532124450430274
+        },
+        {
+          "module": "blocks.2.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.3657655119895935,
+          "b": -0.0024845681618899107,
+          "a_norm": 0.3657655119895935,
+          "b_norm": 0.0024845681618899107
+        },
+        {
+          "module": "blocks.3.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.6111539006233215,
+          "b": -0.0234375,
+          "a_norm": 0.6111539006233215,
+          "b_norm": 0.0234375
+        },
+        {
+          "module": "blocks.4.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.6386044025421143,
+          "b": -0.05810327082872391,
+          "a_norm": 0.6386044025421143,
+          "b_norm": 0.05810327082872391
+        },
+        {
+          "module": "blocks.5.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.538541853427887,
+          "b": -0.0791749656200409,
+          "a_norm": 0.538541853427887,
+          "b_norm": 0.0791749656200409
+        }
+      ]
+    },
+    {
+      "subdir": "crunchrelu_v2_a0_b0_seed1339",
+      "status": "completed",
+      "activation": "crunchrelu_v2",
+      "seed": 1339,
+      "summary_path": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261229_141737_llm_20m_3seed_fused_kernel\\crunchrelu_v2_a0_b0_seed1339\\summary.json",
+      "final_val_loss": 2.3149288557469845,
+      "training": {
+        "steps": 2442,
+        "tokens_requested": 20000000,
+        "tokens_seen": 20004864,
+        "total_wall_s": 57.81265150000036,
+        "wall_tokens_per_sec": 346029.1732165212,
+        "peak_mem_allocated_mb": 1369.52197265625,
+        "peak_mem_reserved_mb": 1648.0,
+        "final_train_loss_interval": 2.246125334785098,
+        "final_grad_norm_interval": 0.8701618924027398
+      },
+      "parameter_counts": {
+        "raw": 6884620,
+        "activation": 12,
+        "param_match_dummy": 0,
+        "total": 6884620,
+        "trainable": 6884620,
+        "matched_target": 6884620
+      },
+      "crunch_final_params": [
+        {
+          "module": "blocks.0.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.3311466872692108,
+          "b": 0.020752575248479843,
+          "a_norm": 0.3311466872692108,
+          "b_norm": 0.020752575248479843
+        },
+        {
+          "module": "blocks.1.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.3665716052055359,
+          "b": -0.006526044569909573,
+          "a_norm": 0.3665716052055359,
+          "b_norm": 0.006526044569909573
+        },
+        {
+          "module": "blocks.2.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.4791180491447449,
+          "b": -0.009247363545000553,
+          "a_norm": 0.4791180491447449,
+          "b_norm": 0.009247363545000553
+        },
+        {
+          "module": "blocks.3.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.5689880847930908,
+          "b": -0.023462075740098953,
+          "a_norm": 0.5689880847930908,
+          "b_norm": 0.023462075740098953
+        },
+        {
+          "module": "blocks.4.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.6817904114723206,
+          "b": -0.05608484521508217,
+          "a_norm": 0.6817904114723206,
+          "b_norm": 0.05608484521508217
+        },
+        {
+          "module": "blocks.5.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.5110243558883667,
+          "b": -0.08226939290761948,
+          "a_norm": 0.5110243558883667,
+          "b_norm": 0.08226939290761948
+        }
+      ]
+    },
+    {
+      "subdir": "crunchrelu_v2_fixed_a0_b0_seed1337",
+      "status": "completed",
+      "activation": "crunchrelu_v2_fixed",
+      "seed": 1337,
+      "summary_path": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261229_141737_llm_20m_3seed_fused_kernel\\crunchrelu_v2_fixed_a0_b0_seed1337\\summary.json",
+      "final_val_loss": 2.303173165768385,
+      "training": {
+        "steps": 2442,
+        "tokens_requested": 20000000,
+        "tokens_seen": 20004864,
+        "total_wall_s": 100.38669120000122,
+        "wall_tokens_per_sec": 199278.04931974644,
+        "peak_mem_allocated_mb": 1753.5107421875,
+        "peak_mem_reserved_mb": 2052.0,
+        "final_train_loss_interval": 2.233110779807681,
+        "final_grad_norm_interval": 0.859800113098962
+      },
+      "parameter_counts": {
+        "raw": 6884608,
+        "activation": 0,
+        "param_match_dummy": 12,
+        "total": 6884620,
+        "trainable": 6884620,
+        "matched_target": 6884620
+      },
+      "crunch_final_params": []
+    },
+    {
+      "subdir": "crunchrelu_v2_fixed_a0_b0_seed1338",
+      "status": "completed",
+      "activation": "crunchrelu_v2_fixed",
+      "seed": 1338,
+      "summary_path": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261229_141737_llm_20m_3seed_fused_kernel\\crunchrelu_v2_fixed_a0_b0_seed1338\\summary.json",
+      "final_val_loss": 2.3152511939406395,
+      "training": {
+        "steps": 2442,
+        "tokens_requested": 20000000,
+        "tokens_seen": 20004864,
+        "total_wall_s": 99.95542980000027,
+        "wall_tokens_per_sec": 200137.84183638162,
+        "peak_mem_allocated_mb": 1753.5107421875,
+        "peak_mem_reserved_mb": 2052.0,
+        "final_train_loss_interval": 2.2324158804757253,
+        "final_grad_norm_interval": 0.8675973060585204
+      },
+      "parameter_counts": {
+        "raw": 6884608,
+        "activation": 0,
+        "param_match_dummy": 12,
+        "total": 6884620,
+        "trainable": 6884620,
+        "matched_target": 6884620
+      },
+      "crunch_final_params": []
+    },
+    {
+      "subdir": "crunchrelu_v2_fixed_a0_b0_seed1339",
+      "status": "completed",
+      "activation": "crunchrelu_v2_fixed",
+      "seed": 1339,
+      "summary_path": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261229_141737_llm_20m_3seed_fused_kernel\\crunchrelu_v2_fixed_a0_b0_seed1339\\summary.json",
+      "final_val_loss": 2.3160158842802048,
+      "training": {
+        "steps": 2442,
+        "tokens_requested": 20000000,
+        "tokens_seen": 20004864,
+        "total_wall_s": 99.42747520000194,
+        "wall_tokens_per_sec": 201200.56312160695,
+        "peak_mem_allocated_mb": 1753.5107421875,
+        "peak_mem_reserved_mb": 2052.0,
+        "final_train_loss_interval": 2.2500786667778376,
+        "final_grad_norm_interval": 0.8667363836651757
+      },
+      "parameter_counts": {
+        "raw": 6884608,
+        "activation": 0,
+        "param_match_dummy": 12,
+        "total": 6884620,
+        "trainable": 6884620,
+        "matched_target": 6884620
+      },
+      "crunch_final_params": []
+    },
+    {
+      "subdir": "crunchrelu_v3_a0_b0_seed1337",
+      "status": "completed",
+      "activation": "crunchrelu_v3",
+      "seed": 1337,
+      "summary_path": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261229_141737_llm_20m_3seed_fused_kernel\\crunchrelu_v3_a0_b0_seed1337\\summary.json",
+      "final_val_loss": 2.257340930402279,
+      "training": {
+        "steps": 2442,
+        "tokens_requested": 20000000,
+        "tokens_seen": 20004864,
+        "total_wall_s": 58.54821350000202,
+        "wall_tokens_per_sec": 341681.88581875875,
+        "peak_mem_allocated_mb": 1369.52197265625,
+        "peak_mem_reserved_mb": 1648.0,
+        "final_train_loss_interval": 2.1806427297138034,
+        "final_grad_norm_interval": 0.8066457609335581
+      },
+      "parameter_counts": {
+        "raw": 6884620,
+        "activation": 12,
+        "param_match_dummy": 0,
+        "total": 6884620,
+        "trainable": 6884620,
+        "matched_target": 6884620
+      },
+      "crunch_final_params": [
+        {
+          "module": "blocks.0.mlp.act",
+          "module_class": "CrunchReLUV3",
+          "a": -0.1517329066991806,
+          "b": 0.05350729078054428,
+          "a_norm": 0.1517329066991806,
+          "b_norm": 0.05350729078054428
+        },
+        {
+          "module": "blocks.1.mlp.act",
+          "module_class": "CrunchReLUV3",
+          "a": -0.033021099865436554,
+          "b": -0.02102896384894848,
+          "a_norm": 0.033021099865436554,
+          "b_norm": 0.02102896384894848
+        },
+        {
+          "module": "blocks.2.mlp.act",
+          "module_class": "CrunchReLUV3",
+          "a": 0.023354975506663322,
+          "b": -0.011646744795143604,
+          "a_norm": 0.023354975506663322,
+          "b_norm": 0.011646744795143604
+        },
+        {
+          "module": "blocks.3.mlp.act",
+          "module_class": "CrunchReLUV3",
+          "a": -0.22918973863124847,
+          "b": -0.008609962649643421,
+          "a_norm": 0.22918973863124847,
+          "b_norm": 0.008609962649643421
+        },
+        {
+          "module": "blocks.4.mlp.act",
+          "module_class": "CrunchReLUV3",
+          "a": -0.300233393907547,
+          "b": -0.03621354326605797,
+          "a_norm": 0.300233393907547,
+          "b_norm": 0.03621354326605797
+        },
+        {
+          "module": "blocks.5.mlp.act",
+          "module_class": "CrunchReLUV3",
+          "a": -0.2574858069419861,
+          "b": -0.12608715891838074,
+          "a_norm": 0.2574858069419861,
+          "b_norm": 0.12608715891838074
+        }
+      ]
+    },
+    {
+      "subdir": "crunchrelu_v3_a0_b0_seed1338",
+      "status": "completed",
+      "activation": "crunchrelu_v3",
+      "seed": 1338,
+      "summary_path": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261229_141737_llm_20m_3seed_fused_kernel\\crunchrelu_v3_a0_b0_seed1338\\summary.json",
+      "final_val_loss": 2.2373649552464485,
+      "training": {
+        "steps": 2442,
+        "tokens_requested": 20000000,
+        "tokens_seen": 20004864,
+        "total_wall_s": 57.91915130000052,
+        "wall_tokens_per_sec": 345392.90633562545,
+        "peak_mem_allocated_mb": 1369.52197265625,
+        "peak_mem_reserved_mb": 1648.0,
+        "final_train_loss_interval": 2.1496540705362954,
+        "final_grad_norm_interval": 0.7799719912665231
+      },
+      "parameter_counts": {
+        "raw": 6884620,
+        "activation": 12,
+        "param_match_dummy": 0,
+        "total": 6884620,
+        "trainable": 6884620,
+        "matched_target": 6884620
+      },
+      "crunch_final_params": [
+        {
+          "module": "blocks.0.mlp.act",
+          "module_class": "CrunchReLUV3",
+          "a": -0.10919696092605591,
+          "b": 0.040554195642471313,
+          "a_norm": 0.10919696092605591,
+          "b_norm": 0.040554195642471313
+        },
+        {
+          "module": "blocks.1.mlp.act",
+          "module_class": "CrunchReLUV3",
+          "a": 0.015922991558909416,
+          "b": -0.0033169048838317394,
+          "a_norm": 0.015922991558909416,
+          "b_norm": 0.0033169048838317394
+        },
+        {
+          "module": "blocks.2.mlp.act",
+          "module_class": "CrunchReLUV3",
+          "a": -0.07940374314785004,
+          "b": -0.007209006696939468,
+          "a_norm": 0.07940374314785004,
+          "b_norm": 0.007209006696939468
+        },
+        {
+          "module": "blocks.3.mlp.act",
+          "module_class": "CrunchReLUV3",
+          "a": -0.26803234219551086,
+          "b": 0.0016959591303020716,
+          "a_norm": 0.26803234219551086,
+          "b_norm": 0.0016959591303020716
+        },
+        {
+          "module": "blocks.4.mlp.act",
+          "module_class": "CrunchReLUV3",
+          "a": -0.2899738848209381,
+          "b": -0.04474512115120888,
+          "a_norm": 0.2899738848209381,
+          "b_norm": 0.04474512115120888
+        },
+        {
+          "module": "blocks.5.mlp.act",
+          "module_class": "CrunchReLUV3",
+          "a": -0.2605891525745392,
+          "b": -0.09038738906383514,
+          "a_norm": 0.2605891525745392,
+          "b_norm": 0.09038738906383514
+        }
+      ]
+    },
+    {
+      "subdir": "crunchrelu_v3_a0_b0_seed1339",
+      "status": "completed",
+      "activation": "crunchrelu_v3",
+      "seed": 1339,
+      "summary_path": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261229_141737_llm_20m_3seed_fused_kernel\\crunchrelu_v3_a0_b0_seed1339\\summary.json",
+      "final_val_loss": 2.2566943168640137,
+      "training": {
+        "steps": 2442,
+        "tokens_requested": 20000000,
+        "tokens_seen": 20004864,
+        "total_wall_s": 58.615776200000255,
+        "wall_tokens_per_sec": 341288.050707412,
+        "peak_mem_allocated_mb": 1369.52197265625,
+        "peak_mem_reserved_mb": 1648.0,
+        "final_train_loss_interval": 2.183752485683986,
+        "final_grad_norm_interval": 0.7896279508159274
+      },
+      "parameter_counts": {
+        "raw": 6884620,
+        "activation": 12,
+        "param_match_dummy": 0,
+        "total": 6884620,
+        "trainable": 6884620,
+        "matched_target": 6884620
+      },
+      "crunch_final_params": [
+        {
+          "module": "blocks.0.mlp.act",
+          "module_class": "CrunchReLUV3",
+          "a": -0.13941587507724762,
+          "b": 0.017194759100675583,
+          "a_norm": 0.13941587507724762,
+          "b_norm": 0.017194759100675583
+        },
+        {
+          "module": "blocks.1.mlp.act",
+          "module_class": "CrunchReLUV3",
+          "a": 0.008596890605986118,
+          "b": -0.01240657176822424,
+          "a_norm": 0.008596890605986118,
+          "b_norm": 0.01240657176822424
+        },
+        {
+          "module": "blocks.2.mlp.act",
+          "module_class": "CrunchReLUV3",
+          "a": -0.029177572578191757,
+          "b": 0.001156086684204638,
+          "a_norm": 0.029177572578191757,
+          "b_norm": 0.001156086684204638
+        },
+        {
+          "module": "blocks.3.mlp.act",
+          "module_class": "CrunchReLUV3",
+          "a": -0.24079759418964386,
+          "b": 0.010502781718969345,
+          "a_norm": 0.24079759418964386,
+          "b_norm": 0.010502781718969345
+        },
+        {
+          "module": "blocks.4.mlp.act",
+          "module_class": "CrunchReLUV3",
+          "a": -0.2904589772224426,
+          "b": -0.07128676027059555,
+          "a_norm": 0.2904589772224426,
+          "b_norm": 0.07128676027059555
+        },
+        {
+          "module": "blocks.5.mlp.act",
+          "module_class": "CrunchReLUV3",
+          "a": -0.24477553367614746,
+          "b": -0.08892655372619629,
+          "a_norm": 0.24477553367614746,
+          "b_norm": 0.08892655372619629
+        }
+      ]
+    },
+    {
+      "subdir": "crunchrelu_v3_fixed_a0_b0_seed1337",
+      "status": "completed",
+      "activation": "crunchrelu_v3_fixed",
+      "seed": 1337,
+      "summary_path": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261229_141737_llm_20m_3seed_fused_kernel\\crunchrelu_v3_fixed_a0_b0_seed1337\\summary.json",
+      "final_val_loss": 2.259930320084095,
+      "training": {
+        "steps": 2442,
+        "tokens_requested": 20000000,
+        "tokens_seen": 20004864,
+        "total_wall_s": 106.50331150000056,
+        "wall_tokens_per_sec": 187833.25812362082,
+        "peak_mem_allocated_mb": 1753.5107421875,
+        "peak_mem_reserved_mb": 2084.0,
+        "final_train_loss_interval": 2.1867538520268033,
+        "final_grad_norm_interval": 0.8112908105055491
+      },
+      "parameter_counts": {
+        "raw": 6884608,
+        "activation": 0,
+        "param_match_dummy": 12,
+        "total": 6884620,
+        "trainable": 6884620,
+        "matched_target": 6884620
+      },
+      "crunch_final_params": []
+    },
+    {
+      "subdir": "crunchrelu_v3_fixed_a0_b0_seed1338",
+      "status": "completed",
+      "activation": "crunchrelu_v3_fixed",
+      "seed": 1338,
+      "summary_path": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261229_141737_llm_20m_3seed_fused_kernel\\crunchrelu_v3_fixed_a0_b0_seed1338\\summary.json",
+      "final_val_loss": 2.237878441810608,
+      "training": {
+        "steps": 2442,
+        "tokens_requested": 20000000,
+        "tokens_seen": 20004864,
+        "total_wall_s": 105.82149800000116,
+        "wall_tokens_per_sec": 189043.47772510065,
+        "peak_mem_allocated_mb": 1753.5107421875,
+        "peak_mem_reserved_mb": 2084.0,
+        "final_train_loss_interval": 2.1522804896036782,
+        "final_grad_norm_interval": 0.7816883226235708
+      },
+      "parameter_counts": {
+        "raw": 6884608,
+        "activation": 0,
+        "param_match_dummy": 12,
+        "total": 6884620,
+        "trainable": 6884620,
+        "matched_target": 6884620
+      },
+      "crunch_final_params": []
+    },
+    {
+      "subdir": "crunchrelu_v3_fixed_a0_b0_seed1339",
+      "status": "completed",
+      "activation": "crunchrelu_v3_fixed",
+      "seed": 1339,
+      "summary_path": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261229_141737_llm_20m_3seed_fused_kernel\\crunchrelu_v3_fixed_a0_b0_seed1339\\summary.json",
+      "final_val_loss": 2.2633420042693615,
+      "training": {
+        "steps": 2442,
+        "tokens_requested": 20000000,
+        "tokens_seen": 20004864,
+        "total_wall_s": 105.13164409999808,
+        "wall_tokens_per_sec": 190283.94515519962,
+        "peak_mem_allocated_mb": 1753.5107421875,
+        "peak_mem_reserved_mb": 2084.0,
+        "final_train_loss_interval": 2.1904829683757963,
+        "final_grad_norm_interval": 0.7917070743583497
+      },
+      "parameter_counts": {
+        "raw": 6884608,
+        "activation": 0,
+        "param_match_dummy": 12,
+        "total": 6884620,
+        "trainable": 6884620,
+        "matched_target": 6884620
+      },
+      "crunch_final_params": []
+    }
+  ]
+}

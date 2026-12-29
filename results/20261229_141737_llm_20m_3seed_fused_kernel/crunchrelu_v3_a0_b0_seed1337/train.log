@@ -1,0 +1,39 @@
+2026-12-29 14:45:49,059 | INFO | [crunchrelu_v3 seed=1337] params=6884620 (raw=6884620, act=12, dummy=0) steps=2442 tokens=20004864
+2026-12-29 14:45:49,313 | INFO | [crunchrelu_v3 seed=1337] step=0 val_loss=9.05250 ppl=8539.89
+2026-12-29 14:45:51,561 | INFO | [crunchrelu_v3 seed=1337] step=100/2442 tokens=819200 train_loss=6.03255 lr=0.001 step_ms=22.344 tok/s=366626 peakMB=1369.5 wall=2.2s
+2026-12-29 14:45:53,843 | INFO | [crunchrelu_v3 seed=1337] step=200/2442 tokens=1638400 train_loss=3.93441 lr=0.000996 step_ms=22.663 tok/s=361470 peakMB=1369.5 wall=4.5s
+2026-12-29 14:45:55,239 | INFO | [crunchrelu_v3 seed=1337] EVAL step=250 tokens=2048000 val_loss=3.56159 ppl=35.22 (273.0 ms)
+2026-12-29 14:45:56,368 | INFO | [crunchrelu_v3 seed=1337] step=300/2442 tokens=2457600 train_loss=3.52294 lr=0.000984 step_ms=22.364 tok/s=366297 peakMB=1369.5 wall=7.1s
+2026-12-29 14:45:58,697 | INFO | [crunchrelu_v3 seed=1337] step=400/2442 tokens=3276800 train_loss=3.23795 lr=0.000964 step_ms=23.126 tok/s=354227 peakMB=1369.5 wall=9.4s
+2026-12-29 14:46:00,977 | INFO | [crunchrelu_v3 seed=1337] step=500/2442 tokens=4096000 train_loss=3.06445 lr=0.000937 step_ms=22.644 tok/s=361768 peakMB=1369.5 wall=11.7s
+2026-12-29 14:46:01,235 | INFO | [crunchrelu_v3 seed=1337] EVAL step=500 tokens=4096000 val_loss=3.02573 ppl=20.61 (256.6 ms)
+2026-12-29 14:46:03,500 | INFO | [crunchrelu_v3 seed=1337] step=600/2442 tokens=4915200 train_loss=2.91141 lr=0.000903 step_ms=22.504 tok/s=364021 peakMB=1369.5 wall=14.2s
+2026-12-29 14:46:05,798 | INFO | [crunchrelu_v3 seed=1337] step=700/2442 tokens=5734400 train_loss=2.79753 lr=0.000862 step_ms=22.820 tok/s=358983 peakMB=1369.5 wall=16.5s
+2026-12-29 14:46:07,215 | INFO | [crunchrelu_v3 seed=1337] EVAL step=750 tokens=6144000 val_loss=2.78192 ppl=16.15 (277.7 ms)
+2026-12-29 14:46:08,393 | INFO | [crunchrelu_v3 seed=1337] step=800/2442 tokens=6553600 train_loss=2.72073 lr=0.000816 step_ms=23.005 tok/s=356103 peakMB=1369.5 wall=19.1s
+2026-12-29 14:46:10,732 | INFO | [crunchrelu_v3 seed=1337] step=900/2442 tokens=7372800 train_loss=2.63904 lr=0.000765 step_ms=23.224 tok/s=352733 peakMB=1369.5 wall=21.4s
+2026-12-29 14:46:13,040 | INFO | [crunchrelu_v3 seed=1337] step=1000/2442 tokens=8192000 train_loss=2.58497 lr=0.000711 step_ms=22.917 tok/s=357459 peakMB=1369.5 wall=23.7s
+2026-12-29 14:46:13,294 | INFO | [crunchrelu_v3 seed=1337] EVAL step=1000 tokens=8192000 val_loss=2.62019 ppl=13.74 (253.4 ms)
+2026-12-29 14:46:15,599 | INFO | [crunchrelu_v3 seed=1337] step=1100/2442 tokens=9011200 train_loss=2.53106 lr=0.000653 step_ms=22.875 tok/s=358122 peakMB=1369.5 wall=26.3s
+2026-12-29 14:46:17,884 | INFO | [crunchrelu_v3 seed=1337] step=1200/2442 tokens=9830400 train_loss=2.48455 lr=0.000593 step_ms=22.698 tok/s=360916 peakMB=1369.5 wall=28.6s
+2026-12-29 14:46:19,286 | INFO | [crunchrelu_v3 seed=1337] EVAL step=1250 tokens=10240000 val_loss=2.51009 ppl=12.31 (257.0 ms)
+2026-12-29 14:46:20,446 | INFO | [crunchrelu_v3 seed=1337] step=1300/2442 tokens=10649600 train_loss=2.44834 lr=0.000533 step_ms=22.886 tok/s=357945 peakMB=1369.5 wall=31.1s
+2026-12-29 14:46:22,719 | INFO | [crunchrelu_v3 seed=1337] step=1400/2442 tokens=11468800 train_loss=2.41473 lr=0.000473 step_ms=22.570 tok/s=362957 peakMB=1369.5 wall=33.4s
+2026-12-29 14:46:24,975 | INFO | [crunchrelu_v3 seed=1337] step=1500/2442 tokens=12288000 train_loss=2.36654 lr=0.000415 step_ms=22.409 tok/s=365571 peakMB=1369.5 wall=35.7s
+2026-12-29 14:46:25,232 | INFO | [crunchrelu_v3 seed=1337] EVAL step=1500 tokens=12288000 val_loss=2.41897 ppl=11.23 (256.4 ms)
+2026-12-29 14:46:27,466 | INFO | [crunchrelu_v3 seed=1337] step=1600/2442 tokens=13107200 train_loss=2.33437 lr=0.000358 step_ms=22.216 tok/s=368751 peakMB=1369.5 wall=38.2s
+2026-12-29 14:46:29,743 | INFO | [crunchrelu_v3 seed=1337] step=1700/2442 tokens=13926400 train_loss=2.29769 lr=0.000306 step_ms=22.616 tok/s=362220 peakMB=1369.5 wall=40.4s
+2026-12-29 14:46:31,225 | INFO | [crunchrelu_v3 seed=1337] EVAL step=1750 tokens=14336000 val_loss=2.35327 ppl=10.52 (298.5 ms)
+2026-12-29 14:46:32,365 | INFO | [crunchrelu_v3 seed=1337] step=1800/2442 tokens=14745600 train_loss=2.28349 lr=0.000257 step_ms=23.070 tok/s=355088 peakMB=1369.5 wall=43.1s
+2026-12-29 14:46:34,652 | INFO | [crunchrelu_v3 seed=1337] step=1900/2442 tokens=15564800 train_loss=2.26628 lr=0.000214 step_ms=22.704 tok/s=360820 peakMB=1369.5 wall=45.3s
+2026-12-29 14:46:36,911 | INFO | [crunchrelu_v3 seed=1337] step=2000/2442 tokens=16384000 train_loss=2.24713 lr=0.000177 step_ms=22.452 tok/s=364875 peakMB=1369.5 wall=47.6s
+2026-12-29 14:46:37,173 | INFO | [crunchrelu_v3 seed=1337] EVAL step=2000 tokens=16384000 val_loss=2.30398 ppl=10.01 (260.5 ms)
+2026-12-29 14:46:39,452 | INFO | [crunchrelu_v3 seed=1337] step=2100/2442 tokens=17203200 train_loss=2.22206 lr=0.000147 step_ms=22.645 tok/s=361760 peakMB=1369.5 wall=50.1s
+2026-12-29 14:46:41,834 | INFO | [crunchrelu_v3 seed=1337] step=2200/2442 tokens=18022400 train_loss=2.20395 lr=0.000124 step_ms=23.638 tok/s=346554 peakMB=1369.5 wall=52.5s
+2026-12-29 14:46:43,285 | INFO | [crunchrelu_v3 seed=1337] EVAL step=2250 tokens=18432000 val_loss=2.27246 ppl=9.70 (264.8 ms)
+2026-12-29 14:46:44,433 | INFO | [crunchrelu_v3 seed=1337] step=2300/2442 tokens=18841600 train_loss=2.18800 lr=0.000108 step_ms=23.161 tok/s=353704 peakMB=1369.5 wall=55.1s
+2026-12-29 14:46:46,668 | INFO | [crunchrelu_v3 seed=1337] step=2400/2442 tokens=19660800 train_loss=2.18651 lr=0.000101 step_ms=22.223 tok/s=368625 peakMB=1369.5 wall=57.4s
+2026-12-29 14:46:47,605 | INFO | [crunchrelu_v3 seed=1337] step=2442/2442 tokens=20004864 train_loss=2.18064 lr=0.0001 step_ms=22.160 tok/s=369678 peakMB=1369.5 wall=58.3s
+2026-12-29 14:46:47,861 | INFO | [crunchrelu_v3 seed=1337] EVAL step=2442 tokens=20004864 val_loss=2.25734 ppl=9.56 (255.3 ms)
+2026-12-29 14:46:47,865 | INFO | [crunchrelu_v3 seed=1337] DONE final_val_loss=2.25734 tokens/s(wall)=341682 peakMB=1369.5 wall=58.5s
+2026-12-29 14:46:47,865 | INFO | [crunchrelu_v3 seed=1337] Crunch final params: [{'module': 'blocks.0.mlp.act', 'module_class': 'CrunchReLUV3', 'a': -0.1517329066991806, 'b': 0.05350729078054428, 'a_norm': 0.1517329066991806, 'b_norm': 0.05350729078054428}, {'module': 'blocks.1.mlp.act', 'module_class': 'CrunchReLUV3', 'a': -0.033021099865436554, 'b': -0.02102896384894848, 'a_norm': 0.033021099865436554, 'b_norm': 0.02102896384894848}, {'module': 'blocks.2.mlp.act', 'module_class': 'CrunchReLUV3', 'a': 0.023354975506663322, 'b': -0.011646744795143604, 'a_norm': 0.023354975506663322, 'b_norm': 0.011646744795143604}, {'module': 'blocks.3.mlp.act', 'module_class': 'CrunchReLUV3', 'a': -0.22918973863124847, 'b': -0.008609962649643421, 'a_norm': 0.22918973863124847, 'b_norm': 0.008609962649643421}, {'module': 'blocks.4.mlp.act', 'module_class': 'CrunchReLUV3', 'a': -0.300233393907547, 'b': -0.03621354326605797, 'a_norm': 0.300233393907547, 'b_norm': 0.03621354326605797}, {'module': 'blocks.5.mlp.act', 'module_class': 'CrunchReLUV3', 'a': -0.2574858069419861, 'b': -0.12608715891838074, 'a_norm': 0.2574858069419861, 'b_norm': 0.12608715891838074}]
