@@ -92,7 +92,11 @@ def build_activation(
     if name == "crunchrelu_fixed":
         return FixedCrunchReLU(a=crunch_init_a, b=crunch_init_b)
     if name == "crunchrelu_v2":
-        return CrunchReLUV2(init_a=crunch_init_a, init_b=crunch_init_b)
+        return CrunchReLUV2(
+            init_a=crunch_init_a,
+            init_b=crunch_init_b,
+            use_cuda_kernel=use_cuda_kernel,
+        )
     if name == "crunchrelu_v1_scaled":
         return ScaledCrunchReLUV1(
             init_a=crunch_init_a,
@@ -104,7 +108,11 @@ def build_activation(
         # Parameter-free evaluation of the V2 math with fixed (a, b).
         return _FixedCrunchReLUV2(a=crunch_init_a, b=crunch_init_b)
     if name == "crunchrelu_v3":
-        return CrunchReLUV3(init_a=crunch_init_a, init_b=crunch_init_b)
+        return CrunchReLUV3(
+            init_a=crunch_init_a,
+            init_b=crunch_init_b,
+            use_cuda_kernel=use_cuda_kernel,
+        )
     if name == "crunchrelu_v3_fixed":
         return _FixedCrunchReLUV3(a=crunch_init_a, b=crunch_init_b)
     raise ValueError(

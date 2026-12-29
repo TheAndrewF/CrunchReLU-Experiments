@@ -31,7 +31,7 @@ created only for completed, checked-in results — never for partial runs.
 
 | Path | Contents |
 |---|---|
-| `activations/` | `crunchrelu.py` (published V1), `crunchrelu_variants.py` (V2, V3, scaled V1 control), `cubic_polyrelu.py` (preserved PolyReLU-era legacy module, not used in runs). |
+| `activations/` | `crunchrelu.py` (published V1), `crunchrelu_variants.py` (V2, V3, scaled V1 control), `crunchrelu_variants_cuda.py` (fused Triton CUDA kernels for V2/V3), `cubic_polyrelu.py` (preserved PolyReLU-era legacy module, not used in runs). |
 | `benchmarks/` | `verify_activation.py` (gradcheck + stability + `torch.compile` gate + CUDA-event timing), `analyze_llm_runs.py`, `plot_llm_runs.py`, `paper_report.py`, `plot_activation_shapes.py`, `build_paper_assets.py`. |
 | `models/` | `gpt.py` (matched GPT + activation registry), `train_llm.py` (matched training harness), `prepare_data.py` (deterministic TinyStories BPE cache builder). |
 | `results/` | Append-only timestamped run outputs (`results/YYYYMMDD_HHMMSS_<run_label>/`): verification gates, smoke tests, probes, ablations, pilot, 3-seed comparisons, and analysis reports. |
@@ -94,9 +94,11 @@ Paired 95% Student-*t* intervals (3 seed pairs):
 Conservative interpretation:
 
 - At 100M tokens, **V3 had the best mean** and a three-seed paired interval
-  versus ReLU² that excludes zero in this single setting. V3 is still slower
-  (110.2 vs 71.0 ms/step vs ReLU²; 74.4k vs 115.4k tok/s) and uses more memory
-  (3,418.7 vs 2,702.9 MB), so this is not an efficiency win.
+  versus ReLU² that excludes zero in this single setting. In the archived
+  `exp-100m` run (pure-PyTorch V2/V3 path, before the fused kernels below), V3
+  was slower (110.2 vs 71.0 ms/step vs ReLU²; 74.4k vs 115.4k tok/s) and used
+  more memory (3,418.7 vs 2,702.9 MB), so that run alone was not an efficiency
+  win.
 - The V2 result changed with scale: it tied GELU at 20M but is clearly behind
   at 100M. This is exactly why the claims stay scoped to the measured setting.
 - Results cover two scales, one synthetic-stories dataset, one architecture
@@ -106,6 +108,47 @@ Canonical report: `results/20261229_140007_analysis_100m_3seed_canonical_final/`
 (earlier `results/20261229_135928_analysis_100m_3seed_canonical/` is the
 first-generation report from the same run, before plot titles were
 parameterized and paired CIs added to the report).
+
+## Fused Triton kernels for V2/V3 (post-100M engineering)
+
+The `exp-100m` loss table above was produced with the pure-PyTorch V2/V3
+implementations and is unchanged. After that run, V2 and V3 received fused
+Triton CUDA forward/backward kernels in `activations/crunchrelu_variants_cuda.py`.
+The kernels run only in eager CUDA mode with fp16/bf16/fp32; `torch.compile`
+tracing and float64 gradcheck keep using the pure-PyTorch path. Both variants
+pass the full verification gate:
+
+- `results/20261229_140843_verify_CrunchReLUV2/`
+- `results/20261229_140949_verify_CrunchReLUV3/`
+
+Matched 1M-token A/B probes (21M-param GPT, seed 1337, identical data and
+training arguments; only the V2/V3 execution path changed):
+
+| Activation | Path | Wall time (s) | Logged step ms | Wall tok/s | Peak MB | Final val loss |
+|---|---|---:|---:|---:|---:|---:|
+| GELU | probe baseline | 6.77 | 50.3–50.7 | 148,849 | 2,229.6 | 4.00217 |
+| ReLU² | probe baseline | 9.47 | 70.7 | 106,423 | 2,702.9 | 3.99233 |
+| V2 | pure PyTorch | 14.17 | 105.3–105.9 | 71,096 | 3,418.7 | 4.15477 |
+| V2 | fused Triton | 6.73 | 50.3 | 149,641 | 2,229.1 | 4.15380 |
+| V3 | pure PyTorch | 14.96 | 111.5–111.9 | 67,363 | 3,418.7 | 3.98676 |
+| V3 | fused Triton | 6.74 | 50.4 | 149,422 | 2,230.0 | 3.98906 |
+
+Conservative reading:
+
+- The kernels remove the V2/V3 training overhead: wall time drops **2.10× for
+  V2** and **2.22× for V3**, peak memory falls from **3,418.7 MB to about
+  2,230 MB** (GELU-level), and step time drops from ~105/112 ms to ~50 ms,
+  matching GELU in this probe.
+- The fused kernels compute internally in fp32, so they are not bitwise
+  identical to the pure-PyTorch bf16 path. The 1M-token V3 loss moved by
+  `+0.00230` and V2 by `-0.00097`; that single-seed probe is a speed/memory
+  check, not evidence of a quality change.
+- These kernels are engineering work after `exp-100m`. No 3-seed 100M rerun
+  with the kernels has been done yet, so the 100M loss claims above still come
+  from the pure-PyTorch runs.
+
+Probe outputs: `results/20261229_141240_probe_21m_scale_pure_torch/` and
+`results/20261229_141126_probe_21m_scale_fused_kernel/`.
 
 ## Reproducing
 

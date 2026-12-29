@@ -50,7 +50,28 @@ import torch.nn as nn
 
 from polycrunch.torch import crunchrelu_torch
 
+from . import crunchrelu_variants_cuda as _variants_cuda
+
 __all__ = ["CrunchReLUV2", "CrunchReLUV3", "ScaledCrunchReLUV1"]
+
+
+def _eager_triton_ok(module: nn.Module, x: torch.Tensor) -> bool:
+    """Dispatch rule shared by V2/V3: fused Triton only in eager CUDA mode.
+
+    ``torch.compiler.is_compiling()`` is a Dynamo constant, so compiled graphs
+    always trace the pure-PyTorch branch. float64 and non-CUDA tensors also
+    take that branch, which keeps the float64 gradcheck independent of the
+    kernel.
+    """
+    return bool(
+        module.use_cuda_kernel
+        and not torch.compiler.is_compiling()
+        and x.is_cuda
+        and x.dtype in _variants_cuda.SUPPORTED_DTYPES
+        and module.a.device == x.device
+        and module.b.device == x.device
+        and _variants_cuda.is_available()
+    )
 
 
 class CrunchReLUV2(nn.Module):
@@ -68,14 +89,19 @@ class CrunchReLUV2(nn.Module):
         init_b: float = 0.0,
         per_channel: bool = False,
         features: int = 1,
+        use_cuda_kernel: bool = True,
     ) -> None:
         super().__init__()
         shape = (features,) if per_channel else ()
         self.a = nn.Parameter(torch.full(shape, float(init_a)))
         self.b = nn.Parameter(torch.full(shape, float(init_b)))
         self.per_channel = per_channel
+        self.use_cuda_kernel = bool(use_cuda_kernel)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
+        if _eager_triton_ok(self, x):
+            return _variants_cuda.crunchrelu_v2_cuda_autograd(x, self.a, self.b)
+
         a = self.a.to(dtype=x.dtype)
         b = self.b.to(dtype=x.dtype)
 
@@ -133,14 +159,19 @@ class CrunchReLUV3(nn.Module):
         init_b: float = 0.0,
         per_channel: bool = False,
         features: int = 1,
+        use_cuda_kernel: bool = True,
     ) -> None:
         super().__init__()
         shape = (features,) if per_channel else ()
         self.a = nn.Parameter(torch.full(shape, float(init_a)))
         self.b = nn.Parameter(torch.full(shape, float(init_b)))
         self.per_channel = per_channel
+        self.use_cuda_kernel = bool(use_cuda_kernel)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
+        if _eager_triton_ok(self, x):
+            return _variants_cuda.crunchrelu_v3_cuda_autograd(x, self.a, self.b)
+
         a = self.a.to(dtype=x.dtype)
         b = self.b.to(dtype=x.dtype)
 

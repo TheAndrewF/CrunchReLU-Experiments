@@ -1,0 +1,7 @@
+2026-12-29 14:13:14,161 | INFO | [relu2 seed=1337] params=20946836 (raw=20946816, act=0, dummy=20) steps=123 tokens=1007616
+2026-12-29 14:13:14,898 | INFO | [relu2 seed=1337] step=0 val_loss=9.13092 ppl=9236.54
+2026-12-29 14:13:22,050 | INFO | [relu2 seed=1337] step=100/123 tokens=819200 train_loss=5.58224 lr=0.001 step_ms=71.267 tok/s=114948 peakMB=2702.9 wall=7.2s
+2026-12-29 14:13:23,679 | INFO | [relu2 seed=1337] step=123/123 tokens=1007616 train_loss=4.02505 lr=0.000104 step_ms=70.512 tok/s=116178 peakMB=2702.9 wall=8.8s
+2026-12-29 14:13:24,423 | INFO | [relu2 seed=1337] EVAL step=123 tokens=1007616 val_loss=3.98633 ppl=53.86 (743.7 ms)
+2026-12-29 14:13:24,424 | INFO | [relu2 seed=1337] DONE final_val_loss=3.98633 tokens/s(wall)=105785 peakMB=2702.9 wall=9.5s
+2026-12-29 14:13:24,424 | INFO | [relu2 seed=1337] Crunch final params: []
