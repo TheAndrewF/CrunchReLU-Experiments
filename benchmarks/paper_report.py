@@ -115,6 +115,39 @@ def _fmt(mean: float | None, std: float | None, digits: int = 5) -> str:
     return f"{mean:.{digits}f} ± {std:.{digits}f}"
 
 
+def _t_crit_95(n_pairs: int) -> float | None:
+    """Two-sided 95% Student-t critical value for ``n_pairs - 1`` df."""
+    df = n_pairs - 1
+    if df < 1:
+        return None
+    # Exact table for small samples; scipy is used when available.
+    table = {
+        1: 12.7062047361747,
+        2: 4.30265272974947,
+        3: 3.18244630528426,
+        4: 2.77644510519779,
+        5: 2.57058183563631,
+        6: 2.44691184879168,
+        7: 2.36462425159278,
+        8: 2.30600413520417,
+        9: 2.26215716279820,
+        10: 2.22813885198627,
+        11: 2.20098516008295,
+        12: 2.17881282966723,
+        13: 2.16036865646101,
+        14: 2.14478668791693,
+        15: 2.13144954555932,
+    }
+    if df in table:
+        return table[df]
+    try:
+        from scipy.stats import t as student_t
+
+        return float(student_t.ppf(0.975, df))
+    except Exception:
+        return None
+
+
 def load_run(sub: Path, source_dir: Path) -> dict[str, Any] | None:
     summary_path = sub / "summary.json"
     eval_path = sub / "eval.csv"
@@ -304,10 +337,27 @@ def aggregate(runs: list[dict[str, Any]]) -> dict[str, Any]:
                 if r["seed"] in ref_by_seed
             ]
             if deltas:
+                mean = _mean(deltas)
+                std = _std(deltas)
+                tcrit = _t_crit_95(len(deltas))
+                if mean is not None and std is not None and tcrit is not None:
+                    margin = tcrit * std / math.sqrt(len(deltas))
+                    ci_low = mean - margin
+                    ci_high = mean + margin
+                else:
+                    margin = None
+                    ci_low = None
+                    ci_high = None
                 out[act] = {
                     "n_pairs": len(deltas),
-                    "mean": _mean(deltas),
-                    "std": _std(deltas),
+                    "mean": mean,
+                    "std": std,
+                    "ci95_margin": margin,
+                    "ci95_low": ci_low,
+                    "ci95_high": ci_high,
+                    "ci95_excludes_zero": (
+                        None if ci_low is None or ci_high is None else (ci_low > 0 or ci_high < 0)
+                    ),
                     "deltas": deltas,
                 }
         return out
@@ -350,6 +400,30 @@ def render_markdown(report: dict[str, Any]) -> str:
             f"{_fmt(g['peak_mem_allocated_mb']['mean'], g['peak_mem_allocated_mb']['std'], 1)} | "
             f"{g['total_params']:,} |"
         )
+    lines.append("\n## Paired deltas with 95% Student-t intervals\n")
+    lines.append(
+        "| Comparison | Δ mean ± std (n pairs) | 95% CI | Excludes zero |"
+    )
+    lines.append("|---|---:|---:|---|")
+    for ref_label, key in (("vs GELU", "paired_deltas_vs_gelu"), ("vs ReLU²", "paired_deltas_vs_relu2")):
+        for act in CANONICAL_ORDER:
+            delta = report.get(key, {}).get(act)
+            if not delta:
+                continue
+            g = report["groups"].get(act, {})
+            name = g.get("display", DISPLAY.get(act, act))
+            ci_low = delta.get("ci95_low")
+            ci_high = delta.get("ci95_high")
+            if ci_low is not None and ci_high is not None:
+                ci_txt = f"[{ci_low:+.5f}, {ci_high:+.5f}]"
+                excl = "yes" if delta.get("ci95_excludes_zero") else "no"
+            else:
+                ci_txt = "n/a"
+                excl = "n/a"
+            lines.append(
+                f"| {name} {ref_label} | {delta['mean']:+.5f} ± {delta['std']:.5f} "
+                f"({delta['n_pairs']}) | {ci_txt} | {excl} |"
+            )
     lines.append("\n## Learned activation parameters by layer (mean across seeds)\n")
     for act in CANONICAL_ORDER:
         g = report["groups"].get(act)
@@ -375,6 +449,11 @@ def render_markdown(report: dict[str, Any]) -> str:
 def plot_report(report: dict[str, Any], runs: list[dict[str, Any]], out_dir: Path) -> list[Path]:
     written: list[Path] = []
     by_act_seed = {(r["activation"], r["seed"]): r for r in runs}
+    final_tokens = max(
+        (int(point["tokens"]) for r in runs for point in r["eval_curve"]),
+        default=0,
+    )
+    n_seeds_max = max((len(g["seeds"]) for g in report["groups"].values()), default=1)
 
     fig, ax = plt.subplots(figsize=(8.4, 5.2), dpi=180)
     for act in CANONICAL_ORDER:
@@ -406,7 +485,10 @@ def plot_report(report: dict[str, Any], runs: list[dict[str, Any]], out_dir: Pat
             ax.fill_between(tokens, mean - std, mean + std, color=COLORS[act], alpha=0.14)
     ax.set_xlabel("Training tokens (millions)")
     ax.set_ylabel("Validation cross-entropy loss (nats/token)")
-    ax.set_title("Small-GPT validation loss by MLP activation (20M tokens, mean ± std over 3 seeds)")
+    ax.set_title(
+        f"Small-GPT validation loss by MLP activation "
+        f"({final_tokens:,} tokens, mean ± std over {n_seeds_max} seeds)"
+    )
     ax.grid(True, alpha=0.25)
     ax.legend(frameon=False, fontsize=7.6)
     fig.tight_layout()
@@ -424,7 +506,7 @@ def plot_report(report: dict[str, Any], runs: list[dict[str, Any]], out_dir: Pat
     ax.set_xticks(x)
     ax.set_xticklabels([PLOT_LABEL[a] for a in acts], fontsize=8.2)
     ax.set_ylabel("Final validation loss (nats/token; lower is better)")
-    ax.set_title("Final validation loss at 20,004,864 tokens (mean ± std)")
+    ax.set_title(f"Final validation loss at {final_tokens:,} tokens (mean ± std)")
     ymin = min(m - s for m, s in zip(means, stds))
     ymax = max(m + s for m, s in zip(means, stds))
     pad = max(0.01, 0.14 * (ymax - ymin))
@@ -476,7 +558,10 @@ def plot_report(report: dict[str, Any], runs: list[dict[str, Any]], out_dir: Pat
             ax_.grid(True, alpha=0.25)
             ax_.axhline(0.0, color="black", linewidth=0.6, alpha=0.4)
         axes[0].legend(frameon=False, fontsize=7.5)
-        fig.suptitle("Learned CrunchReLU parameters by layer (mean ± std over 3 seeds)", fontsize=10)
+        fig.suptitle(
+            f"Learned CrunchReLU parameters by layer (mean ± std over {n_seeds_max} seeds)",
+            fontsize=10,
+        )
         fig.tight_layout()
         p = out_dir / "learned_params_by_layer.png"
         fig.savefig(p)

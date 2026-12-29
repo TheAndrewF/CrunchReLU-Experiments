@@ -20,8 +20,8 @@ and results for that scale.
 
 | Tag | Scale | Model | Tokens | Status |
 |---|---|---|---|---|
-| `exp-20m` | 20M tokens | 6.88M-param GPT | 20,004,864 | Complete — 3 seeds, 5 activations + controls, verification gates, canonical report |
-| `exp-100m` | 100M tokens | 21.0M-param GPT (10 layers, 6 heads, `d_embd=384`) | 100,000,000 | In progress — results are added to `main` as runs complete; tag is created only when all 15 runs finish |
+| `exp-20m` | 20M tokens | 6.88M-param GPT (6 layers, 4 heads, `d_model=256`) | 20,004,864 | Complete — 3 seeds, 10 activation configurations + verification gates, canonical report |
+| `exp-100m` | 100M tokens | 20,946,836-param GPT (10 layers, 6 heads, `d_model=384`, `d_ff=1536`) | 100,007,936 | Complete — 3 seeds × 5 activations (GELU, ReLU², V1, V2, V3), canonical report with paired intervals |
 
 Tag naming rule: use `exp-<token-budget>`; if multiple model sizes are tested
 at the same token budget, extend the tag (for example `exp-100m-21m`). Tags are
@@ -67,6 +67,46 @@ Conservative interpretation:
 
 Canonical report: `results/20261228_131037_analysis_20m_3seed_canonical_final/`.
 
+## Result summary at 100M tokens (`exp-100m`)
+
+Final validation cross-entropy (nats/token; mean ± sample std over seeds
+1337–1339; lower is better; 20,946,836-param GPT; 100M-token budget):
+
+| Activation | Final val loss | Δ vs GELU | Δ vs ReLU² |
+|---|---:|---:|---:|
+| GELU | 1.71292 ± 0.00263 | — | +0.00125 ± 0.00237 |
+| ReLU² | 1.71166 ± 0.00037 | -0.00125 ± 0.00237 | — |
+| CrunchReLU V1 (learned) | 1.80805 ± 0.00397 | +0.09513 ± 0.00301 | +0.09638 ± 0.00400 |
+| CrunchReLU V2 (learned) | 1.75034 ± 0.00121 | +0.03743 ± 0.00329 | +0.03868 ± 0.00114 |
+| CrunchReLU V3 (learned) | **1.70658 ± 0.00112** | -0.00634 ± 0.00368 | -0.00508 ± 0.00147 |
+
+Paired 95% Student-*t* intervals (3 seed pairs):
+
+- **V3 − ReLU²:** `-0.00508 [-0.00874, -0.00143]` — excludes zero; V3 is
+  lower on all three seeds.
+- **V3 − GELU:** `-0.00634 [-0.01549, +0.00282]` — includes zero (all three
+  seeds are lower, but the three-seed interval is not conclusive).
+- **GELU − ReLU²:** `+0.00125 [-0.00464, +0.00714]` — statistically tied.
+- **V2** is `+0.03743 [+0.02926, +0.04560]` worse than GELU and
+  `+0.03868 [+0.03585, +0.04150]` worse than ReLU².
+- **V1** is clearly worse than both baselines.
+
+Conservative interpretation:
+
+- At 100M tokens, **V3 had the best mean** and a three-seed paired interval
+  versus ReLU² that excludes zero in this single setting. V3 is still slower
+  (110.2 vs 71.0 ms/step vs ReLU²; 74.4k vs 115.4k tok/s) and uses more memory
+  (3,418.7 vs 2,702.9 MB), so this is not an efficiency win.
+- The V2 result changed with scale: it tied GELU at 20M but is clearly behind
+  at 100M. This is exactly why the claims stay scoped to the measured setting.
+- Results cover two scales, one synthetic-stories dataset, one architecture
+  family, and three seeds. No universal-superiority claim is warranted.
+
+Canonical report: `results/20261229_140007_analysis_100m_3seed_canonical_final/`
+(earlier `results/20261229_135928_analysis_100m_3seed_canonical/` is the
+first-generation report from the same run, before plot titles were
+parameterized and paired CIs added to the report).
+
 ## Reproducing
 
 The rules in `AGENTS.md` apply to every new experiment.
@@ -102,7 +142,7 @@ python models/prepare_data.py --out-dir data/tinystories_bpe8k_100m \
   --seed 1337 --buffer-size 10000
 ```
 
-### 3. Training at 100M tokens (21M model)
+### 3. Training at 100M tokens (~21M-param model)
 
 ```bash
 python models/train_llm.py \
