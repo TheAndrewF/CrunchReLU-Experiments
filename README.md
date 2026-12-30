@@ -27,6 +27,24 @@ Tag naming rule: use `exp-<token-budget>`; if multiple model sizes are tested
 at the same token budget, extend the tag (for example `exp-100m-21m`). Tags are
 created only for completed, checked-in results — never for partial runs.
 
+## Experiment tracks: non-fused vs fused
+
+This repository keeps two experiment tracks separate and never pools them
+into a single canonical report:
+
+- **Non-fused track**: the original `exp-20m` and `exp-100m` runs, where V2
+  and V3 use the pure-PyTorch implementation. Outputs live under
+  `results/non-fused/`.
+- **Fused-kernel track**: post-100M reruns with the Triton CUDA kernels enabled
+  for V2/V3. Outputs live under `results/fused/`; run labels include
+  `fused_kernel`, and canonical reports use separate analysis directories.
+  Baseline, control, and fixed ablation activations are unchanged; the fixed
+  V2/V3 ablations remain pure-PyTorch.
+
+The `exp-20m` and `exp-100m` tags were created before this folder split. They
+are not moved; each tag remains a snapshot with its original flat `results/`
+layout.
+
 ## Layout
 
 | Path | Contents |
@@ -34,13 +52,14 @@ created only for completed, checked-in results — never for partial runs.
 | `activations/` | `crunchrelu.py` (published V1), `crunchrelu_variants.py` (V2, V3, scaled V1 control), `crunchrelu_variants_cuda.py` (fused Triton CUDA kernels for V2/V3), `cubic_polyrelu.py` (preserved PolyReLU-era legacy module, not used in runs). |
 | `benchmarks/` | `verify_activation.py` (gradcheck + stability + `torch.compile` gate + CUDA-event timing), `analyze_llm_runs.py`, `plot_llm_runs.py`, `paper_report.py`, `plot_activation_shapes.py`, `build_paper_assets.py`. |
 | `models/` | `gpt.py` (matched GPT + activation registry), `train_llm.py` (matched training harness), `prepare_data.py` (deterministic TinyStories BPE cache builder). |
-| `results/` | Append-only timestamped run outputs (`results/YYYYMMDD_HHMMSS_<run_label>/`): verification gates, smoke tests, probes, ablations, pilot, 3-seed comparisons, and analysis reports. |
+| `results/non-fused/` | Append-only timestamped outputs for the original pure-PyTorch track: verification gates, smoke tests, probes, ablations, pilot, 20M/100M 3-seed runs, and analyses. |
+| `results/fused/` | Append-only timestamped outputs for the fused-kernel track: V2/V3 fused verification gates, 1M A/B probes, kernel-backed 20M/100M 3-seed runs, and separate analyses. |
 | `environment/` | Captured environment (`environment.json`) and `pip-freeze.txt`. |
 | `data/` | Data attribution/license only. Binary token caches are not committed (see `data/README.md` for rebuild commands). |
 | `AGENTS.md` | Mandatory workspace rules: never overwrite runs, verification gate, strict CUDA-event timing, matched baselines. |
 | `LICENSE` | MIT (code and experiment outputs). |
 
-## Result summary at 20M tokens (`exp-20m`)
+## Non-fused results at 20M tokens (`exp-20m`)
 
 Final validation cross-entropy (nats/token; mean ± sample std over seeds
 1337–1339; lower is better; 6.88M-param GPT):
@@ -65,11 +84,11 @@ Conservative interpretation:
 - This is one controlled small-scale, three-seed setting without a clear
   efficiency advantage; it does not establish universal superiority.
 
-Canonical report: `results/20261228_131037_analysis_20m_3seed_canonical_final/`
+Canonical report: `results/non-fused/20261228_131037_analysis_20m_3seed_canonical_final/`
 (original pure-PyTorch V2/V3 run; a kernel-backed 3-seed rerun is reported
 below).
 
-## Result summary at 100M tokens (`exp-100m`)
+## Non-fused results at 100M tokens (`exp-100m`)
 
 Final validation cross-entropy (nats/token; mean ± sample std over seeds
 1337–1339; lower is better; 20,946,836-param GPT; 100M-token budget):
@@ -106,12 +125,12 @@ Conservative interpretation:
 - Results cover two scales, one synthetic-stories dataset, one architecture
   family, and three seeds. No universal-superiority claim is warranted.
 
-Canonical report: `results/20261229_140007_analysis_100m_3seed_canonical_final/`
-(earlier `results/20261229_135928_analysis_100m_3seed_canonical/` is the
+Canonical report: `results/non-fused/20261229_140007_analysis_100m_3seed_canonical_final/`
+(earlier `results/non-fused/20261229_135928_analysis_100m_3seed_canonical/` is the
 first-generation report from the same run, before plot titles were
 parameterized and paired CIs added to the report).
 
-## Fused Triton kernels for V2/V3 (post-100M engineering)
+## Fused Triton-kernel experiments
 
 The `exp-100m` loss table above was produced with the pure-PyTorch V2/V3
 implementations and is unchanged. After that run, V2 and V3 received fused
@@ -120,8 +139,8 @@ The kernels run only in eager CUDA mode with fp16/bf16/fp32; `torch.compile`
 tracing and float64 gradcheck keep using the pure-PyTorch path. Both variants
 pass the full verification gate:
 
-- `results/20261229_140843_verify_CrunchReLUV2/`
-- `results/20261229_140949_verify_CrunchReLUV3/`
+- `results/fused/20261229_140843_verify_CrunchReLUV2/`
+- `results/fused/20261229_140949_verify_CrunchReLUV3/`
 
 Matched 1M-token A/B probes (21M-param GPT, seed 1337, identical data and
 training arguments; only the V2/V3 execution path changed):
@@ -145,14 +164,15 @@ Conservative reading:
   identical to the pure-PyTorch bf16 path. The 1M-token V3 loss moved by
   `+0.00230` and V2 by `-0.00097`; that single-seed probe is a speed/memory
   check, not evidence of a quality change.
-- These kernels are engineering work after `exp-100m`. No 3-seed 100M rerun
-  with the kernels has been done yet, so the 100M loss claims above still come
-  from the pure-PyTorch runs.
+- The non-fused loss claims above come from the pure-PyTorch runs. The
+  kernel-backed 20M and 100M reruns are reported separately below, each with
+  its own run and canonical analysis directories; results from the two tracks
+  are never pooled.
 
-Probe outputs: `results/20261229_141240_probe_21m_scale_pure_torch/` and
-`results/20261229_141126_probe_21m_scale_fused_kernel/`.
+Probe outputs: `results/non-fused/20261229_141240_probe_21m_scale_pure_torch/` and
+`results/fused/20261229_141126_probe_21m_scale_fused_kernel/`.
 
-### Kernel-backed 20M-token 3-seed rerun
+### Fused-kernel 20M-token 3-seed rerun
 
 The full canonical 30-run 20M suite (10 activations × seeds 1337–1339,
 6.88M-param GPT) was rerun with the fused V2/V3 path enabled. The fixed V2/V3
@@ -188,9 +208,56 @@ Conservative reading:
   `-0.00022` versus the original run; baseline GELU/ReLU² also shifted
   slightly from run-to-run nondeterminism. This is not a quality claim.
 
-Run output: `results/20261229_141737_llm_20m_3seed_fused_kernel/`;
+Run output: `results/fused/20261229_141737_llm_20m_3seed_fused_kernel/`;
 canonical report:
-`results/20261229_145413_analysis_20m_3seed_fused_kernel_canonical/`.
+`results/fused/20261229_145413_analysis_20m_3seed_fused_kernel_canonical/`.
+
+### Fused-kernel 100M-token 3-seed rerun
+
+The canonical 100M-token 15-run suite (GELU, ReLU², V1, V2, V3 × seeds
+1337–1339; 20,946,836-param GPT) was rerun with the fused V2/V3 path enabled.
+All other training settings match the original 100M run. The original
+non-fused table above is unchanged.
+
+| Activation | Path | Final val loss | Step ms (event) | Event tok/s | Peak MB |
+|---|---|---:|---:|---:|---:|
+| GELU | 100M original | 1.71292 | 50.58 | 161,989 | 2,229.8 |
+| GELU | 100M kernel run | 1.71379 | 49.69 | 164,957 | 2,229.8 |
+| ReLU² | 100M original | 1.71166 | 70.97 | 115,429 | 2,702.9 |
+| ReLU² | 100M kernel run | 1.71088 | 72.25 | 114,156 | 2,702.9 |
+| V1 (learned) | 100M original | 1.80805 | 53.31 | 153,685 | 2,229.7 |
+| V1 (learned) | 100M kernel run | 1.80666 | 50.34 | 162,811 | 2,229.7 |
+| V2 (learned) | 100M original (pure PyTorch) | 1.75034 | 101.29 | 80,954 | 3,418.7 |
+| V2 (learned) | 100M kernel run | 1.75159 | **49.13** | **166,914** | **2,229.7** |
+| V3 (learned) | 100M original (pure PyTorch) | 1.70658 | 110.22 | 74,381 | 3,418.7 |
+| V3 (learned) | 100M kernel run | 1.70749 | **47.50** | **172,475** | **2,230.0** |
+
+Conservative reading:
+
+- The fused path is **2.06× faster per step for V2** (101.29 → 49.13 ms) and
+  **2.32× faster for V3** (110.22 → 47.50 ms), reaching GELU-level step time.
+  Peak memory falls by **~1,189 MB** (3,418.7 → ~2,230 MB, GELU-level), and
+  V2/V3 event throughput rises from ~81k/74k to ~167k/172k tok/s.
+- Losses are essentially unchanged: V2 `+0.00125`, V3 `+0.00091`. Baselines
+  also shifted slightly (GELU `+0.00087`, ReLU² `-0.00079`, V1 `-0.00138`)
+  from fp32-vs-bf16 internal rounding and run-to-run nondeterminism. This is
+  not a quality claim.
+- Paired 95% Student-*t* intervals in the kernel-backed 100M rerun:
+  - **V2 − GELU:** `+0.03780 [+0.03375, +0.04185]` — worse than GELU.
+  - **V2 − ReLU²:** `+0.04071 [+0.03470, +0.04672]` — worse than ReLU².
+  - **V3 − GELU:** `-0.00630 [-0.01072, -0.00188]` — excludes zero in this
+    rerun.
+  - **V3 − ReLU²:** `-0.00339 [-0.01330, +0.00652]` — includes zero; not
+    conclusive versus ReLU² in this rerun.
+- V3 has the best mean in both 100M runs, but the 3-seed intervals are
+  borderline and flip across reruns: the non-fused run’s V3 − ReLU² interval
+  excluded zero while V3 − GELU included zero; the fused run shows the reverse.
+  The conservative conclusion is that V3 is competitive with the strongest
+  baselines at 100M in this single setting, not that it robustly beats both.
+
+Run output: `results/fused/20261229_145733_llm_100m_21m_3seed_fused_kernel/`;
+canonical report:
+`results/fused/20261229_175041_analysis_100m_3seed_fused_kernel_canonical/`.
 
 ## Reproducing
 
@@ -206,7 +273,7 @@ Every new or modified activation must pass `torch.autograd.gradcheck`
 (float64), finiteness across `[-100, 100]` in float32/bfloat16 (forward and
 backward), and `torch.compile(..., fullgraph=True)` forward/backward before
 training. Verification runs write to a fresh timestamped directory under
-`results/`.
+`results/non-fused/` or `results/fused/` depending on the track.
 
 ### 2. Token cache
 
@@ -229,21 +296,41 @@ python models/prepare_data.py --out-dir data/tinystories_bpe8k_100m \
 
 ### 3. Training at 100M tokens (~21M-param model)
 
+Non-fused track (pure-PyTorch V2/V3, `--no-cuda-kernel`):
+
 ```bash
 python models/train_llm.py \
+  --results-dir results/non-fused \
   --data-dir data/tinystories_bpe8k_100m \
   --activations gelu relu2 crunchrelu crunchrelu_v2 crunchrelu_v3 \
   --seeds 1337 1338 1339 \
   --max-tokens 100000000 \
   --n-layer 10 --n-head 6 --n-embd 384 --d-ff 1536 \
   --warmup-steps 500 --eval-interval 500 --log-interval 250 \
+  --no-cuda-kernel \
   --run-label llm_100m_21m_3seed_main
+```
+
+Fused-kernel track (default eager-CUDA Triton V2/V3 path):
+
+```bash
+python models/train_llm.py \
+  --results-dir results/fused \
+  --data-dir data/tinystories_bpe8k_100m \
+  --activations gelu relu2 crunchrelu crunchrelu_v2 crunchrelu_v3 \
+  --seeds 1337 1338 1339 \
+  --max-tokens 100000000 \
+  --n-layer 10 --n-head 6 --n-embd 384 --d-ff 1536 \
+  --warmup-steps 500 --eval-interval 500 --log-interval 250 \
+  --run-label llm_100m_21m_3seed_fused_kernel
 ```
 
 ### 4. Analysis
 
 See `benchmarks/paper_report.py --help` and `benchmarks/analyze_llm_runs.py --help`.
-Every analysis writes a new timestamped directory under `results/`.
+Analyze each track separately with `--results-dir results/<track>` and
+`--run-dirs results/<track>/<run_dir>`; every analysis writes a new
+timestamped directory under that track, never pooled across tracks.
 
 ## Provenance
 

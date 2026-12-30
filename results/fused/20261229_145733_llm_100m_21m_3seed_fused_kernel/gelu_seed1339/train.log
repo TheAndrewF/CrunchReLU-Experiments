@@ -1,0 +1,78 @@
+2026-12-29 15:18:59,217 | INFO | [gelu seed=1339] params=20946836 (raw=20946816, act=0, dummy=20) steps=12208 tokens=100007936
+2026-12-29 15:18:59,729 | INFO | [gelu seed=1339] step=0 val_loss=9.08401 ppl=8813.23
+2026-12-29 15:19:12,279 | INFO | [gelu seed=1339] step=250/12208 tokens=2048000 train_loss=5.18137 lr=0.0005 step_ms=50.011 tok/s=163804 peakMB=2229.9 wall=12.5s
+2026-12-29 15:19:24,822 | INFO | [gelu seed=1339] step=500/12208 tokens=4096000 train_loss=3.38933 lr=0.001 step_ms=49.989 tok/s=163877 peakMB=2229.9 wall=25.1s
+2026-12-29 15:19:25,335 | INFO | [gelu seed=1339] EVAL step=500 tokens=4096000 val_loss=3.15747 ppl=23.51 (512.9 ms)
+2026-12-29 15:19:37,866 | INFO | [gelu seed=1339] step=750/12208 tokens=6144000 train_loss=2.92157 lr=0.000999 step_ms=49.932 tok/s=164063 peakMB=2229.9 wall=38.1s
+2026-12-29 15:19:50,392 | INFO | [gelu seed=1339] step=1000/12208 tokens=8192000 train_loss=2.64369 lr=0.000996 step_ms=49.915 tok/s=164120 peakMB=2229.9 wall=50.7s
+2026-12-29 15:19:50,906 | INFO | [gelu seed=1339] EVAL step=1000 tokens=8192000 val_loss=2.59760 ppl=13.43 (513.1 ms)
+2026-12-29 15:20:03,447 | INFO | [gelu seed=1339] step=1250/12208 tokens=10240000 train_loss=2.48487 lr=0.000991 step_ms=49.974 tok/s=163926 peakMB=2229.9 wall=63.7s
+2026-12-29 15:20:15,996 | INFO | [gelu seed=1339] step=1500/12208 tokens=12288000 train_loss=2.37133 lr=0.000984 step_ms=50.010 tok/s=163806 peakMB=2229.9 wall=76.3s
+2026-12-29 15:20:16,510 | INFO | [gelu seed=1339] EVAL step=1500 tokens=12288000 val_loss=2.37494 ppl=10.75 (512.5 ms)
+2026-12-29 15:20:29,057 | INFO | [gelu seed=1339] step=1750/12208 tokens=14336000 train_loss=2.29150 lr=0.000975 step_ms=49.996 tok/s=163853 peakMB=2229.9 wall=89.3s
+2026-12-29 15:20:41,594 | INFO | [gelu seed=1339] step=2000/12208 tokens=16384000 train_loss=2.22391 lr=0.000964 step_ms=49.959 tok/s=163975 peakMB=2229.9 wall=101.9s
+2026-12-29 15:20:42,108 | INFO | [gelu seed=1339] EVAL step=2000 tokens=16384000 val_loss=2.25161 ppl=9.50 (512.5 ms)
+2026-12-29 15:20:54,643 | INFO | [gelu seed=1339] step=2250/12208 tokens=18432000 train_loss=2.17890 lr=0.000951 step_ms=49.955 tok/s=163988 peakMB=2229.9 wall=114.9s
+2026-12-29 15:21:07,192 | INFO | [gelu seed=1339] step=2500/12208 tokens=20480000 train_loss=2.13392 lr=0.000937 step_ms=50.002 tok/s=163835 peakMB=2229.9 wall=127.5s
+2026-12-29 15:21:07,707 | INFO | [gelu seed=1339] EVAL step=2500 tokens=20480000 val_loss=2.16682 ppl=8.73 (513.8 ms)
+2026-12-29 15:21:20,249 | INFO | [gelu seed=1339] step=2750/12208 tokens=22528000 train_loss=2.09798 lr=0.000921 step_ms=49.985 tok/s=163890 peakMB=2229.9 wall=140.5s
+2026-12-29 15:21:32,795 | INFO | [gelu seed=1339] step=3000/12208 tokens=24576000 train_loss=2.06508 lr=0.000903 step_ms=49.991 tok/s=163870 peakMB=2229.9 wall=153.1s
+2026-12-29 15:21:33,309 | INFO | [gelu seed=1339] EVAL step=3000 tokens=24576000 val_loss=2.10899 ppl=8.24 (512.9 ms)
+2026-12-29 15:21:45,859 | INFO | [gelu seed=1339] step=3250/12208 tokens=26624000 train_loss=2.04335 lr=0.000883 step_ms=50.012 tok/s=163802 peakMB=2229.9 wall=166.1s
+2026-12-29 15:21:58,401 | INFO | [gelu seed=1339] step=3500/12208 tokens=28672000 train_loss=2.01838 lr=0.000862 step_ms=49.973 tok/s=163929 peakMB=2229.9 wall=178.7s
+2026-12-29 15:21:58,915 | INFO | [gelu seed=1339] EVAL step=3500 tokens=28672000 val_loss=2.06331 ppl=7.87 (513.6 ms)
+2026-12-29 15:22:11,454 | INFO | [gelu seed=1339] step=3750/12208 tokens=30720000 train_loss=1.99740 lr=0.00084 step_ms=49.966 tok/s=163951 peakMB=2229.9 wall=191.7s
+2026-12-29 15:22:23,994 | INFO | [gelu seed=1339] step=4000/12208 tokens=32768000 train_loss=1.97761 lr=0.000816 step_ms=49.969 tok/s=163941 peakMB=2229.9 wall=204.3s
+2026-12-29 15:22:24,507 | INFO | [gelu seed=1339] EVAL step=4000 tokens=32768000 val_loss=2.02162 ppl=7.55 (511.6 ms)
+2026-12-29 15:22:37,047 | INFO | [gelu seed=1339] step=4250/12208 tokens=34816000 train_loss=1.95773 lr=0.000791 step_ms=49.968 tok/s=163945 peakMB=2229.9 wall=217.3s
+2026-12-29 15:22:49,585 | INFO | [gelu seed=1339] step=4500/12208 tokens=36864000 train_loss=1.94409 lr=0.000765 step_ms=49.958 tok/s=163978 peakMB=2229.9 wall=229.9s
+2026-12-29 15:22:50,099 | INFO | [gelu seed=1339] EVAL step=4500 tokens=36864000 val_loss=1.98696 ppl=7.29 (512.5 ms)
+2026-12-29 15:23:02,644 | INFO | [gelu seed=1339] step=4750/12208 tokens=38912000 train_loss=1.91961 lr=0.000738 step_ms=49.991 tok/s=163871 peakMB=2229.9 wall=242.9s
+2026-12-29 15:23:15,263 | INFO | [gelu seed=1339] step=5000/12208 tokens=40960000 train_loss=1.90489 lr=0.00071 step_ms=50.275 tok/s=162945 peakMB=2229.9 wall=255.5s
+2026-12-29 15:23:15,776 | INFO | [gelu seed=1339] EVAL step=5000 tokens=40960000 val_loss=1.95486 ppl=7.06 (513.3 ms)
+2026-12-29 15:23:28,319 | INFO | [gelu seed=1339] step=5250/12208 tokens=43008000 train_loss=1.89445 lr=0.000681 step_ms=49.977 tok/s=163915 peakMB=2229.9 wall=268.6s
+2026-12-29 15:23:40,853 | INFO | [gelu seed=1339] step=5500/12208 tokens=45056000 train_loss=1.87540 lr=0.000652 step_ms=49.942 tok/s=164031 peakMB=2229.9 wall=281.1s
+2026-12-29 15:23:41,365 | INFO | [gelu seed=1339] EVAL step=5500 tokens=45056000 val_loss=1.92960 ppl=6.89 (512.1 ms)
+2026-12-29 15:23:53,899 | INFO | [gelu seed=1339] step=5750/12208 tokens=47104000 train_loss=1.85595 lr=0.000623 step_ms=49.949 tok/s=164008 peakMB=2229.9 wall=294.2s
+2026-12-29 15:24:06,240 | INFO | [gelu seed=1339] step=6000/12208 tokens=49152000 train_loss=1.84782 lr=0.000593 step_ms=49.136 tok/s=166721 peakMB=2229.9 wall=306.5s
+2026-12-29 15:24:06,725 | INFO | [gelu seed=1339] EVAL step=6000 tokens=49152000 val_loss=1.90493 ppl=6.72 (484.4 ms)
+2026-12-29 15:24:18,555 | INFO | [gelu seed=1339] step=6250/12208 tokens=51200000 train_loss=1.83572 lr=0.000563 step_ms=47.176 tok/s=173649 peakMB=2229.9 wall=318.8s
+2026-12-29 15:24:30,386 | INFO | [gelu seed=1339] step=6500/12208 tokens=53248000 train_loss=1.81541 lr=0.000532 step_ms=47.176 tok/s=173646 peakMB=2229.9 wall=330.7s
+2026-12-29 15:24:30,872 | INFO | [gelu seed=1339] EVAL step=6500 tokens=53248000 val_loss=1.87885 ppl=6.55 (484.2 ms)
+2026-12-29 15:24:42,713 | INFO | [gelu seed=1339] step=6750/12208 tokens=55296000 train_loss=1.80298 lr=0.000502 step_ms=47.219 tok/s=173491 peakMB=2229.9 wall=343.0s
+2026-12-29 15:24:54,548 | INFO | [gelu seed=1339] step=7000/12208 tokens=57344000 train_loss=1.78994 lr=0.000473 step_ms=47.191 tok/s=173593 peakMB=2229.9 wall=354.8s
+2026-12-29 15:24:55,032 | INFO | [gelu seed=1339] EVAL step=7000 tokens=57344000 val_loss=1.85810 ppl=6.41 (483.7 ms)
+2026-12-29 15:25:06,867 | INFO | [gelu seed=1339] step=7250/12208 tokens=59392000 train_loss=1.78150 lr=0.000443 step_ms=47.195 tok/s=173578 peakMB=2229.9 wall=367.1s
+2026-12-29 15:25:18,704 | INFO | [gelu seed=1339] step=7500/12208 tokens=61440000 train_loss=1.76484 lr=0.000414 step_ms=47.201 tok/s=173555 peakMB=2229.9 wall=379.0s
+2026-12-29 15:25:19,190 | INFO | [gelu seed=1339] EVAL step=7500 tokens=61440000 val_loss=1.83382 ppl=6.26 (484.3 ms)
+2026-12-29 15:25:31,031 | INFO | [gelu seed=1339] step=7750/12208 tokens=63488000 train_loss=1.75975 lr=0.000385 step_ms=47.215 tok/s=173503 peakMB=2229.9 wall=391.3s
+2026-12-29 15:25:42,864 | INFO | [gelu seed=1339] step=8000/12208 tokens=65536000 train_loss=1.75023 lr=0.000358 step_ms=47.185 tok/s=173613 peakMB=2229.9 wall=403.1s
+2026-12-29 15:25:43,349 | INFO | [gelu seed=1339] EVAL step=8000 tokens=65536000 val_loss=1.81502 ppl=6.14 (483.8 ms)
+2026-12-29 15:25:55,186 | INFO | [gelu seed=1339] step=8250/12208 tokens=67584000 train_loss=1.74278 lr=0.000331 step_ms=47.201 tok/s=173557 peakMB=2229.9 wall=415.5s
+2026-12-29 15:26:07,020 | INFO | [gelu seed=1339] step=8500/12208 tokens=69632000 train_loss=1.72942 lr=0.000305 step_ms=47.182 tok/s=173626 peakMB=2229.9 wall=427.3s
+2026-12-29 15:26:07,505 | INFO | [gelu seed=1339] EVAL step=8500 tokens=69632000 val_loss=1.79716 ppl=6.03 (484.1 ms)
+2026-12-29 15:26:19,339 | INFO | [gelu seed=1339] step=8750/12208 tokens=71680000 train_loss=1.72080 lr=0.00028 step_ms=47.187 tok/s=173606 peakMB=2229.9 wall=439.6s
+2026-12-29 15:26:31,169 | INFO | [gelu seed=1339] step=9000/12208 tokens=73728000 train_loss=1.70781 lr=0.000257 step_ms=47.178 tok/s=173642 peakMB=2229.9 wall=451.4s
+2026-12-29 15:26:31,654 | INFO | [gelu seed=1339] EVAL step=9000 tokens=73728000 val_loss=1.77704 ppl=5.91 (483.7 ms)
+2026-12-29 15:26:43,488 | INFO | [gelu seed=1339] step=9250/12208 tokens=75776000 train_loss=1.69261 lr=0.000235 step_ms=47.188 tok/s=173605 peakMB=2229.9 wall=463.8s
+2026-12-29 15:26:55,322 | INFO | [gelu seed=1339] step=9500/12208 tokens=77824000 train_loss=1.69426 lr=0.000214 step_ms=47.186 tok/s=173609 peakMB=2229.9 wall=475.6s
+2026-12-29 15:26:55,808 | INFO | [gelu seed=1339] EVAL step=9500 tokens=77824000 val_loss=1.76393 ppl=5.84 (483.9 ms)
+2026-12-29 15:27:07,642 | INFO | [gelu seed=1339] step=9750/12208 tokens=79872000 train_loss=1.68056 lr=0.000194 step_ms=47.188 tok/s=173602 peakMB=2229.9 wall=487.9s
+2026-12-29 15:27:19,476 | INFO | [gelu seed=1339] step=10000/12208 tokens=81920000 train_loss=1.67735 lr=0.000177 step_ms=47.188 tok/s=173605 peakMB=2229.9 wall=499.7s
+2026-12-29 15:27:19,962 | INFO | [gelu seed=1339] EVAL step=10000 tokens=81920000 val_loss=1.74928 ppl=5.75 (484.2 ms)
+2026-12-29 15:27:31,795 | INFO | [gelu seed=1339] step=10250/12208 tokens=83968000 train_loss=1.66837 lr=0.000161 step_ms=47.183 tok/s=173622 peakMB=2229.9 wall=512.1s
+2026-12-29 15:27:43,631 | INFO | [gelu seed=1339] step=10500/12208 tokens=86016000 train_loss=1.65888 lr=0.000146 step_ms=47.193 tok/s=173585 peakMB=2229.9 wall=523.9s
+2026-12-29 15:27:44,116 | INFO | [gelu seed=1339] EVAL step=10500 tokens=86016000 val_loss=1.73765 ppl=5.68 (484.4 ms)
+2026-12-29 15:27:55,943 | INFO | [gelu seed=1339] step=10750/12208 tokens=88064000 train_loss=1.65296 lr=0.000134 step_ms=47.162 tok/s=173697 peakMB=2229.9 wall=536.2s
+2026-12-29 15:28:07,772 | INFO | [gelu seed=1339] step=11000/12208 tokens=90112000 train_loss=1.65231 lr=0.000123 step_ms=47.171 tok/s=173668 peakMB=2229.9 wall=548.0s
+2026-12-29 15:28:08,258 | INFO | [gelu seed=1339] EVAL step=11000 tokens=90112000 val_loss=1.72692 ppl=5.62 (483.9 ms)
+2026-12-29 15:28:20,089 | INFO | [gelu seed=1339] step=11250/12208 tokens=92160000 train_loss=1.63881 lr=0.000115 step_ms=47.176 tok/s=173648 peakMB=2229.9 wall=560.4s
+2026-12-29 15:28:31,921 | INFO | [gelu seed=1339] step=11500/12208 tokens=94208000 train_loss=1.64113 lr=0.000108 step_ms=47.177 tok/s=173644 peakMB=2229.9 wall=572.2s
+2026-12-29 15:28:32,406 | INFO | [gelu seed=1339] EVAL step=11500 tokens=94208000 val_loss=1.72120 ppl=5.59 (484.4 ms)
+2026-12-29 15:28:44,238 | INFO | [gelu seed=1339] step=11750/12208 tokens=96256000 train_loss=1.64019 lr=0.000103 step_ms=47.177 tok/s=173644 peakMB=2229.9 wall=584.5s
+2026-12-29 15:28:56,069 | INFO | [gelu seed=1339] step=12000/12208 tokens=98304000 train_loss=1.63245 lr=0.000101 step_ms=47.176 tok/s=173647 peakMB=2229.9 wall=596.3s
+2026-12-29 15:28:56,555 | INFO | [gelu seed=1339] EVAL step=12000 tokens=98304000 val_loss=1.71646 ppl=5.56 (484.5 ms)
+2026-12-29 15:29:06,484 | INFO | [gelu seed=1339] step=12208/12208 tokens=100007936 train_loss=1.62434 lr=0.0001 step_ms=47.579 tok/s=172176 peakMB=2229.9 wall=606.8s
+2026-12-29 15:29:06,969 | INFO | [gelu seed=1339] EVAL step=12208 tokens=100007936 val_loss=1.71498 ppl=5.56 (484.0 ms)
+2026-12-29 15:29:06,972 | INFO | [gelu seed=1339] DONE final_val_loss=1.71498 tokens/s(wall)=164693 peakMB=2229.9 wall=607.2s
+2026-12-29 15:29:06,972 | INFO | [gelu seed=1339] Crunch final params: []
