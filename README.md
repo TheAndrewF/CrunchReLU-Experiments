@@ -32,14 +32,21 @@ created only for completed, checked-in results — never for partial runs.
 This repository keeps two experiment tracks separate and never pools them
 into a single canonical report:
 
-- **Non-fused track**: the original `exp-20m` and `exp-100m` runs, where V2
-  and V3 use the pure-PyTorch implementation. Outputs live under
-  `results/non-fused/`.
-- **Fused-kernel track**: post-100M reruns with the Triton CUDA kernels enabled
-  for V2/V3. Outputs live under `results/fused/`; run labels include
+- **Non-fused track**: the original `exp-20m` and `exp-100m` runs. V2 and V3
+  use the pure-PyTorch implementation, the fixed baselines use their standard
+  implementations, and V1 uses its pre-existing package CUDA path. Outputs live
+  under `results/non-fused/`.
+- **Fused-kernel track**: reruns with the new Triton CUDA kernels enabled for
+  learned V2/V3. Outputs live under `results/fused/`; run labels include
   `fused_kernel`, and canonical reports use separate analysis directories.
-  Baseline, control, and fixed ablation activations are unchanged; the fixed
-  V2/V3 ablations remain pure-PyTorch.
+  Baseline, control, and fixed ablation activations use their pre-existing
+  execution paths; the fixed V2/V3 ablations remain pure PyTorch.
+
+The archived `exp-20m` and `exp-100m` runs were executed with the then-existing
+CUDA option enabled (that is, without `--no-cuda-kernel`): V1 used its package
+CUDA path, while V2/V3 were pure PyTorch. Passing `--no-cuda-kernel` with
+current code also disables V1's package CUDA path, so it is appropriate only
+for comparisons that exclude V1, such as the V2/V3 1M A/B probe.
 
 The `exp-20m` and `exp-100m` tags were created before this folder split. They
 are not moved; each tag remains a snapshot with its original flat `results/`
@@ -52,7 +59,7 @@ layout.
 | `activations/` | `crunchrelu.py` (published V1), `crunchrelu_variants.py` (V2, V3, scaled V1 control), `crunchrelu_variants_cuda.py` (fused Triton CUDA kernels for V2/V3), `cubic_polyrelu.py` (preserved PolyReLU-era legacy module, not used in runs). |
 | `benchmarks/` | `verify_activation.py` (gradcheck + stability + `torch.compile` gate + CUDA-event timing), `analyze_llm_runs.py`, `plot_llm_runs.py`, `paper_report.py`, `plot_activation_shapes.py`, `build_paper_assets.py`. |
 | `models/` | `gpt.py` (matched GPT + activation registry), `train_llm.py` (matched training harness), `prepare_data.py` (deterministic TinyStories BPE cache builder). |
-| `results/non-fused/` | Append-only timestamped outputs for the original pure-PyTorch track: verification gates, smoke tests, probes, ablations, pilot, 20M/100M 3-seed runs, and analyses. |
+| `results/non-fused/` | Append-only timestamped outputs for the original non-fused track: verification gates, smoke tests, probes, ablations, pilot, 20M/100M 3-seed runs, and analyses. |
 | `results/fused/` | Append-only timestamped outputs for the fused-kernel track: V2/V3 fused verification gates, 1M A/B probes, kernel-backed 20M/100M 3-seed runs, and separate analyses. |
 | `environment/` | Captured environment (`environment.json`) and `pip-freeze.txt`. |
 | `data/` | Data attribution/license only. Binary token caches are not committed (see `data/README.md` for rebuild commands). |
@@ -296,20 +303,25 @@ python models/prepare_data.py --out-dir data/tinystories_bpe8k_100m \
 
 ### 3. Training at 100M tokens (~21M-param model)
 
-Non-fused track (pure-PyTorch V2/V3, `--no-cuda-kernel`):
+Archived non-fused track (check out tag `exp-100m`; omit
+`--no-cuda-kernel`, because the original runs kept the pre-existing CUDA option
+enabled, which enables V1's package CUDA path while V2/V3 remain pure PyTorch):
 
 ```bash
 python models/train_llm.py \
-  --results-dir results/non-fused \
   --data-dir data/tinystories_bpe8k_100m \
   --activations gelu relu2 crunchrelu crunchrelu_v2 crunchrelu_v3 \
   --seeds 1337 1338 1339 \
   --max-tokens 100000000 \
   --n-layer 10 --n-head 6 --n-embd 384 --d-ff 1536 \
   --warmup-steps 500 --eval-interval 500 --log-interval 250 \
-  --no-cuda-kernel \
   --run-label llm_100m_21m_3seed_main
 ```
+
+The tag uses the flat `results/` layout from before the track split. For a
+current-code V2/V3-only rerun that excludes V1, `--results-dir results/non-fused`
+and `--no-cuda-kernel` can be added; that flag is not equivalent to the archived
+track when V1 is included.
 
 Fused-kernel track (default eager-CUDA Triton V2/V3 path):
 
