@@ -1,5 +1,7 @@
 # CrunchReLU Experiments
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25792217.svg)](https://doi.org/10.5281/zenodo.25792217)
+
 Append-only verification, benchmarking, and scaling harness for the
 **CrunchReLU** activation family (V1, V2, V3, and controls). This repository
 holds every experiment-related artifact: activation implementations, the
