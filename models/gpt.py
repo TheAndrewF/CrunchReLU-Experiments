@@ -68,6 +68,20 @@ class GPTConfig:
         return asdict(self)
 
 
+def swiglu_hidden_size(d_ff: int) -> int:
+    """Hidden width for SwiGLU that matches a standard two-matrix MLP's parameter count.
+
+    A standard MLP has ``2 * n_embd * d_ff`` FFN weights. A SwiGLU FFN with
+    gate, up, and down projections has ``3 * n_embd * h`` weights, so
+    ``h = floor(2 * d_ff / 3)`` matches exactly when ``d_ff`` is divisible by
+    three (e.g. d_ff=1536 -> h=1024). Any small shortfall for other widths is
+    covered by the existing parameter-matching dummy vector.
+    """
+    if d_ff < 2:
+        raise ValueError(f"SwiGLU requires d_ff >= 2, got {d_ff}")
+    return max(1, (2 * d_ff) // 3)
+
+
 def build_activation(
     name: str,
     *,
@@ -76,6 +90,11 @@ def build_activation(
     use_cuda_kernel: bool = True,
 ) -> nn.Module:
     """Return a fresh activation module for the requested registry name."""
+    if name == "swiglu":
+        raise ValueError(
+            "swiglu is a gated MLP architecture, not a pointwise activation; "
+            "it is built by SwiGLUMLP inside the transformer block."
+        )
     if name == "gelu":
         return nn.GELU(approximate="none")
     if name == "silu":
@@ -118,7 +137,7 @@ def build_activation(
     raise ValueError(
         f"Unknown activation '{name}'. Choose from gelu, silu, relu2, "
         "crunchrelu, crunchrelu_fixed, crunchrelu_v2, crunchrelu_v2_fixed, "
-        "crunchrelu_v3, crunchrelu_v3_fixed, crunchrelu_v1_scaled."
+        "crunchrelu_v3, crunchrelu_v3_fixed, crunchrelu_v1_scaled, swiglu."
     )
 
 
@@ -178,6 +197,8 @@ _CRUNCHLIKE = (CrunchReLU, CrunchReLUV2, CrunchReLUV3, ScaledCrunchReLUV1)
 
 
 def activation_label(cfg: GPTConfig) -> str:
+    if cfg.activation == "swiglu":
+        return f"swiglu(hidden={swiglu_hidden_size(cfg.d_ff)},gate=silu)"
     if cfg.activation in {
         "crunchrelu",
         "crunchrelu_fixed",
@@ -240,13 +261,32 @@ class MLP(nn.Module):
         return self.c_proj(self.act(self.c_fc(x)))
 
 
+class SwiGLUMLP(nn.Module):
+    """Gated SiLU FFN (SwiGLU) with a parameter-matched hidden width.
+
+    Not a drop-in pointwise activation: this replaces the two-matrix MLP with
+    a three-matrix gated FFN whose hidden width is ``swiglu_hidden_size(d_ff)``,
+    so the FFN weight count equals the standard MLP while topology differs.
+    """
+
+    def __init__(self, cfg: GPTConfig) -> None:
+        super().__init__()
+        self.hidden = swiglu_hidden_size(cfg.d_ff)
+        self.gate_proj = nn.Linear(cfg.n_embd, self.hidden, bias=cfg.bias)
+        self.up_proj = nn.Linear(cfg.n_embd, self.hidden, bias=cfg.bias)
+        self.c_proj = nn.Linear(self.hidden, cfg.n_embd, bias=cfg.bias)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.c_proj(F.silu(self.gate_proj(x)) * self.up_proj(x))
+
+
 class Block(nn.Module):
     def __init__(self, cfg: GPTConfig) -> None:
         super().__init__()
         self.ln_1 = nn.LayerNorm(cfg.n_embd, bias=cfg.bias)
         self.attn = CausalSelfAttention(cfg)
         self.ln_2 = nn.LayerNorm(cfg.n_embd, bias=cfg.bias)
-        self.mlp = MLP(cfg)
+        self.mlp = SwiGLUMLP(cfg) if cfg.activation == "swiglu" else MLP(cfg)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         x = x + self.attn(self.ln_1(x))

@@ -226,6 +226,7 @@ def render_markdown(agg: dict[str, Any], run_dir: Path) -> str:
             "gelu",
             "silu",
             "relu2",
+            "swiglu",
             "crunchrelu",
             "crunchrelu_fixed",
             "crunchrelu_v1_scaled",

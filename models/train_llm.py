@@ -46,6 +46,7 @@ from models.gpt import (  # noqa: E402
     GPTConfig,
     activation_label,
     raw_param_count,
+    swiglu_hidden_size,
 )
 
 DEFAULT_DATA_DIR = WORKSPACE_ROOT / "data" / "tinystories_bpe8k"
@@ -352,11 +353,32 @@ def run_single(
         num_batches=cfg.eval_batches,
     )
 
+    mlp_architecture: dict[str, Any] = {
+        "kind": "standard_mlp",
+        "gated": False,
+        "hidden": cfg.d_ff,
+        "pointwise_activation": cfg.activation,
+    }
+    if cfg.activation == "swiglu":
+        mlp_architecture = {
+            "kind": "swiglu_gated_mlp",
+            "gated": True,
+            "hidden": swiglu_hidden_size(cfg.d_ff),
+            "gate": "silu",
+            "pointwise_activation": None,
+            "note": (
+                "Architectural baseline, not a drop-in pointwise activation: "
+                "three gated projections with hidden width floor(2*d_ff/3) to "
+                "match the standard two-matrix MLP's FFN parameter count."
+            ),
+        }
+
     config_record = cfg.to_dict()
     config_record.update(
         {
             "gpt_config": gpt_cfg.to_dict(),
             "activation_label": activation_label(gpt_cfg),
+            "mlp_architecture": mlp_architecture,
             "tokens_per_step": tokens_per_step,
             "total_steps": total_steps,
             "actual_tokens": actual_tokens,

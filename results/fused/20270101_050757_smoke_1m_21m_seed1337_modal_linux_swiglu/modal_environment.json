@@ -1,0 +1,26 @@
+{
+  "modal": true,
+  "modal_version": "1.7.1",
+  "hostname": "modal",
+  "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "torch": "2.12.0.dev20260408+cu128",
+  "cuda": "12.8",
+  "triton": "3.7.0",
+  "gpu": "NVIDIA L40S",
+  "compute_capability": [
+    8,
+    9
+  ],
+  "vram_gb": 44.44,
+  "env": {
+    "MODAL_TASK_ID": "ta-01MB7T9DC6BT75YSWVEMDR790R",
+    "MODAL_ENVIRONMENT": "main",
+    "MODAL_REGION": "us-east"
+  },
+  "command": "preflight: 1M-token swiglu smoke run",
+  "verify_dirs": [
+    "20270101_050653_verify_CrunchReLUV2",
+    "20270101_050722_verify_CrunchReLUV3"
+  ]
+}

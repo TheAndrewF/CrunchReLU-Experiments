@@ -1,0 +1,422 @@
+{
+  "finished": "2027-01-01T06:19:15.879270",
+  "experiment_dir": "/results/fused/20270101_052531_llm_500m_21m_3seed_modal_linux_crunchrelu_v2",
+  "run_config": {
+    "args": {
+      "activations": [
+        "crunchrelu_v2"
+      ],
+      "seeds": [
+        1337,
+        1338,
+        1339
+      ],
+      "run_label": "llm_500m_21m_3seed_modal_linux_crunchrelu_v2",
+      "data_dir": "/data/tinystories_bpe8k_500m",
+      "results_dir": "/results/fused",
+      "max_tokens": 500000000,
+      "batch_size": 32,
+      "block_size": 256,
+      "n_layer": 10,
+      "n_head": 6,
+      "n_embd": 384,
+      "d_ff": 1536,
+      "lr": 0.001,
+      "min_lr_ratio": 0.1,
+      "warmup_steps": 500,
+      "weight_decay": 0.1,
+      "beta1": 0.9,
+      "beta2": 0.95,
+      "grad_clip": 1.0,
+      "eval_interval": 500,
+      "eval_batches": 32,
+      "val_batch_size": 32,
+      "log_interval": 250,
+      "crunch_init_a": null,
+      "crunch_init_b": null,
+      "amp_dtype": "bfloat16",
+      "compile": false,
+      "no_cuda_kernel": false,
+      "no_match_parameters": false,
+      "dry_run": false
+    },
+    "data_manifest": {
+      "created_utc": "2026-12-30T19:13:06.953459+00:00",
+      "dataset": "roneneldan/TinyStories",
+      "splits": {
+        "train": "train",
+        "validation": "validation"
+      },
+      "seed": 1337,
+      "streaming_shuffle": true,
+      "shuffle_buffer_size": 10000,
+      "tokenizer": {
+        "type": "byte-level BPE (tokenizers BPE + ByteLevel)",
+        "vocab_size": 8192,
+        "eos_token": "<|endoftext|>",
+        "eos_id": 0,
+        "training_stories": 20000,
+        "file": "tokenizer.json",
+        "sha256": "60f122523e3c8c92275a5c452fc805af15c9b099e8bee61dbce2d387a5ae3bcf"
+      },
+      "train": {
+        "file": "train.bin",
+        "dtype": "uint16",
+        "tokens": 467079077,
+        "stories": 2119489,
+        "sha256": "3f827ccf4b1248f4e2ea45e1e79c3fdd20223385e83177b4b7c28f16c8425888"
+      },
+      "validation": {
+        "file": "val.bin",
+        "dtype": "uint16",
+        "tokens": 2000000,
+        "stories": 10240,
+        "sha256": "ce2336e21a83032052b4773d584fcbd6e5b752f89dc3d9038f95019bf7afa52a"
+      }
+    },
+    "environment": {
+      "python": "3.12.16",
+      "torch": "2.12.0.dev20260408+cu128",
+      "cuda_available": true,
+      "cuda": "12.8",
+      "platform": "linux",
+      "triton": "3.7.0",
+      "gpu": "NVIDIA L40S",
+      "vram_gb": 44.44,
+      "compute_capability": [
+        8,
+        9
+      ]
+    },
+    "created": "2027-01-01T05:25:31.333447"
+  },
+  "runs": [
+    {
+      "subdir": "crunchrelu_v2_a0_b0_seed1337",
+      "status": "completed",
+      "activation": "crunchrelu_v2",
+      "seed": 1337,
+      "summary_path": "/results/fused/20270101_052531_llm_500m_21m_3seed_modal_linux_crunchrelu_v2/crunchrelu_v2_a0_b0_seed1337/summary.json",
+      "final_val_loss": 1.57534608989954,
+      "training": {
+        "steps": 61036,
+        "tokens_requested": 500000000,
+        "tokens_seen": 500006912,
+        "total_wall_s": 1070.913480015,
+        "wall_tokens_per_sec": 466897.5798054167,
+        "peak_mem_allocated_mb": 2179.67578125,
+        "peak_mem_reserved_mb": 2578.0,
+        "final_train_loss_interval": 1.5166775186856587,
+        "final_grad_norm_interval": 1.1688402593135834
+      },
+      "parameter_counts": {
+        "raw": 20946836,
+        "activation": 20,
+        "param_match_dummy": 0,
+        "total": 20946836,
+        "trainable": 20946836,
+        "matched_target": 20946836
+      },
+      "crunch_final_params": [
+        {
+          "module": "blocks.0.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.24947121739387512,
+          "b": 0.0030831319745630026,
+          "a_norm": 0.24947121739387512,
+          "b_norm": 0.0030831319745630026
+        },
+        {
+          "module": "blocks.1.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.2968747317790985,
+          "b": -0.00014874193584546447,
+          "a_norm": 0.2968747317790985,
+          "b_norm": 0.00014874193584546447
+        },
+        {
+          "module": "blocks.2.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.6436973810195923,
+          "b": -0.00037083608913235366,
+          "a_norm": 0.6436973810195923,
+          "b_norm": 0.00037083608913235366
+        },
+        {
+          "module": "blocks.3.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.22271861135959625,
+          "b": -0.0004229687910992652,
+          "a_norm": 0.22271861135959625,
+          "b_norm": 0.0004229687910992652
+        },
+        {
+          "module": "blocks.4.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.5280099511146545,
+          "b": -0.0061498903669416904,
+          "a_norm": 0.5280099511146545,
+          "b_norm": 0.0061498903669416904
+        },
+        {
+          "module": "blocks.5.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.5702255964279175,
+          "b": -0.02676899917423725,
+          "a_norm": 0.5702255964279175,
+          "b_norm": 0.02676899917423725
+        },
+        {
+          "module": "blocks.6.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.6944338083267212,
+          "b": -0.09159118682146072,
+          "a_norm": 0.6944338083267212,
+          "b_norm": 0.09159118682146072
+        },
+        {
+          "module": "blocks.7.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.7705930471420288,
+          "b": -0.18226449191570282,
+          "a_norm": 0.7705930471420288,
+          "b_norm": 0.18226449191570282
+        },
+        {
+          "module": "blocks.8.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.8957203030586243,
+          "b": -0.3377527594566345,
+          "a_norm": 0.8957203030586243,
+          "b_norm": 0.3377527594566345
+        },
+        {
+          "module": "blocks.9.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.7353410720825195,
+          "b": -0.3237438499927521,
+          "a_norm": 0.7353410720825195,
+          "b_norm": 0.3237438499927521
+        }
+      ]
+    },
+    {
+      "subdir": "crunchrelu_v2_a0_b0_seed1338",
+      "status": "completed",
+      "activation": "crunchrelu_v2",
+      "seed": 1338,
+      "summary_path": "/results/fused/20270101_052531_llm_500m_21m_3seed_modal_linux_crunchrelu_v2/crunchrelu_v2_a0_b0_seed1338/summary.json",
+      "final_val_loss": 1.5792446732521057,
+      "training": {
+        "steps": 61036,
+        "tokens_requested": 500000000,
+        "tokens_seen": 500006912,
+        "total_wall_s": 1073.6209089310003,
+        "wall_tokens_per_sec": 465720.16979238484,
+        "peak_mem_allocated_mb": 2178.80078125,
+        "peak_mem_reserved_mb": 2584.0,
+        "final_train_loss_interval": 1.5049136016103957,
+        "final_grad_norm_interval": 1.1678470108244154
+      },
+      "parameter_counts": {
+        "raw": 20946836,
+        "activation": 20,
+        "param_match_dummy": 0,
+        "total": 20946836,
+        "trainable": 20946836,
+        "matched_target": 20946836
+      },
+      "crunch_final_params": [
+        {
+          "module": "blocks.0.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.22210083901882172,
+          "b": 0.008795934729278088,
+          "a_norm": 0.22210083901882172,
+          "b_norm": 0.008795934729278088
+        },
+        {
+          "module": "blocks.1.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.422577440738678,
+          "b": 0.0005355068715289235,
+          "a_norm": 0.422577440738678,
+          "b_norm": 0.0005355068715289235
+        },
+        {
+          "module": "blocks.2.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.16758394241333008,
+          "b": -9.88435058388859e-05,
+          "a_norm": 0.16758394241333008,
+          "b_norm": 9.88435058388859e-05
+        },
+        {
+          "module": "blocks.3.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.2857576012611389,
+          "b": 0.00021837714302819222,
+          "a_norm": 0.2857576012611389,
+          "b_norm": 0.00021837714302819222
+        },
+        {
+          "module": "blocks.4.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.540854275226593,
+          "b": -0.004677708260715008,
+          "a_norm": 0.540854275226593,
+          "b_norm": 0.004677708260715008
+        },
+        {
+          "module": "blocks.5.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.5790848135948181,
+          "b": -0.028222547844052315,
+          "a_norm": 0.5790848135948181,
+          "b_norm": 0.028222547844052315
+        },
+        {
+          "module": "blocks.6.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.6761061549186707,
+          "b": -0.07734791189432144,
+          "a_norm": 0.6761061549186707,
+          "b_norm": 0.07734791189432144
+        },
+        {
+          "module": "blocks.7.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.7756479382514954,
+          "b": -0.20867860317230225,
+          "a_norm": 0.7756479382514954,
+          "b_norm": 0.20867860317230225
+        },
+        {
+          "module": "blocks.8.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.872038722038269,
+          "b": -0.30583885312080383,
+          "a_norm": 0.872038722038269,
+          "b_norm": 0.30583885312080383
+        },
+        {
+          "module": "blocks.9.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.7539797425270081,
+          "b": -0.32550621032714844,
+          "a_norm": 0.7539797425270081,
+          "b_norm": 0.32550621032714844
+        }
+      ]
+    },
+    {
+      "subdir": "crunchrelu_v2_a0_b0_seed1339",
+      "status": "completed",
+      "activation": "crunchrelu_v2",
+      "seed": 1339,
+      "summary_path": "/results/fused/20270101_052531_llm_500m_21m_3seed_modal_linux_crunchrelu_v2/crunchrelu_v2_a0_b0_seed1339/summary.json",
+      "final_val_loss": 1.5740044824779034,
+      "training": {
+        "steps": 61036,
+        "tokens_requested": 500000000,
+        "tokens_seen": 500006912,
+        "total_wall_s": 1073.2961925250002,
+        "wall_tokens_per_sec": 465861.0693695845,
+        "peak_mem_allocated_mb": 2178.80078125,
+        "peak_mem_reserved_mb": 2584.0,
+        "final_train_loss_interval": 1.510580258236991,
+        "final_grad_norm_interval": 1.185042490561803
+      },
+      "parameter_counts": {
+        "raw": 20946836,
+        "activation": 20,
+        "param_match_dummy": 0,
+        "total": 20946836,
+        "trainable": 20946836,
+        "matched_target": 20946836
+      },
+      "crunch_final_params": [
+        {
+          "module": "blocks.0.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.23369920253753662,
+          "b": 0.007821347564458847,
+          "a_norm": 0.23369920253753662,
+          "b_norm": 0.007821347564458847
+        },
+        {
+          "module": "blocks.1.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.4258371591567993,
+          "b": -4.56187262898311e-05,
+          "a_norm": 0.4258371591567993,
+          "b_norm": 4.56187262898311e-05
+        },
+        {
+          "module": "blocks.2.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.30503877997398376,
+          "b": 0.00044104893459007144,
+          "a_norm": 0.30503877997398376,
+          "b_norm": 0.00044104893459007144
+        },
+        {
+          "module": "blocks.3.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.28714364767074585,
+          "b": 4.4548225559992716e-05,
+          "a_norm": 0.28714364767074585,
+          "b_norm": 4.4548225559992716e-05
+        },
+        {
+          "module": "blocks.4.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.5664914846420288,
+          "b": -0.008854595012962818,
+          "a_norm": 0.5664914846420288,
+          "b_norm": 0.008854595012962818
+        },
+        {
+          "module": "blocks.5.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.6063955426216125,
+          "b": -0.04741865396499634,
+          "a_norm": 0.6063955426216125,
+          "b_norm": 0.04741865396499634
+        },
+        {
+          "module": "blocks.6.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.7072736024856567,
+          "b": -0.10389655083417892,
+          "a_norm": 0.7072736024856567,
+          "b_norm": 0.10389655083417892
+        },
+        {
+          "module": "blocks.7.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.762843906879425,
+          "b": -0.1648206114768982,
+          "a_norm": 0.762843906879425,
+          "b_norm": 0.1648206114768982
+        },
+        {
+          "module": "blocks.8.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.8570473194122314,
+          "b": -0.2954791188240051,
+          "a_norm": 0.8570473194122314,
+          "b_norm": 0.2954791188240051
+        },
+        {
+          "module": "blocks.9.mlp.act",
+          "module_class": "CrunchReLUV2",
+          "a": -0.7548000812530518,
+          "b": -0.32616928219795227,
+          "a_norm": 0.7548000812530518,
+          "b_norm": 0.32616928219795227
+        }
+      ]
+    }
+  ]
+}

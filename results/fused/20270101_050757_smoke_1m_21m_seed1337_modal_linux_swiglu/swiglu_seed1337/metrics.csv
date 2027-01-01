@@ -1,0 +1,2 @@
+step,tokens_seen,lr,train_loss_interval,grad_norm_interval,step_ms_event_mean,step_ms_event_median,step_ms_event_p95,tokens_per_sec_event,peak_mem_allocated_mb,peak_mem_reserved_mb,wall_elapsed_s
+123,1007616,0.000246,6.3676694040376,2.4450801426802222,18.28079496554243,17.798784255981445,18.180736541748047,448120.55577676714,2385.07958984375,2828.0,2.255638997999995

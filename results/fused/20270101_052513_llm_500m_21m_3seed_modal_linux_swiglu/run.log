@@ -1,0 +1,10 @@
+2027-01-01 05:25:13,597 | INFO | Experiment directory: /results/fused/20270101_052513_llm_500m_21m_3seed_modal_linux_swiglu
+2027-01-01 05:25:13,598 | INFO | Environment: {"python": "3.12.16", "torch": "2.12.0.dev20260408+cu128", "cuda_available": true, "cuda": "12.8", "platform": "linux", "triton": "3.7.0", "gpu": "NVIDIA L40S", "vram_gb": 44.44, "compute_capability": [8, 9]}
+2027-01-01 05:25:13,598 | INFO | Data: 467079077 train tokens, 2000000 val tokens, vocab=8192, tokenizer=byte-level BPE (tokenizers BPE + ByteLevel)
+2027-01-01 05:25:13,599 | INFO | === Starting run swiglu_seed1337 ===
+2027-01-01 05:44:03,454 | INFO | === Finished run swiglu_seed1337: val_loss=1.55228 ===
+2027-01-01 05:44:03,455 | INFO | === Starting run swiglu_seed1338 ===
+2027-01-01 06:02:50,237 | INFO | === Finished run swiglu_seed1338: val_loss=1.55060 ===
+2027-01-01 06:02:50,239 | INFO | === Starting run swiglu_seed1339 ===
+2027-01-01 06:21:36,231 | INFO | === Finished run swiglu_seed1339: val_loss=1.54495 ===
+2027-01-01 06:21:36,232 | INFO | All runs done. Summary: /results/fused/20270101_052513_llm_500m_21m_3seed_modal_linux_swiglu/run_summary.json

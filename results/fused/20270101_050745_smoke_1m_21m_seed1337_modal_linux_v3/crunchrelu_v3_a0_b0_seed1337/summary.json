@@ -1,0 +1,226 @@
+{
+  "status": "completed",
+  "finished": "2027-01-01T05:07:51.268417",
+  "config": {
+    "activation": "crunchrelu_v3",
+    "seed": 1337,
+    "max_tokens": 1000000,
+    "batch_size": 32,
+    "block_size": 256,
+    "n_layer": 10,
+    "n_head": 6,
+    "n_embd": 384,
+    "d_ff": 1536,
+    "vocab_size": 8192,
+    "lr": 0.001,
+    "min_lr_ratio": 0.1,
+    "warmup_steps": 500,
+    "weight_decay": 0.1,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "grad_clip": 1.0,
+    "eval_interval": 500,
+    "eval_batches": 32,
+    "val_batch_size": 32,
+    "log_interval": 250,
+    "crunch_init_a": 0.0,
+    "crunch_init_b": 0.0,
+    "use_cuda_kernel": true,
+    "compile_model": false,
+    "match_parameters": true,
+    "amp_dtype": "bfloat16",
+    "gpt_config": {
+      "vocab_size": 8192,
+      "block_size": 256,
+      "n_layer": 10,
+      "n_head": 6,
+      "n_embd": 384,
+      "d_ff": 1536,
+      "activation": "crunchrelu_v3",
+      "crunch_init_a": 0.0,
+      "crunch_init_b": 0.0,
+      "use_cuda_kernel": true,
+      "bias": false
+    },
+    "activation_label": "crunchrelu_v3(a0=0,b0=0,learned)",
+    "mlp_architecture": {
+      "kind": "standard_mlp",
+      "gated": false,
+      "hidden": 1536,
+      "pointwise_activation": "crunchrelu_v3"
+    },
+    "tokens_per_step": 8192,
+    "total_steps": 123,
+    "actual_tokens": 1007616,
+    "raw_param_count": 20946836,
+    "activation_param_count": 20,
+    "param_match_dummy_count": 0,
+    "total_param_count": 20946836,
+    "target_param_count": 20946836,
+    "environment": {
+      "python": "3.12.16",
+      "torch": "2.12.0.dev20260408+cu128",
+      "cuda_available": true,
+      "cuda": "12.8",
+      "platform": "linux",
+      "triton": "3.7.0",
+      "gpu": "NVIDIA L40S",
+      "vram_gb": 44.44,
+      "compute_capability": [
+        8,
+        9
+      ]
+    },
+    "created": "2027-01-01T05:07:47.380340"
+  },
+  "parameter_counts": {
+    "raw": 20946836,
+    "activation": 20,
+    "param_match_dummy": 0,
+    "total": 20946836,
+    "trainable": 20946836,
+    "matched_target": 20946836
+  },
+  "training": {
+    "steps": 123,
+    "tokens_requested": 1000000,
+    "tokens_seen": 1007616,
+    "total_wall_s": 2.3838654239999997,
+    "wall_tokens_per_sec": 422681.5783540641,
+    "peak_mem_allocated_mb": 2179.67578125,
+    "peak_mem_reserved_mb": 2578.0,
+    "final_train_loss_interval": 6.327273981357978,
+    "final_grad_norm_interval": 2.450279348749455
+  },
+  "validation": {
+    "initial": {
+      "step": 0,
+      "tokens_seen": 0,
+      "val_loss": 9.127271890640259,
+      "val_ppl": 9202.88122502077,
+      "eval_ms_event": 174.29129028320312,
+      "eval_tokens": 262144
+    },
+    "final": {
+      "step": 123,
+      "tokens_seen": 1007616,
+      "val_loss": 4.517385870218277,
+      "val_ppl": 91.5958413205042,
+      "eval_ms_event": 171.30499267578125,
+      "eval_tokens": 262144
+    },
+    "best": {
+      "step": 123,
+      "tokens_seen": 1007616,
+      "val_loss": 4.517385870218277,
+      "val_ppl": 91.5958413205042,
+      "eval_ms_event": 171.30499267578125,
+      "eval_tokens": 262144
+    },
+    "history": [
+      {
+        "step": 0,
+        "tokens_seen": 0,
+        "val_loss": 9.127271890640259,
+        "val_ppl": 9202.88122502077,
+        "eval_ms_event": 174.29129028320312,
+        "eval_tokens": 262144
+      },
+      {
+        "step": 123,
+        "tokens_seen": 1007616,
+        "val_loss": 4.517385870218277,
+        "val_ppl": 91.5958413205042,
+        "eval_ms_event": 171.30499267578125,
+        "eval_tokens": 262144
+      }
+    ]
+  },
+  "crunch_final_params": [
+    {
+      "module": "blocks.0.mlp.act",
+      "module_class": "CrunchReLUV3",
+      "a": -0.007956801913678646,
+      "b": -0.0025013540871441364,
+      "a_norm": 0.007956801913678646,
+      "b_norm": 0.0025013540871441364
+    },
+    {
+      "module": "blocks.1.mlp.act",
+      "module_class": "CrunchReLUV3",
+      "a": -0.01046379841864109,
+      "b": -0.01320071890950203,
+      "a_norm": 0.01046379841864109,
+      "b_norm": 0.01320071890950203
+    },
+    {
+      "module": "blocks.2.mlp.act",
+      "module_class": "CrunchReLUV3",
+      "a": -0.009266458451747894,
+      "b": -0.011853131465613842,
+      "a_norm": 0.009266458451747894,
+      "b_norm": 0.011853131465613842
+    },
+    {
+      "module": "blocks.3.mlp.act",
+      "module_class": "CrunchReLUV3",
+      "a": -0.007707002107053995,
+      "b": -0.007992585189640522,
+      "a_norm": 0.007707002107053995,
+      "b_norm": 0.007992585189640522
+    },
+    {
+      "module": "blocks.4.mlp.act",
+      "module_class": "CrunchReLUV3",
+      "a": -0.0060572209767997265,
+      "b": -0.007204772904515266,
+      "a_norm": 0.0060572209767997265,
+      "b_norm": 0.007204772904515266
+    },
+    {
+      "module": "blocks.5.mlp.act",
+      "module_class": "CrunchReLUV3",
+      "a": -0.004459668882191181,
+      "b": -0.010025854222476482,
+      "a_norm": 0.004459668882191181,
+      "b_norm": 0.010025854222476482
+    },
+    {
+      "module": "blocks.6.mlp.act",
+      "module_class": "CrunchReLUV3",
+      "a": -0.0046920133754611015,
+      "b": -0.009342818520963192,
+      "a_norm": 0.0046920133754611015,
+      "b_norm": 0.009342818520963192
+    },
+    {
+      "module": "blocks.7.mlp.act",
+      "module_class": "CrunchReLUV3",
+      "a": -0.003106453223153949,
+      "b": -0.005823124200105667,
+      "a_norm": 0.003106453223153949,
+      "b_norm": 0.005823124200105667
+    },
+    {
+      "module": "blocks.8.mlp.act",
+      "module_class": "CrunchReLUV3",
+      "a": -0.001027862774208188,
+      "b": -0.0092432526871562,
+      "a_norm": 0.001027862774208188,
+      "b_norm": 0.0092432526871562
+    },
+    {
+      "module": "blocks.9.mlp.act",
+      "module_class": "CrunchReLUV3",
+      "a": -0.0011798790656030178,
+      "b": -0.004973622038960457,
+      "a_norm": 0.0011798790656030178,
+      "b_norm": 0.004973622038960457
+    }
+  ],
+  "crunch_init": {
+    "init_a": 0.0,
+    "init_b": 0.0,
+    "activation": "crunchrelu_v3"
+  }
+}

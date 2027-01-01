@@ -1,0 +1,29 @@
+{
+  "modal": true,
+  "modal_version": "1.7.1",
+  "hostname": "modal",
+  "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "torch": "2.12.0.dev20260408+cu128",
+  "cuda": "12.8",
+  "triton": "3.7.0",
+  "gpu": "NVIDIA L40S",
+  "compute_capability": [
+    8,
+    9
+  ],
+  "vram_gb": 44.44,
+  "env": {
+    "MODAL_TASK_ID": "ta-01MB7VAZY9YGSN0FQYMK1CASZR",
+    "MODAL_ENVIRONMENT": "main",
+    "MODAL_REGION": "us-east"
+  },
+  "command": "models/train_llm.py --activations swiglu --seeds 1337,1338,1339 --max-tokens 500000000 --n-layer 10 --n-head 6 --n-embd 384 --d-ff 1536 --warmup-steps 500 --eval-interval 500 --log-interval 250",
+  "data": {
+    "train_tokens": 467079077,
+    "train_stories": 2119489,
+    "validation_tokens": 2000000,
+    "train_sha256": "3f827ccf4b1248f4e2ea45e1e79c3fdd20223385e83177b4b7c28f16c8425888",
+    "note": "TinyStories train split is exhausted at this token count; the harness samples random chunks with replacement, so 500M requested training tokens includes repeated chunks."
+  }
+}
