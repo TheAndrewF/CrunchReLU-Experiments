@@ -1,0 +1,12 @@
+2027-01-01 11:57:47,620 | INFO | Experiment directory: /results/fused/20270101_115747_llm_500m_21m_4seed_modal_linux_crunchrelu_v3
+2027-01-01 11:57:47,620 | INFO | Environment: {"python": "3.12.16", "torch": "2.12.0.dev20260408+cu128", "cuda_available": true, "cuda": "12.8", "platform": "linux", "triton": "3.7.0", "gpu": "NVIDIA L40S", "vram_gb": 44.44, "compute_capability": [8, 9]}
+2027-01-01 11:57:47,620 | INFO | Data: 467079077 train tokens, 2000000 val tokens, vocab=8192, tokenizer=byte-level BPE (tokenizers BPE + ByteLevel)
+2027-01-01 11:57:47,621 | INFO | === Starting run crunchrelu_v3_a0_b0_seed1340 ===
+2027-01-01 12:15:30,393 | INFO | === Finished run crunchrelu_v3_a0_b0_seed1340: val_loss=1.54158 ===
+2027-01-01 12:15:30,396 | INFO | === Starting run crunchrelu_v3_a0_b0_seed1341 ===
+2027-01-01 12:33:17,077 | INFO | === Finished run crunchrelu_v3_a0_b0_seed1341: val_loss=1.54881 ===
+2027-01-01 12:33:17,079 | INFO | === Starting run crunchrelu_v3_a0_b0_seed1342 ===
+2027-01-01 12:51:06,106 | INFO | === Finished run crunchrelu_v3_a0_b0_seed1342: val_loss=1.54121 ===
+2027-01-01 12:51:06,108 | INFO | === Starting run crunchrelu_v3_a0_b0_seed1343 ===
+2027-01-01 13:08:52,889 | INFO | === Finished run crunchrelu_v3_a0_b0_seed1343: val_loss=1.54247 ===
+2027-01-01 13:08:52,891 | INFO | All runs done. Summary: /results/fused/20270101_115747_llm_500m_21m_4seed_modal_linux_crunchrelu_v3/run_summary.json

@@ -24,11 +24,15 @@ and results for that scale.
 |---|---|---|---|---|
 | `exp-20m` | 20M tokens | 6.88M-param GPT (6 layers, 4 heads, `d_model=256`) | 20,004,864 | Complete — 3 seeds, 10 activation configurations + verification gates, canonical report |
 | `exp-100m` | 100M tokens | 20,946,836-param GPT (10 layers, 6 heads, `d_model=384`, `d_ff=1536`) | 100,007,936 | Complete — 3 seeds × 5 activations (GELU, ReLU², V1, V2, V3), canonical report with paired intervals |
-| `exp-500m` | 500M tokens | 20,946,836-param GPT (10 layers, 6 heads, `d_model=384`, `d_ff=1536`) | 500,006,912 | Complete — 3 seeds × 4 pointwise activations (GELU, ReLU², V2, V3) + parameter-matched SwiGLU gated-MLP baseline, Modal L40S, canonical report with paired intervals |
+| `exp-500m` | 500M tokens | 20,946,836-param GPT (10 layers, 6 heads, `d_model=384`, `d_ff=1536`) | 500,006,912 | Complete — initial 3-seed suite × 4 pointwise activations (GELU, ReLU², V2, V3) + parameter-matched SwiGLU gated-MLP baseline, Modal L40S, canonical report with paired intervals (tag snapshot, commit `29e30d3`) |
+| `exp-500m-7seed` | 500M tokens | 20,946,836-param GPT (10 layers, 6 heads, `d_model=384`, `d_ff=1536`) | 500,006,912 | Complete — expanded suite: 7 seeds for GELU, ReLU², SwiGLU, and V3 plus 3 seeds for V2 (31 runs), extra-seed launcher, and 7-seed canonical report |
 
 Tag naming rule: use `exp-<token-budget>`; if multiple model sizes are tested
 at the same token budget, extend the tag (for example `exp-100m-21m`). Tags are
-created only for completed, checked-in results — never for partial runs.
+created only for completed, checked-in results — never for partial runs. The
+`exp-500m` tag remains at commit `29e30d3` (the initial three-seed 500M snapshot;
+unchanged); `exp-500m-7seed` is the subsequent expanded suite with seeds
+1340–1343 for GELU, ReLU², SwiGLU, and V3 and the 31-run canonical report.
 
 ## Experiment tracks: non-fused vs fused
 
@@ -62,9 +66,9 @@ layout.
 | `activations/` | `crunchrelu.py` (published V1), `crunchrelu_variants.py` (V2, V3, scaled V1 control), `crunchrelu_variants_cuda.py` (fused Triton CUDA kernels for V2/V3), `cubic_polyrelu.py` (preserved PolyReLU-era legacy module, not used in runs). |
 | `benchmarks/` | `verify_activation.py` (gradcheck + stability + `torch.compile` gate + CUDA-event timing), `analyze_llm_runs.py`, `plot_llm_runs.py`, `paper_report.py`, `plot_activation_shapes.py`, `build_paper_assets.py`. |
 | `models/` | `gpt.py` (matched GPT + activation registry + parameter-matched SwiGLU gated-MLP baseline), `train_llm.py` (matched training harness), `prepare_data.py` (deterministic TinyStories BPE cache builder). |
-| `cloud/` | Modal deployment: `modal_app.py` (Linux/L40S verification gate, 1M smokes, parameterized 500M-token training), `modal_build_data.py` (CPU-only 500M cache builder), detached launch/watcher scripts. |
+| `cloud/` | Modal deployment: `modal_app.py` (Linux/L40S verification gate, 1M smokes, parameterized 500M-token training), `modal_build_data.py` (CPU-only 500M cache builder), detached launch/watcher scripts, and `run_500m_extra_seeds_detached.py` for seeds 1340–1343. |
 | `results/non-fused/` | Append-only timestamped outputs for the original non-fused track: verification gates, smoke tests, probes, ablations, pilot, 20M/100M 3-seed runs, and analyses. |
-| `results/fused/` | Append-only timestamped outputs for the fused-kernel track: V2/V3 fused verification gates, 1M A/B probes, kernel-backed 20M/100M 3-seed runs, and separate analyses. |
+| `results/fused/` | Append-only timestamped outputs for the fused-kernel track: V2/V3 fused verification gates, 1M A/B probes, kernel-backed 20M/100M 3-seed runs, 3-seed and 7-seed 500M L40S runs, and separate analyses. |
 | `environment/` | Captured environment (`environment.json`) and `pip-freeze.txt`. |
 | `data/` | Data attribution/license only. Binary token caches are not committed (see `data/README.md` for rebuild commands). |
 | `AGENTS.md` | Mandatory workspace rules: never overwrite runs, verification gate, strict CUDA-event timing, matched baselines. |
@@ -270,14 +274,18 @@ Run output: `results/fused/20261229_145733_llm_100m_21m_3seed_fused_kernel/`;
 canonical report:
 `results/fused/20261229_175041_analysis_100m_3seed_fused_kernel_canonical/`.
 
-### Modal L40S 500M-token 3-seed suite (with SwiGLU baseline)
+### Modal L40S 500M-token suite (with SwiGLU baseline)
 
 A 500M-token suite was run on Modal L40S GPUs (44.4 GB, compute capability
 8.9; Linux; `torch 2.12.0.dev20260408+cu128`, Triton 3.7.0, bf16) with the
 same 20,946,836-param GPT (10 layers, 6 heads, `d_model=384`, `d_ff=1536`),
-optimizer/schedule, batch size (32 sequences × 256 tokens), and seed set
-(1337–1339) as the 100M fused-kernel runs. Each run processed 500,006,912
-tokens (61,036 steps).
+optimizer/schedule, and batch size (32 sequences × 256 tokens) as the 100M
+fused-kernel runs. Each run processed 500,006,912 tokens (61,036 steps).
+The initial suite ran three seeds (1337–1339) for all five configurations.
+Four additional seeds (1340–1343) were then run for GELU, ReLU², SwiGLU, and
+V3, while V2 remained at three seeds because its deficit was already decisive.
+The canonical seven-seed report selects 31 runs: seven seeds for GELU, ReLU²,
+SwiGLU, and V3 and three seeds for V2.
 
 The 500M cache (`/data/tinystories_bpe8k_500m` on the Modal `crunchrelu-data`
 volume) was built from the TinyStories train split, which contains
@@ -297,50 +305,66 @@ remaining 20-parameter difference supplied by the existing parameter-matching
 dummy vector. The pointwise activations keep the standard two-matrix MLP; V2
 and V3 use the fused Triton path.
 
-| Activation | FFN / path | Final val loss | Event step ms | Event tok/s | Peak MB |
-|---|---|---:|---:|---:|---:|
-| GELU | standard MLP | 1.54715 ± 0.00036 | 16.98 ± 0.05 | 482,542 ± 1,452 | 2,178.2 ± 0.9 |
-| ReLU² | standard MLP | 1.54842 ± 0.00097 | 23.66 ± 0.02 | 346,228 ± 221 | 2,654.5 ± 0.6 |
-| SwiGLU | gated MLP, hidden 1024 | 1.54928 ± 0.00384 | 18.02 ± 0.01 | 454,600 ± 329 | 2,385.1 ± 0.0 |
-| CrunchReLU V2 (learned) | standard MLP, fused Triton | 1.57620 ± 0.00272 | 17.16 ± 0.02 | 477,344 ± 679 | 2,179.1 ± 0.5 |
-| CrunchReLU V3 (learned) | standard MLP, fused Triton | 1.54282 ± 0.00304 | 17.37 ± 0.06 | 471,729 ± 1,734 | 2,179.1 ± 0.5 |
+| Activation | Seeds | FFN / path | Final val loss | Event step ms | Event tok/s | Peak MB |
+|---|---:|---|---:|---:|---:|---:|
+| GELU | 7 | standard MLP | 1.54667 ± 0.00390 | 16.83 ± 0.14 | 486,862 ± 4,135 | 2,178.3 ± 0.8 |
+| ReLU² | 7 | standard MLP | 1.54837 ± 0.00157 | 23.66 ± 0.03 | 346,295 ± 414 | 2,654.5 ± 0.5 |
+| SwiGLU | 7 | gated MLP, hidden 1024 | 1.54916 ± 0.00379 | 18.00 ± 0.02 | 455,053 ± 600 | 2,385.1 ± 0.0 |
+| CrunchReLU V2 (learned) | 3 | standard MLP, fused Triton | 1.57620 ± 0.00272 | 17.16 ± 0.02 | 477,344 ± 679 | 2,179.1 ± 0.5 |
+| CrunchReLU V3 (learned) | 7 | standard MLP, fused Triton | 1.54322 ± 0.00310 | 17.18 ± 0.19 | 477,032 ± 5,276 | 2,179.1 ± 0.4 |
 
-Paired 95% Student-*t* intervals (3 seed pairs, 500M runs):
+Paired 95% Student-*t* intervals within the 500M suite (seven paired seeds for
+comparisons among GELU, ReLU², SwiGLU, and V3; three paired seeds for
+comparisons involving V2):
 
-- **V3 − GELU:** `-0.00433 [-0.01129, +0.00263]` — includes zero.
-- **V3 − ReLU²:** `-0.00560 [-0.01106, -0.00014]` — excludes zero (barely).
-- **V2 − GELU:** `+0.02905 [+0.02176, +0.03634]` — worse than GELU.
-- **V2 − ReLU²:** `+0.02778 [+0.02013, +0.03543]` — worse than ReLU².
-- **SwiGLU − GELU:** `+0.00213 [-0.00830, +0.01255]` — tied.
-- **SwiGLU − ReLU²:** `+0.00086 [-0.01098, +0.01270]` — tied.
-- **ReLU² − GELU:** `+0.00127 [-0.00035, +0.00289]` — tied.
+- **V3 − SwiGLU:** `-0.00594 [-0.01040, -0.00148]` — excludes zero (primary comparison; V3 lower on all seven seeds).
+- **V3 − GELU:** `-0.00345 [-0.00606, -0.00084]` — excludes zero (V3 lower on six of seven seeds).
+- **V3 − ReLU²:** `-0.00515 [-0.00680, -0.00351]` — excludes zero (V3 lower on all seven seeds).
+- **V2 − GELU:** `+0.02905 [+0.02176, +0.03634]` — worse than GELU (three seeds).
+- **V2 − ReLU²:** `+0.02778 [+0.02013, +0.03543]` — worse than ReLU² (three seeds).
+- **SwiGLU − GELU:** `+0.00249 [-0.00196, +0.00694]` — tied.
+- **SwiGLU − ReLU²:** `+0.00079 [-0.00277, +0.00436]` — tied.
+- **ReLU² − GELU:** `+0.00170 [-0.00069, +0.00409]` — tied.
 
 Conservative reading:
 
-- At 500M tokens, **V3 has the lowest mean loss** and the fused path keeps
-  V2/V3 at GELU-level step time and memory. V3 is marginally ahead of ReLU²
-  (interval excludes zero by a small margin) and statistically tied with GELU
-  at three seeds; this single setting does not establish a decisive win.
-- **V2 is clearly worse** than both GELU and ReLU², continuing the 100M fused
-  pattern.
+- Under the pre-declared rule (primary V3 − SwiGLU; secondary V3 − GELU and
+  V3 − ReLU²; superiority requires a negative mean difference and a two-sided
+  95% interval excluding zero), the seven-seed 500M suite resolves a **scoped
+  V3 advantage** over SwiGLU, GELU, and ReLU² in the 21M GPT / TinyStories /
+  500M-token / L40S setting. This is not evidence of universal activation
+  superiority.
+- **V2 is clearly worse** than both pointwise baselines, continuing the 100M
+  fused pattern; its three-seed deficit was decisive, so no additional V2
+  seeds were run.
 - **SwiGLU is statistically tied with GELU and ReLU²** in this 21M-parameter
   setting, with higher seed-to-seed variance; it is slower and uses more
-  memory than GELU.
-- L40S timings are not comparable in absolute terms to the RTX 5060 Ti 100M
-  runs; within this suite, fused V2/V3 match GELU speed and are faster than
-  both ReLU² and SwiGLU.
+  memory than GELU and the fused variants.
+- The fused V2/V3 path keeps step time and peak memory at GELU level. L40S
+  timings are not comparable in absolute terms to the RTX 5060 Ti 100M runs;
+  within this suite, fused V2/V3 match GELU speed and are faster than both
+  ReLU² and SwiGLU.
+- The 500M cache resamples chunks from 467,079,077 unique tokens, so the
+  budget is not a single pass over 500M unique tokens.
 
-Run outputs (complete 3-seed directories):
+Initial three-seed run outputs (unchanged):
 `results/fused/20270101_052443_llm_500m_21m_3seed_modal_linux_gelu/`,
 `results/fused/20270101_052459_llm_500m_21m_3seed_modal_linux_relu2/`,
 `results/fused/20270101_052513_llm_500m_21m_3seed_modal_linux_swiglu/`,
 `results/fused/20270101_052531_llm_500m_21m_3seed_modal_linux_crunchrelu_v2/`,
 `results/fused/20270101_052544_llm_500m_21m_3seed_modal_linux_crunchrelu_v3/`.
-Canonical report:
-`results/fused/20270101_033958_analysis_500m_21m_3seed_modal_linux_canonical/`.
-An initial non-detached launch was interrupted by local client disconnects;
-those partial directories remain only on the Modal volume and are excluded
-from all local results and this report.
+Extra-seed run outputs (seeds 1340–1343):
+`results/fused/20270101_115701_llm_500m_21m_4seed_modal_linux_gelu/`,
+`results/fused/20270101_115717_llm_500m_21m_4seed_modal_linux_relu2/`,
+`results/fused/20270101_115732_llm_500m_21m_4seed_modal_linux_swiglu/`,
+`results/fused/20270101_115747_llm_500m_21m_4seed_modal_linux_crunchrelu_v3/`.
+Canonical seven-seed report:
+`results/fused/20270101_103855_analysis_500m_21m_7seed_modal_linux_canonical/`
+(31 runs, no duplicates). The earlier three-seed canonical report,
+`results/fused/20270101_033958_analysis_500m_21m_3seed_modal_linux_canonical/`,
+is retained unchanged. An initial non-detached launch was interrupted by local
+client disconnects; those partial directories remain only on the Modal volume
+and are excluded from all local results and this report.
 
 ## Reproducing
 
@@ -431,7 +455,11 @@ modal volume get crunchrelu-results /fused/<new_run_dir> results/fused/<new_run_
 `modal run --detach` is required for long runs so a local client timeout does
 not stop the remote app. `cloud/run_500m_suite_detached.py` launches the five
 activations with staggered app creation; `cloud/watch_500m_detached.py` waits
-for the detached apps to finish.
+for the detached apps to finish. After the initial three-seed suite,
+`cloud/run_500m_extra_seeds_detached.py` launches seeds 1340–1343 for GELU,
+ReLU², SwiGLU, and V3 (the four activations run in parallel); the resulting
+31-run canonical report is produced by `benchmarks/paper_report.py` over the
+five initial and four extra-seed run directories.
 
 ### 5. Analysis
 

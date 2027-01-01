@@ -1,0 +1,12 @@
+2027-01-01 11:57:17,134 | INFO | Experiment directory: /results/fused/20270101_115717_llm_500m_21m_4seed_modal_linux_relu2
+2027-01-01 11:57:17,135 | INFO | Environment: {"python": "3.12.16", "torch": "2.12.0.dev20260408+cu128", "cuda_available": true, "cuda": "12.8", "platform": "linux", "triton": "3.7.0", "gpu": "NVIDIA L40S", "vram_gb": 44.44, "compute_capability": [8, 9]}
+2027-01-01 11:57:17,135 | INFO | Data: 467079077 train tokens, 2000000 val tokens, vocab=8192, tokenizer=byte-level BPE (tokenizers BPE + ByteLevel)
+2027-01-01 11:57:17,136 | INFO | === Starting run relu2_seed1340 ===
+2027-01-01 12:22:00,140 | INFO | === Finished run relu2_seed1340: val_loss=1.54802 ===
+2027-01-01 12:22:00,142 | INFO | === Starting run relu2_seed1341 ===
+2027-01-01 12:46:34,509 | INFO | === Finished run relu2_seed1341: val_loss=1.55132 ===
+2027-01-01 12:46:34,510 | INFO | === Starting run relu2_seed1342 ===
+2027-01-01 13:11:10,174 | INFO | === Finished run relu2_seed1342: val_loss=1.54659 ===
+2027-01-01 13:11:10,175 | INFO | === Starting run relu2_seed1343 ===
+2027-01-01 13:35:46,179 | INFO | === Finished run relu2_seed1343: val_loss=1.54739 ===
+2027-01-01 13:35:46,180 | INFO | All runs done. Summary: /results/fused/20270101_115717_llm_500m_21m_4seed_modal_linux_relu2/run_summary.json

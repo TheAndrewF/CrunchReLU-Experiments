@@ -1,0 +1,372 @@
+2027-01-01 12:53:49,308 | INFO | [swiglu seed=1343] params=20946836 (raw=20946816, act=0, dummy=20) steps=61036 tokens=500006912
+2027-01-01 12:53:49,482 | INFO | [swiglu seed=1343] step=0 val_loss=9.06234 ppl=8624.30
+2027-01-01 12:53:53,968 | INFO | [swiglu seed=1343] step=250/61036 tokens=2048000 train_loss=5.19652 lr=0.0005 step_ms=17.892 tok/s=457861 peakMB=2385.1 wall=4.5s
+2027-01-01 12:53:58,458 | INFO | [swiglu seed=1343] step=500/61036 tokens=4096000 train_loss=3.26494 lr=0.001 step_ms=17.908 tok/s=457454 peakMB=2385.1 wall=9.0s
+2027-01-01 12:53:58,632 | INFO | [swiglu seed=1343] EVAL step=500 tokens=4096000 val_loss=3.02104 ppl=20.51 (172.3 ms)
+2027-01-01 12:54:03,124 | INFO | [swiglu seed=1343] step=750/61036 tokens=6144000 train_loss=2.79697 lr=0.001 step_ms=17.914 tok/s=457302 peakMB=2385.1 wall=13.6s
+2027-01-01 12:54:07,613 | INFO | [swiglu seed=1343] step=1000/61036 tokens=8192000 train_loss=2.56289 lr=0.001 step_ms=17.899 tok/s=457675 peakMB=2385.1 wall=18.1s
+2027-01-01 12:54:07,786 | INFO | [swiglu seed=1343] EVAL step=1000 tokens=8192000 val_loss=2.51711 ppl=12.39 (171.6 ms)
+2027-01-01 12:54:12,277 | INFO | [swiglu seed=1343] step=1250/61036 tokens=10240000 train_loss=2.42158 lr=0.001 step_ms=17.909 tok/s=457416 peakMB=2385.1 wall=22.8s
+2027-01-01 12:54:16,766 | INFO | [swiglu seed=1343] step=1500/61036 tokens=12288000 train_loss=2.31671 lr=0.000999 step_ms=17.901 tok/s=457621 peakMB=2385.1 wall=27.3s
+2027-01-01 12:54:16,940 | INFO | [swiglu seed=1343] EVAL step=1500 tokens=12288000 val_loss=2.32084 ppl=10.18 (172.1 ms)
+2027-01-01 12:54:21,428 | INFO | [swiglu seed=1343] step=1750/61036 tokens=14336000 train_loss=2.25578 lr=0.000999 step_ms=17.900 tok/s=457650 peakMB=2385.1 wall=31.9s
+2027-01-01 12:54:25,918 | INFO | [swiglu seed=1343] step=2000/61036 tokens=16384000 train_loss=2.19650 lr=0.000999 step_ms=17.902 tok/s=457591 peakMB=2385.1 wall=36.4s
+2027-01-01 12:54:26,091 | INFO | [swiglu seed=1343] EVAL step=2000 tokens=16384000 val_loss=2.21279 ppl=9.14 (172.5 ms)
+2027-01-01 12:54:30,581 | INFO | [swiglu seed=1343] step=2250/61036 tokens=18432000 train_loss=2.15781 lr=0.000998 step_ms=17.905 tok/s=457528 peakMB=2385.1 wall=41.1s
+2027-01-01 12:54:35,068 | INFO | [swiglu seed=1343] step=2500/61036 tokens=20480000 train_loss=2.12047 lr=0.000998 step_ms=17.890 tok/s=457908 peakMB=2385.1 wall=45.6s
+2027-01-01 12:54:35,241 | INFO | [swiglu seed=1343] EVAL step=2500 tokens=20480000 val_loss=2.14131 ppl=8.51 (172.1 ms)
+2027-01-01 12:54:39,729 | INFO | [swiglu seed=1343] step=2750/61036 tokens=22528000 train_loss=2.07567 lr=0.000997 step_ms=17.897 tok/s=457736 peakMB=2385.1 wall=50.2s
+2027-01-01 12:54:44,215 | INFO | [swiglu seed=1343] step=3000/61036 tokens=24576000 train_loss=2.06016 lr=0.000996 step_ms=17.891 tok/s=457877 peakMB=2385.1 wall=54.7s
+2027-01-01 12:54:44,388 | INFO | [swiglu seed=1343] EVAL step=3000 tokens=24576000 val_loss=2.09263 ppl=8.11 (172.1 ms)
+2027-01-01 12:54:48,876 | INFO | [swiglu seed=1343] step=3250/61036 tokens=26624000 train_loss=2.03841 lr=0.000995 step_ms=17.898 tok/s=457706 peakMB=2385.1 wall=59.4s
+2027-01-01 12:54:53,363 | INFO | [swiglu seed=1343] step=3500/61036 tokens=28672000 train_loss=2.02427 lr=0.000995 step_ms=17.895 tok/s=457781 peakMB=2385.1 wall=63.9s
+2027-01-01 12:54:53,536 | INFO | [swiglu seed=1343] EVAL step=3500 tokens=28672000 val_loss=2.05402 ppl=7.80 (171.7 ms)
+2027-01-01 12:54:58,024 | INFO | [swiglu seed=1343] step=3750/61036 tokens=30720000 train_loss=2.00855 lr=0.000994 step_ms=17.895 tok/s=457770 peakMB=2385.1 wall=68.5s
+2027-01-01 12:55:02,512 | INFO | [swiglu seed=1343] step=4000/61036 tokens=32768000 train_loss=1.98645 lr=0.000993 step_ms=17.900 tok/s=457665 peakMB=2385.1 wall=73.0s
+2027-01-01 12:55:02,686 | INFO | [swiglu seed=1343] EVAL step=4000 tokens=32768000 val_loss=2.02287 ppl=7.56 (172.0 ms)
+2027-01-01 12:55:07,176 | INFO | [swiglu seed=1343] step=4250/61036 tokens=34816000 train_loss=1.97295 lr=0.000992 step_ms=17.906 tok/s=457498 peakMB=2385.1 wall=77.7s
+2027-01-01 12:55:11,663 | INFO | [swiglu seed=1343] step=4500/61036 tokens=36864000 train_loss=1.95966 lr=0.00099 step_ms=17.894 tok/s=457799 peakMB=2385.1 wall=82.2s
+2027-01-01 12:55:11,836 | INFO | [swiglu seed=1343] EVAL step=4500 tokens=36864000 val_loss=2.00159 ppl=7.40 (172.5 ms)
+2027-01-01 12:55:16,326 | INFO | [swiglu seed=1343] step=4750/61036 tokens=38912000 train_loss=1.94972 lr=0.000989 step_ms=17.904 tok/s=457548 peakMB=2385.1 wall=86.8s
+2027-01-01 12:55:20,818 | INFO | [swiglu seed=1343] step=5000/61036 tokens=40960000 train_loss=1.94328 lr=0.000988 step_ms=17.908 tok/s=457454 peakMB=2385.1 wall=91.3s
+2027-01-01 12:55:20,991 | INFO | [swiglu seed=1343] EVAL step=5000 tokens=40960000 val_loss=1.97897 ppl=7.24 (172.0 ms)
+2027-01-01 12:55:25,478 | INFO | [swiglu seed=1343] step=5250/61036 tokens=43008000 train_loss=1.92626 lr=0.000986 step_ms=17.896 tok/s=457761 peakMB=2385.1 wall=96.0s
+2027-01-01 12:55:29,966 | INFO | [swiglu seed=1343] step=5500/61036 tokens=45056000 train_loss=1.92222 lr=0.000985 step_ms=17.895 tok/s=457771 peakMB=2385.1 wall=100.5s
+2027-01-01 12:55:30,139 | INFO | [swiglu seed=1343] EVAL step=5500 tokens=45056000 val_loss=1.95918 ppl=7.09 (171.9 ms)
+2027-01-01 12:55:34,629 | INFO | [swiglu seed=1343] step=5750/61036 tokens=47104000 train_loss=1.91101 lr=0.000983 step_ms=17.904 tok/s=457540 peakMB=2385.1 wall=105.1s
+2027-01-01 12:55:39,113 | INFO | [swiglu seed=1343] step=6000/61036 tokens=49152000 train_loss=1.90523 lr=0.000982 step_ms=17.881 tok/s=458130 peakMB=2385.1 wall=109.6s
+2027-01-01 12:55:39,286 | INFO | [swiglu seed=1343] EVAL step=6000 tokens=49152000 val_loss=1.94331 ppl=6.98 (172.2 ms)
+2027-01-01 12:55:43,773 | INFO | [swiglu seed=1343] step=6250/61036 tokens=51200000 train_loss=1.89643 lr=0.00098 step_ms=17.893 tok/s=457836 peakMB=2385.1 wall=114.3s
+2027-01-01 12:55:48,257 | INFO | [swiglu seed=1343] step=6500/61036 tokens=53248000 train_loss=1.89019 lr=0.000978 step_ms=17.884 tok/s=458055 peakMB=2385.1 wall=118.8s
+2027-01-01 12:55:48,430 | INFO | [swiglu seed=1343] EVAL step=6500 tokens=53248000 val_loss=1.93488 ppl=6.92 (171.8 ms)
+2027-01-01 12:55:52,916 | INFO | [swiglu seed=1343] step=6750/61036 tokens=55296000 train_loss=1.87815 lr=0.000977 step_ms=17.886 tok/s=458011 peakMB=2385.1 wall=123.4s
+2027-01-01 12:55:57,401 | INFO | [swiglu seed=1343] step=7000/61036 tokens=57344000 train_loss=1.87719 lr=0.000975 step_ms=17.886 tok/s=458005 peakMB=2385.1 wall=127.9s
+2027-01-01 12:55:57,574 | INFO | [swiglu seed=1343] EVAL step=7000 tokens=57344000 val_loss=1.92074 ppl=6.83 (172.1 ms)
+2027-01-01 12:56:02,060 | INFO | [swiglu seed=1343] step=7250/61036 tokens=59392000 train_loss=1.87233 lr=0.000973 step_ms=17.888 tok/s=457957 peakMB=2385.1 wall=132.6s
+2027-01-01 12:56:06,547 | INFO | [swiglu seed=1343] step=7500/61036 tokens=61440000 train_loss=1.86417 lr=0.000971 step_ms=17.893 tok/s=457832 peakMB=2385.1 wall=137.1s
+2027-01-01 12:56:06,720 | INFO | [swiglu seed=1343] EVAL step=7500 tokens=61440000 val_loss=1.91126 ppl=6.76 (172.0 ms)
+2027-01-01 12:56:11,203 | INFO | [swiglu seed=1343] step=7750/61036 tokens=63488000 train_loss=1.86228 lr=0.000969 step_ms=17.879 tok/s=458192 peakMB=2385.1 wall=141.7s
+2027-01-01 12:56:15,688 | INFO | [swiglu seed=1343] step=8000/61036 tokens=65536000 train_loss=1.85591 lr=0.000966 step_ms=17.884 tok/s=458075 peakMB=2385.1 wall=146.2s
+2027-01-01 12:56:15,861 | INFO | [swiglu seed=1343] EVAL step=8000 tokens=65536000 val_loss=1.90357 ppl=6.71 (171.8 ms)
+2027-01-01 12:56:20,346 | INFO | [swiglu seed=1343] step=8250/61036 tokens=67584000 train_loss=1.85072 lr=0.000964 step_ms=17.889 tok/s=457945 peakMB=2385.1 wall=150.9s
+2027-01-01 12:56:24,833 | INFO | [swiglu seed=1343] step=8500/61036 tokens=69632000 train_loss=1.84273 lr=0.000962 step_ms=17.894 tok/s=457808 peakMB=2385.1 wall=155.3s
+2027-01-01 12:56:25,006 | INFO | [swiglu seed=1343] EVAL step=8500 tokens=69632000 val_loss=1.89034 ppl=6.62 (171.4 ms)
+2027-01-01 12:56:29,491 | INFO | [swiglu seed=1343] step=8750/61036 tokens=71680000 train_loss=1.84641 lr=0.000959 step_ms=17.888 tok/s=457972 peakMB=2385.1 wall=160.0s
+2027-01-01 12:56:33,973 | INFO | [swiglu seed=1343] step=9000/61036 tokens=73728000 train_loss=1.83509 lr=0.000957 step_ms=17.874 tok/s=458313 peakMB=2385.1 wall=164.5s
+2027-01-01 12:56:34,146 | INFO | [swiglu seed=1343] EVAL step=9000 tokens=73728000 val_loss=1.88534 ppl=6.59 (171.7 ms)
+2027-01-01 12:56:38,634 | INFO | [swiglu seed=1343] step=9250/61036 tokens=75776000 train_loss=1.83022 lr=0.000954 step_ms=17.897 tok/s=457731 peakMB=2385.1 wall=169.2s
+2027-01-01 12:56:43,140 | INFO | [swiglu seed=1343] step=9500/61036 tokens=77824000 train_loss=1.82976 lr=0.000952 step_ms=17.963 tok/s=456042 peakMB=2385.1 wall=173.7s
+2027-01-01 12:56:43,313 | INFO | [swiglu seed=1343] EVAL step=9500 tokens=77824000 val_loss=1.87143 ppl=6.50 (172.3 ms)
+2027-01-01 12:56:47,803 | INFO | [swiglu seed=1343] step=9750/61036 tokens=79872000 train_loss=1.82146 lr=0.000949 step_ms=17.905 tok/s=457520 peakMB=2385.1 wall=178.3s
+2027-01-01 12:56:52,288 | INFO | [swiglu seed=1343] step=10000/61036 tokens=81920000 train_loss=1.82544 lr=0.000946 step_ms=17.885 tok/s=458029 peakMB=2385.1 wall=182.8s
+2027-01-01 12:56:52,462 | INFO | [swiglu seed=1343] EVAL step=10000 tokens=81920000 val_loss=1.86821 ppl=6.48 (172.3 ms)
+2027-01-01 12:56:56,951 | INFO | [swiglu seed=1343] step=10250/61036 tokens=83968000 train_loss=1.81783 lr=0.000944 step_ms=17.904 tok/s=457549 peakMB=2385.1 wall=187.5s
+2027-01-01 12:57:01,472 | INFO | [swiglu seed=1343] step=10500/61036 tokens=86016000 train_loss=1.81674 lr=0.000941 step_ms=18.018 tok/s=454667 peakMB=2385.1 wall=192.0s
+2027-01-01 12:57:01,646 | INFO | [swiglu seed=1343] EVAL step=10500 tokens=86016000 val_loss=1.86074 ppl=6.43 (172.1 ms)
+2027-01-01 12:57:06,138 | INFO | [swiglu seed=1343] step=10750/61036 tokens=88064000 train_loss=1.80718 lr=0.000938 step_ms=17.915 tok/s=457283 peakMB=2385.1 wall=196.7s
+2027-01-01 12:57:10,633 | INFO | [swiglu seed=1343] step=11000/61036 tokens=90112000 train_loss=1.80411 lr=0.000935 step_ms=17.921 tok/s=457130 peakMB=2385.1 wall=201.1s
+2027-01-01 12:57:10,806 | INFO | [swiglu seed=1343] EVAL step=11000 tokens=90112000 val_loss=1.85444 ppl=6.39 (172.1 ms)
+2027-01-01 12:57:15,296 | INFO | [swiglu seed=1343] step=11250/61036 tokens=92160000 train_loss=1.80772 lr=0.000932 step_ms=17.906 tok/s=457502 peakMB=2385.1 wall=205.8s
+2027-01-01 12:57:19,788 | INFO | [swiglu seed=1343] step=11500/61036 tokens=94208000 train_loss=1.80067 lr=0.000929 step_ms=17.910 tok/s=457393 peakMB=2385.1 wall=210.3s
+2027-01-01 12:57:19,962 | INFO | [swiglu seed=1343] EVAL step=11500 tokens=94208000 val_loss=1.85594 ppl=6.40 (172.3 ms)
+2027-01-01 12:57:24,454 | INFO | [swiglu seed=1343] step=11750/61036 tokens=96256000 train_loss=1.80587 lr=0.000925 step_ms=17.913 tok/s=457310 peakMB=2385.1 wall=215.0s
+2027-01-01 12:57:28,944 | INFO | [swiglu seed=1343] step=12000/61036 tokens=98304000 train_loss=1.79340 lr=0.000922 step_ms=17.906 tok/s=457504 peakMB=2385.1 wall=219.5s
+2027-01-01 12:57:29,118 | INFO | [swiglu seed=1343] EVAL step=12000 tokens=98304000 val_loss=1.84356 ppl=6.32 (172.3 ms)
+2027-01-01 12:57:33,612 | INFO | [swiglu seed=1343] step=12250/61036 tokens=100352000 train_loss=1.79128 lr=0.000919 step_ms=17.920 tok/s=457141 peakMB=2385.1 wall=224.1s
+2027-01-01 12:57:38,108 | INFO | [swiglu seed=1343] step=12500/61036 tokens=102400000 train_loss=1.79730 lr=0.000916 step_ms=17.923 tok/s=457054 peakMB=2385.1 wall=228.6s
+2027-01-01 12:57:38,281 | INFO | [swiglu seed=1343] EVAL step=12500 tokens=102400000 val_loss=1.84118 ppl=6.30 (172.0 ms)
+2027-01-01 12:57:42,770 | INFO | [swiglu seed=1343] step=12750/61036 tokens=104448000 train_loss=1.79187 lr=0.000912 step_ms=17.904 tok/s=457546 peakMB=2385.1 wall=233.3s
+2027-01-01 12:57:47,256 | INFO | [swiglu seed=1343] step=13000/61036 tokens=106496000 train_loss=1.78244 lr=0.000909 step_ms=17.889 tok/s=457942 peakMB=2385.1 wall=237.8s
+2027-01-01 12:57:47,429 | INFO | [swiglu seed=1343] EVAL step=13000 tokens=106496000 val_loss=1.83524 ppl=6.27 (172.0 ms)
+2027-01-01 12:57:51,920 | INFO | [swiglu seed=1343] step=13250/61036 tokens=108544000 train_loss=1.78784 lr=0.000905 step_ms=17.908 tok/s=457450 peakMB=2385.1 wall=242.4s
+2027-01-01 12:57:56,447 | INFO | [swiglu seed=1343] step=13500/61036 tokens=110592000 train_loss=1.78193 lr=0.000901 step_ms=18.038 tok/s=454163 peakMB=2385.1 wall=247.0s
+2027-01-01 12:57:56,620 | INFO | [swiglu seed=1343] EVAL step=13500 tokens=110592000 val_loss=1.82913 ppl=6.23 (172.2 ms)
+2027-01-01 12:58:01,138 | INFO | [swiglu seed=1343] step=13750/61036 tokens=112640000 train_loss=1.78101 lr=0.000898 step_ms=18.004 tok/s=455000 peakMB=2385.1 wall=251.7s
+2027-01-01 12:58:05,652 | INFO | [swiglu seed=1343] step=14000/61036 tokens=114688000 train_loss=1.77429 lr=0.000894 step_ms=17.990 tok/s=455376 peakMB=2385.1 wall=256.2s
+2027-01-01 12:58:05,825 | INFO | [swiglu seed=1343] EVAL step=14000 tokens=114688000 val_loss=1.82605 ppl=6.21 (172.0 ms)
+2027-01-01 12:58:10,333 | INFO | [swiglu seed=1343] step=14250/61036 tokens=116736000 train_loss=1.77406 lr=0.00089 step_ms=17.967 tok/s=455947 peakMB=2385.1 wall=260.8s
+2027-01-01 12:58:14,837 | INFO | [swiglu seed=1343] step=14500/61036 tokens=118784000 train_loss=1.76908 lr=0.000886 step_ms=17.955 tok/s=456251 peakMB=2385.1 wall=265.4s
+2027-01-01 12:58:15,011 | INFO | [swiglu seed=1343] EVAL step=14500 tokens=118784000 val_loss=1.82230 ppl=6.19 (173.1 ms)
+2027-01-01 12:58:19,516 | INFO | [swiglu seed=1343] step=14750/61036 tokens=120832000 train_loss=1.76562 lr=0.000882 step_ms=17.959 tok/s=456156 peakMB=2385.1 wall=270.0s
+2027-01-01 12:58:24,012 | INFO | [swiglu seed=1343] step=15000/61036 tokens=122880000 train_loss=1.76324 lr=0.000879 step_ms=17.926 tok/s=456990 peakMB=2385.1 wall=274.5s
+2027-01-01 12:58:24,186 | INFO | [swiglu seed=1343] EVAL step=15000 tokens=122880000 val_loss=1.81703 ppl=6.15 (172.6 ms)
+2027-01-01 12:58:28,700 | INFO | [swiglu seed=1343] step=15250/61036 tokens=124928000 train_loss=1.76238 lr=0.000874 step_ms=17.992 tok/s=455325 peakMB=2385.1 wall=279.2s
+2027-01-01 12:58:33,207 | INFO | [swiglu seed=1343] step=15500/61036 tokens=126976000 train_loss=1.75838 lr=0.00087 step_ms=17.964 tok/s=456028 peakMB=2385.1 wall=283.7s
+2027-01-01 12:58:33,380 | INFO | [swiglu seed=1343] EVAL step=15500 tokens=126976000 val_loss=1.81244 ppl=6.13 (172.1 ms)
+2027-01-01 12:58:37,890 | INFO | [swiglu seed=1343] step=15750/61036 tokens=129024000 train_loss=1.76290 lr=0.000866 step_ms=17.978 tok/s=455666 peakMB=2385.1 wall=288.4s
+2027-01-01 12:58:42,396 | INFO | [swiglu seed=1343] step=16000/61036 tokens=131072000 train_loss=1.75525 lr=0.000862 step_ms=17.959 tok/s=456156 peakMB=2385.1 wall=292.9s
+2027-01-01 12:58:42,569 | INFO | [swiglu seed=1343] EVAL step=16000 tokens=131072000 val_loss=1.80671 ppl=6.09 (171.7 ms)
+2027-01-01 12:58:47,072 | INFO | [swiglu seed=1343] step=16250/61036 tokens=133120000 train_loss=1.76625 lr=0.000858 step_ms=17.953 tok/s=456294 peakMB=2385.1 wall=297.6s
+2027-01-01 12:58:51,578 | INFO | [swiglu seed=1343] step=16500/61036 tokens=135168000 train_loss=1.75175 lr=0.000854 step_ms=17.961 tok/s=456111 peakMB=2385.1 wall=302.1s
+2027-01-01 12:58:51,751 | INFO | [swiglu seed=1343] EVAL step=16500 tokens=135168000 val_loss=1.80413 ppl=6.07 (171.9 ms)
+2027-01-01 12:58:56,273 | INFO | [swiglu seed=1343] step=16750/61036 tokens=137216000 train_loss=1.76081 lr=0.000849 step_ms=18.020 tok/s=454598 peakMB=2385.1 wall=306.8s
+2027-01-01 12:59:00,803 | INFO | [swiglu seed=1343] step=17000/61036 tokens=139264000 train_loss=1.75167 lr=0.000845 step_ms=18.051 tok/s=453818 peakMB=2385.1 wall=311.3s
+2027-01-01 12:59:00,977 | INFO | [swiglu seed=1343] EVAL step=17000 tokens=139264000 val_loss=1.80169 ppl=6.06 (172.1 ms)
+2027-01-01 12:59:05,501 | INFO | [swiglu seed=1343] step=17250/61036 tokens=141312000 train_loss=1.74987 lr=0.00084 step_ms=18.030 tok/s=454342 peakMB=2385.1 wall=316.0s
+2027-01-01 12:59:10,020 | INFO | [swiglu seed=1343] step=17500/61036 tokens=143360000 train_loss=1.74943 lr=0.000836 step_ms=18.009 tok/s=454878 peakMB=2385.1 wall=320.5s
+2027-01-01 12:59:10,192 | INFO | [swiglu seed=1343] EVAL step=17500 tokens=143360000 val_loss=1.79391 ppl=6.01 (171.3 ms)
+2027-01-01 12:59:14,706 | INFO | [swiglu seed=1343] step=17750/61036 tokens=145408000 train_loss=1.74521 lr=0.000831 step_ms=17.994 tok/s=455255 peakMB=2385.1 wall=325.2s
+2027-01-01 12:59:19,218 | INFO | [swiglu seed=1343] step=18000/61036 tokens=147456000 train_loss=1.74292 lr=0.000827 step_ms=17.984 tok/s=455520 peakMB=2385.1 wall=329.7s
+2027-01-01 12:59:19,391 | INFO | [swiglu seed=1343] EVAL step=18000 tokens=147456000 val_loss=1.79388 ppl=6.01 (172.1 ms)
+2027-01-01 12:59:23,892 | INFO | [swiglu seed=1343] step=18250/61036 tokens=149504000 train_loss=1.73977 lr=0.000822 step_ms=17.942 tok/s=456589 peakMB=2385.1 wall=334.4s
+2027-01-01 12:59:28,380 | INFO | [swiglu seed=1343] step=18500/61036 tokens=151552000 train_loss=1.73973 lr=0.000818 step_ms=17.898 tok/s=457717 peakMB=2385.1 wall=338.9s
+2027-01-01 12:59:28,553 | INFO | [swiglu seed=1343] EVAL step=18500 tokens=151552000 val_loss=1.78778 ppl=5.98 (172.3 ms)
+2027-01-01 12:59:33,057 | INFO | [swiglu seed=1343] step=18750/61036 tokens=153600000 train_loss=1.74000 lr=0.000813 step_ms=17.955 tok/s=456245 peakMB=2385.1 wall=343.6s
+2027-01-01 12:59:37,587 | INFO | [swiglu seed=1343] step=19000/61036 tokens=155648000 train_loss=1.72862 lr=0.000808 step_ms=18.043 tok/s=454029 peakMB=2385.1 wall=348.1s
+2027-01-01 12:59:37,761 | INFO | [swiglu seed=1343] EVAL step=19000 tokens=155648000 val_loss=1.78830 ppl=5.98 (172.3 ms)
+2027-01-01 12:59:42,254 | INFO | [swiglu seed=1343] step=19250/61036 tokens=157696000 train_loss=1.72867 lr=0.000803 step_ms=17.916 tok/s=457234 peakMB=2385.1 wall=352.8s
+2027-01-01 12:59:46,750 | INFO | [swiglu seed=1343] step=19500/61036 tokens=159744000 train_loss=1.72871 lr=0.000798 step_ms=17.923 tok/s=457063 peakMB=2385.1 wall=357.3s
+2027-01-01 12:59:46,924 | INFO | [swiglu seed=1343] EVAL step=19500 tokens=159744000 val_loss=1.78626 ppl=5.97 (172.4 ms)
+2027-01-01 12:59:51,435 | INFO | [swiglu seed=1343] step=19750/61036 tokens=161792000 train_loss=1.72463 lr=0.000794 step_ms=17.983 tok/s=455529 peakMB=2385.1 wall=362.0s
+2027-01-01 12:59:56,007 | INFO | [swiglu seed=1343] step=20000/61036 tokens=163840000 train_loss=1.72517 lr=0.000789 step_ms=18.208 tok/s=449902 peakMB=2385.1 wall=366.5s
+2027-01-01 12:59:56,180 | INFO | [swiglu seed=1343] EVAL step=20000 tokens=163840000 val_loss=1.78404 ppl=5.95 (172.3 ms)
+2027-01-01 13:00:00,687 | INFO | [swiglu seed=1343] step=20250/61036 tokens=165888000 train_loss=1.73388 lr=0.000784 step_ms=17.965 tok/s=456001 peakMB=2385.1 wall=371.2s
+2027-01-01 13:00:05,180 | INFO | [swiglu seed=1343] step=20500/61036 tokens=167936000 train_loss=1.71789 lr=0.000779 step_ms=17.913 tok/s=457315 peakMB=2385.1 wall=375.7s
+2027-01-01 13:00:05,353 | INFO | [swiglu seed=1343] EVAL step=20500 tokens=167936000 val_loss=1.77962 ppl=5.93 (172.2 ms)
+2027-01-01 13:00:09,848 | INFO | [swiglu seed=1343] step=20750/61036 tokens=169984000 train_loss=1.72771 lr=0.000774 step_ms=17.921 tok/s=457125 peakMB=2385.1 wall=380.4s
+2027-01-01 13:00:14,341 | INFO | [swiglu seed=1343] step=21000/61036 tokens=172032000 train_loss=1.72238 lr=0.000768 step_ms=17.915 tok/s=457267 peakMB=2385.1 wall=384.9s
+2027-01-01 13:00:14,515 | INFO | [swiglu seed=1343] EVAL step=21000 tokens=172032000 val_loss=1.77622 ppl=5.91 (172.0 ms)
+2027-01-01 13:00:19,009 | INFO | [swiglu seed=1343] step=21250/61036 tokens=174080000 train_loss=1.71896 lr=0.000763 step_ms=17.919 tok/s=457178 peakMB=2385.1 wall=389.5s
+2027-01-01 13:00:23,495 | INFO | [swiglu seed=1343] step=21500/61036 tokens=176128000 train_loss=1.71465 lr=0.000758 step_ms=17.891 tok/s=457882 peakMB=2385.1 wall=394.0s
+2027-01-01 13:00:23,669 | INFO | [swiglu seed=1343] EVAL step=21500 tokens=176128000 val_loss=1.77226 ppl=5.88 (172.4 ms)
+2027-01-01 13:00:28,163 | INFO | [swiglu seed=1343] step=21750/61036 tokens=178176000 train_loss=1.71193 lr=0.000753 step_ms=17.921 tok/s=457110 peakMB=2385.1 wall=398.7s
+2027-01-01 13:00:32,653 | INFO | [swiglu seed=1343] step=22000/61036 tokens=180224000 train_loss=1.71827 lr=0.000748 step_ms=17.902 tok/s=457610 peakMB=2385.1 wall=403.2s
+2027-01-01 13:00:32,827 | INFO | [swiglu seed=1343] EVAL step=22000 tokens=180224000 val_loss=1.76576 ppl=5.85 (172.3 ms)
+2027-01-01 13:00:37,315 | INFO | [swiglu seed=1343] step=22250/61036 tokens=182272000 train_loss=1.70844 lr=0.000743 step_ms=17.901 tok/s=457640 peakMB=2385.1 wall=407.8s
+2027-01-01 13:00:41,801 | INFO | [swiglu seed=1343] step=22500/61036 tokens=184320000 train_loss=1.71237 lr=0.000737 step_ms=17.888 tok/s=457964 peakMB=2385.1 wall=412.3s
+2027-01-01 13:00:41,975 | INFO | [swiglu seed=1343] EVAL step=22500 tokens=184320000 val_loss=1.76671 ppl=5.85 (172.6 ms)
+2027-01-01 13:00:46,485 | INFO | [swiglu seed=1343] step=22750/61036 tokens=186368000 train_loss=1.71031 lr=0.000732 step_ms=17.982 tok/s=455566 peakMB=2385.1 wall=417.0s
+2027-01-01 13:00:50,972 | INFO | [swiglu seed=1343] step=23000/61036 tokens=188416000 train_loss=1.70452 lr=0.000727 step_ms=17.891 tok/s=457887 peakMB=2385.1 wall=421.5s
+2027-01-01 13:00:51,145 | INFO | [swiglu seed=1343] EVAL step=23000 tokens=188416000 val_loss=1.76043 ppl=5.81 (171.9 ms)
+2027-01-01 13:00:55,633 | INFO | [swiglu seed=1343] step=23250/61036 tokens=190464000 train_loss=1.70177 lr=0.000721 step_ms=17.899 tok/s=457681 peakMB=2385.1 wall=426.1s
+2027-01-01 13:01:00,120 | INFO | [swiglu seed=1343] step=23500/61036 tokens=192512000 train_loss=1.70672 lr=0.000716 step_ms=17.890 tok/s=457920 peakMB=2385.1 wall=430.6s
+2027-01-01 13:01:00,292 | INFO | [swiglu seed=1343] EVAL step=23500 tokens=192512000 val_loss=1.75685 ppl=5.79 (171.8 ms)
+2027-01-01 13:01:04,783 | INFO | [swiglu seed=1343] step=23750/61036 tokens=194560000 train_loss=1.70384 lr=0.00071 step_ms=17.908 tok/s=457439 peakMB=2385.1 wall=435.3s
+2027-01-01 13:01:09,268 | INFO | [swiglu seed=1343] step=24000/61036 tokens=196608000 train_loss=1.70363 lr=0.000705 step_ms=17.885 tok/s=458040 peakMB=2385.1 wall=439.8s
+2027-01-01 13:01:09,441 | INFO | [swiglu seed=1343] EVAL step=24000 tokens=196608000 val_loss=1.75233 ppl=5.77 (171.6 ms)
+2027-01-01 13:01:13,930 | INFO | [swiglu seed=1343] step=24250/61036 tokens=198656000 train_loss=1.69439 lr=0.000699 step_ms=17.903 tok/s=457587 peakMB=2385.1 wall=444.4s
+2027-01-01 13:01:18,415 | INFO | [swiglu seed=1343] step=24500/61036 tokens=200704000 train_loss=1.69855 lr=0.000694 step_ms=17.888 tok/s=457960 peakMB=2385.1 wall=448.9s
+2027-01-01 13:01:18,589 | INFO | [swiglu seed=1343] EVAL step=24500 tokens=200704000 val_loss=1.75125 ppl=5.76 (172.3 ms)
+2027-01-01 13:01:23,078 | INFO | [swiglu seed=1343] step=24750/61036 tokens=202752000 train_loss=1.68949 lr=0.000688 step_ms=17.904 tok/s=457558 peakMB=2385.1 wall=453.6s
+2027-01-01 13:01:27,564 | INFO | [swiglu seed=1343] step=25000/61036 tokens=204800000 train_loss=1.68893 lr=0.000683 step_ms=17.886 tok/s=458002 peakMB=2385.1 wall=458.1s
+2027-01-01 13:01:27,737 | INFO | [swiglu seed=1343] EVAL step=25000 tokens=204800000 val_loss=1.74931 ppl=5.75 (171.9 ms)
+2027-01-01 13:01:32,225 | INFO | [swiglu seed=1343] step=25250/61036 tokens=206848000 train_loss=1.68656 lr=0.000677 step_ms=17.900 tok/s=457657 peakMB=2385.1 wall=462.7s
+2027-01-01 13:01:36,710 | INFO | [swiglu seed=1343] step=25500/61036 tokens=208896000 train_loss=1.68709 lr=0.000672 step_ms=17.886 tok/s=458009 peakMB=2385.1 wall=467.2s
+2027-01-01 13:01:36,884 | INFO | [swiglu seed=1343] EVAL step=25500 tokens=208896000 val_loss=1.74335 ppl=5.72 (172.1 ms)
+2027-01-01 13:01:41,374 | INFO | [swiglu seed=1343] step=25750/61036 tokens=210944000 train_loss=1.69014 lr=0.000666 step_ms=17.907 tok/s=457483 peakMB=2385.1 wall=471.9s
+2027-01-01 13:01:45,863 | INFO | [swiglu seed=1343] step=26000/61036 tokens=212992000 train_loss=1.69074 lr=0.00066 step_ms=17.901 tok/s=457626 peakMB=2385.1 wall=476.4s
+2027-01-01 13:01:46,036 | INFO | [swiglu seed=1343] EVAL step=26000 tokens=212992000 val_loss=1.73925 ppl=5.69 (172.2 ms)
+2027-01-01 13:01:50,524 | INFO | [swiglu seed=1343] step=26250/61036 tokens=215040000 train_loss=1.68804 lr=0.000655 step_ms=17.897 tok/s=457728 peakMB=2385.1 wall=481.0s
+2027-01-01 13:01:55,010 | INFO | [swiglu seed=1343] step=26500/61036 tokens=217088000 train_loss=1.68169 lr=0.000649 step_ms=17.888 tok/s=457950 peakMB=2385.1 wall=485.5s
+2027-01-01 13:01:55,183 | INFO | [swiglu seed=1343] EVAL step=26500 tokens=217088000 val_loss=1.73165 ppl=5.65 (172.0 ms)
+2027-01-01 13:01:59,671 | INFO | [swiglu seed=1343] step=26750/61036 tokens=219136000 train_loss=1.68366 lr=0.000643 step_ms=17.897 tok/s=457729 peakMB=2385.1 wall=490.2s
+2027-01-01 13:02:04,156 | INFO | [swiglu seed=1343] step=27000/61036 tokens=221184000 train_loss=1.67805 lr=0.000637 step_ms=17.887 tok/s=457982 peakMB=2385.1 wall=494.7s
+2027-01-01 13:02:04,330 | INFO | [swiglu seed=1343] EVAL step=27000 tokens=221184000 val_loss=1.73269 ppl=5.66 (172.2 ms)
+2027-01-01 13:02:08,816 | INFO | [swiglu seed=1343] step=27250/61036 tokens=223232000 train_loss=1.67355 lr=0.000632 step_ms=17.891 tok/s=457877 peakMB=2385.1 wall=499.3s
+2027-01-01 13:02:13,304 | INFO | [swiglu seed=1343] step=27500/61036 tokens=225280000 train_loss=1.67911 lr=0.000626 step_ms=17.896 tok/s=457767 peakMB=2385.1 wall=503.8s
+2027-01-01 13:02:13,476 | INFO | [swiglu seed=1343] EVAL step=27500 tokens=225280000 val_loss=1.73334 ppl=5.66 (171.8 ms)
+2027-01-01 13:02:17,964 | INFO | [swiglu seed=1343] step=27750/61036 tokens=227328000 train_loss=1.67562 lr=0.00062 step_ms=17.896 tok/s=457753 peakMB=2385.1 wall=508.5s
+2027-01-01 13:02:22,452 | INFO | [swiglu seed=1343] step=28000/61036 tokens=229376000 train_loss=1.67531 lr=0.000614 step_ms=17.896 tok/s=457749 peakMB=2385.1 wall=513.0s
+2027-01-01 13:02:22,625 | INFO | [swiglu seed=1343] EVAL step=28000 tokens=229376000 val_loss=1.72842 ppl=5.63 (172.0 ms)
+2027-01-01 13:02:27,114 | INFO | [swiglu seed=1343] step=28250/61036 tokens=231424000 train_loss=1.67050 lr=0.000609 step_ms=17.904 tok/s=457555 peakMB=2385.1 wall=517.6s
+2027-01-01 13:02:31,600 | INFO | [swiglu seed=1343] step=28500/61036 tokens=233472000 train_loss=1.66874 lr=0.000603 step_ms=17.888 tok/s=457971 peakMB=2385.1 wall=522.1s
+2027-01-01 13:02:31,773 | INFO | [swiglu seed=1343] EVAL step=28500 tokens=233472000 val_loss=1.72208 ppl=5.60 (171.8 ms)
+2027-01-01 13:02:36,262 | INFO | [swiglu seed=1343] step=28750/61036 tokens=235520000 train_loss=1.66343 lr=0.000597 step_ms=17.902 tok/s=457614 peakMB=2385.1 wall=526.8s
+2027-01-01 13:02:40,746 | INFO | [swiglu seed=1343] step=29000/61036 tokens=237568000 train_loss=1.66814 lr=0.000591 step_ms=17.886 tok/s=458023 peakMB=2385.1 wall=531.3s
+2027-01-01 13:02:40,920 | INFO | [swiglu seed=1343] EVAL step=29000 tokens=237568000 val_loss=1.71668 ppl=5.57 (172.7 ms)
+2027-01-01 13:02:45,410 | INFO | [swiglu seed=1343] step=29250/61036 tokens=239616000 train_loss=1.66019 lr=0.000585 step_ms=17.905 tok/s=457536 peakMB=2385.1 wall=535.9s
+2027-01-01 13:02:49,897 | INFO | [swiglu seed=1343] step=29500/61036 tokens=241664000 train_loss=1.65953 lr=0.00058 step_ms=17.894 tok/s=457801 peakMB=2385.1 wall=540.4s
+2027-01-01 13:02:50,070 | INFO | [swiglu seed=1343] EVAL step=29500 tokens=241664000 val_loss=1.71807 ppl=5.57 (171.7 ms)
+2027-01-01 13:02:54,556 | INFO | [swiglu seed=1343] step=29750/61036 tokens=243712000 train_loss=1.66350 lr=0.000574 step_ms=17.891 tok/s=457875 peakMB=2385.1 wall=545.1s
+2027-01-01 13:02:59,041 | INFO | [swiglu seed=1343] step=30000/61036 tokens=245760000 train_loss=1.65954 lr=0.000568 step_ms=17.883 tok/s=458090 peakMB=2385.1 wall=549.6s
+2027-01-01 13:02:59,214 | INFO | [swiglu seed=1343] EVAL step=30000 tokens=245760000 val_loss=1.71572 ppl=5.56 (172.2 ms)
+2027-01-01 13:03:03,708 | INFO | [swiglu seed=1343] step=30250/61036 tokens=247808000 train_loss=1.65948 lr=0.000562 step_ms=17.921 tok/s=457120 peakMB=2385.1 wall=554.2s
+2027-01-01 13:03:08,197 | INFO | [swiglu seed=1343] step=30500/61036 tokens=249856000 train_loss=1.65609 lr=0.000556 step_ms=17.899 tok/s=457669 peakMB=2385.1 wall=558.7s
+2027-01-01 13:03:08,371 | INFO | [swiglu seed=1343] EVAL step=30500 tokens=249856000 val_loss=1.71183 ppl=5.54 (172.9 ms)
+2027-01-01 13:03:12,908 | INFO | [swiglu seed=1343] step=30750/61036 tokens=251904000 train_loss=1.65139 lr=0.00055 step_ms=18.068 tok/s=453407 peakMB=2385.1 wall=563.4s
+2027-01-01 13:03:17,509 | INFO | [swiglu seed=1343] step=31000/61036 tokens=253952000 train_loss=1.65296 lr=0.000545 step_ms=18.311 tok/s=447375 peakMB=2385.1 wall=568.0s
+2027-01-01 13:03:17,682 | INFO | [swiglu seed=1343] EVAL step=31000 tokens=253952000 val_loss=1.71202 ppl=5.54 (171.9 ms)
+2027-01-01 13:03:22,187 | INFO | [swiglu seed=1343] step=31250/61036 tokens=256000000 train_loss=1.64997 lr=0.000539 step_ms=17.960 tok/s=456123 peakMB=2385.1 wall=572.7s
+2027-01-01 13:03:26,687 | INFO | [swiglu seed=1343] step=31500/61036 tokens=258048000 train_loss=1.65543 lr=0.000533 step_ms=17.939 tok/s=456660 peakMB=2385.1 wall=577.2s
+2027-01-01 13:03:26,861 | INFO | [swiglu seed=1343] EVAL step=31500 tokens=258048000 val_loss=1.70604 ppl=5.51 (172.2 ms)
+2027-01-01 13:03:31,389 | INFO | [swiglu seed=1343] step=31750/61036 tokens=260096000 train_loss=1.64737 lr=0.000527 step_ms=18.046 tok/s=453951 peakMB=2385.1 wall=581.9s
+2027-01-01 13:03:35,899 | INFO | [swiglu seed=1343] step=32000/61036 tokens=262144000 train_loss=1.63995 lr=0.000521 step_ms=17.977 tok/s=455686 peakMB=2385.1 wall=586.4s
+2027-01-01 13:03:36,073 | INFO | [swiglu seed=1343] EVAL step=32000 tokens=262144000 val_loss=1.70234 ppl=5.49 (172.3 ms)
+2027-01-01 13:03:40,592 | INFO | [swiglu seed=1343] step=32250/61036 tokens=264192000 train_loss=1.64436 lr=0.000515 step_ms=18.008 tok/s=454914 peakMB=2385.1 wall=591.1s
+2027-01-01 13:03:45,150 | INFO | [swiglu seed=1343] step=32500/61036 tokens=266240000 train_loss=1.64427 lr=0.00051 step_ms=18.150 tok/s=451356 peakMB=2385.1 wall=595.7s
+2027-01-01 13:03:45,324 | INFO | [swiglu seed=1343] EVAL step=32500 tokens=266240000 val_loss=1.70153 ppl=5.48 (172.6 ms)
+2027-01-01 13:03:49,872 | INFO | [swiglu seed=1343] step=32750/61036 tokens=268288000 train_loss=1.63836 lr=0.000504 step_ms=18.115 tok/s=452231 peakMB=2385.1 wall=600.4s
+2027-01-01 13:03:54,388 | INFO | [swiglu seed=1343] step=33000/61036 tokens=270336000 train_loss=1.63739 lr=0.000498 step_ms=17.994 tok/s=455253 peakMB=2385.1 wall=604.9s
+2027-01-01 13:03:54,562 | INFO | [swiglu seed=1343] EVAL step=33000 tokens=270336000 val_loss=1.69473 ppl=5.45 (172.2 ms)
+2027-01-01 13:03:59,094 | INFO | [swiglu seed=1343] step=33250/61036 tokens=272384000 train_loss=1.63469 lr=0.000492 step_ms=18.056 tok/s=453691 peakMB=2385.1 wall=609.6s
+2027-01-01 13:04:03,611 | INFO | [swiglu seed=1343] step=33500/61036 tokens=274432000 train_loss=1.63489 lr=0.000486 step_ms=18.001 tok/s=455087 peakMB=2385.1 wall=614.1s
+2027-01-01 13:04:03,785 | INFO | [swiglu seed=1343] EVAL step=33500 tokens=274432000 val_loss=1.69129 ppl=5.43 (172.4 ms)
+2027-01-01 13:04:08,346 | INFO | [swiglu seed=1343] step=33750/61036 tokens=276480000 train_loss=1.62780 lr=0.000481 step_ms=18.152 tok/s=451289 peakMB=2385.1 wall=618.9s
+2027-01-01 13:04:12,867 | INFO | [swiglu seed=1343] step=34000/61036 tokens=278528000 train_loss=1.63220 lr=0.000475 step_ms=18.006 tok/s=454964 peakMB=2385.1 wall=623.4s
+2027-01-01 13:04:13,040 | INFO | [swiglu seed=1343] EVAL step=34000 tokens=278528000 val_loss=1.69378 ppl=5.44 (171.7 ms)
+2027-01-01 13:04:17,557 | INFO | [swiglu seed=1343] step=34250/61036 tokens=280576000 train_loss=1.62924 lr=0.000469 step_ms=18.002 tok/s=455068 peakMB=2385.1 wall=628.1s
+2027-01-01 13:04:22,049 | INFO | [swiglu seed=1343] step=34500/61036 tokens=282624000 train_loss=1.62337 lr=0.000463 step_ms=17.908 tok/s=457451 peakMB=2385.1 wall=632.6s
+2027-01-01 13:04:22,222 | INFO | [swiglu seed=1343] EVAL step=34500 tokens=282624000 val_loss=1.68875 ppl=5.41 (172.1 ms)
+2027-01-01 13:04:26,712 | INFO | [swiglu seed=1343] step=34750/61036 tokens=284672000 train_loss=1.62513 lr=0.000458 step_ms=17.907 tok/s=457467 peakMB=2385.1 wall=637.2s
+2027-01-01 13:04:31,202 | INFO | [swiglu seed=1343] step=35000/61036 tokens=286720000 train_loss=1.63475 lr=0.000452 step_ms=17.904 tok/s=457544 peakMB=2385.1 wall=641.7s
+2027-01-01 13:04:31,374 | INFO | [swiglu seed=1343] EVAL step=35000 tokens=286720000 val_loss=1.68539 ppl=5.39 (171.5 ms)
+2027-01-01 13:04:35,865 | INFO | [swiglu seed=1343] step=35250/61036 tokens=288768000 train_loss=1.62059 lr=0.000446 step_ms=17.908 tok/s=457458 peakMB=2385.1 wall=646.4s
+2027-01-01 13:04:40,354 | INFO | [swiglu seed=1343] step=35500/61036 tokens=290816000 train_loss=1.62004 lr=0.000441 step_ms=17.903 tok/s=457587 peakMB=2385.1 wall=650.9s
+2027-01-01 13:04:40,528 | INFO | [swiglu seed=1343] EVAL step=35500 tokens=290816000 val_loss=1.67931 ppl=5.36 (172.6 ms)
+2027-01-01 13:04:45,023 | INFO | [swiglu seed=1343] step=35750/61036 tokens=292864000 train_loss=1.61294 lr=0.000435 step_ms=17.922 tok/s=457102 peakMB=2385.1 wall=655.5s
+2027-01-01 13:04:49,513 | INFO | [swiglu seed=1343] step=36000/61036 tokens=294912000 train_loss=1.61956 lr=0.000429 step_ms=17.906 tok/s=457512 peakMB=2385.1 wall=660.0s
+2027-01-01 13:04:49,686 | INFO | [swiglu seed=1343] EVAL step=36000 tokens=294912000 val_loss=1.67488 ppl=5.34 (172.0 ms)
+2027-01-01 13:04:54,178 | INFO | [swiglu seed=1343] step=36250/61036 tokens=296960000 train_loss=1.61498 lr=0.000424 step_ms=17.911 tok/s=457362 peakMB=2385.1 wall=664.7s
+2027-01-01 13:04:58,669 | INFO | [swiglu seed=1343] step=36500/61036 tokens=299008000 train_loss=1.61579 lr=0.000418 step_ms=17.906 tok/s=457496 peakMB=2385.1 wall=669.2s
+2027-01-01 13:04:58,842 | INFO | [swiglu seed=1343] EVAL step=36500 tokens=299008000 val_loss=1.67189 ppl=5.32 (172.0 ms)
+2027-01-01 13:05:03,335 | INFO | [swiglu seed=1343] step=36750/61036 tokens=301056000 train_loss=1.60712 lr=0.000413 step_ms=17.915 tok/s=457269 peakMB=2385.1 wall=673.9s
+2027-01-01 13:05:07,827 | INFO | [swiglu seed=1343] step=37000/61036 tokens=303104000 train_loss=1.61048 lr=0.000407 step_ms=17.910 tok/s=457400 peakMB=2385.1 wall=678.3s
+2027-01-01 13:05:08,000 | INFO | [swiglu seed=1343] EVAL step=37000 tokens=303104000 val_loss=1.66815 ppl=5.30 (172.1 ms)
+2027-01-01 13:05:12,494 | INFO | [swiglu seed=1343] step=37250/61036 tokens=305152000 train_loss=1.60252 lr=0.000401 step_ms=17.918 tok/s=457186 peakMB=2385.1 wall=683.0s
+2027-01-01 13:05:16,984 | INFO | [swiglu seed=1343] step=37500/61036 tokens=307200000 train_loss=1.60287 lr=0.000396 step_ms=17.905 tok/s=457533 peakMB=2385.1 wall=687.5s
+2027-01-01 13:05:17,158 | INFO | [swiglu seed=1343] EVAL step=37500 tokens=307200000 val_loss=1.66706 ppl=5.30 (172.4 ms)
+2027-01-01 13:05:21,647 | INFO | [swiglu seed=1343] step=37750/61036 tokens=309248000 train_loss=1.60823 lr=0.000391 step_ms=17.903 tok/s=457588 peakMB=2385.1 wall=692.2s
+2027-01-01 13:05:26,157 | INFO | [swiglu seed=1343] step=38000/61036 tokens=311296000 train_loss=1.60053 lr=0.000385 step_ms=17.976 tok/s=455710 peakMB=2385.1 wall=696.7s
+2027-01-01 13:05:26,331 | INFO | [swiglu seed=1343] EVAL step=38000 tokens=311296000 val_loss=1.66264 ppl=5.27 (172.5 ms)
+2027-01-01 13:05:30,841 | INFO | [swiglu seed=1343] step=38250/61036 tokens=313344000 train_loss=1.60041 lr=0.00038 step_ms=17.975 tok/s=455741 peakMB=2385.1 wall=701.4s
+2027-01-01 13:05:35,330 | INFO | [swiglu seed=1343] step=38500/61036 tokens=315392000 train_loss=1.60165 lr=0.000374 step_ms=17.902 tok/s=457593 peakMB=2385.1 wall=705.8s
+2027-01-01 13:05:35,503 | INFO | [swiglu seed=1343] EVAL step=38500 tokens=315392000 val_loss=1.65957 ppl=5.26 (171.8 ms)
+2027-01-01 13:05:40,013 | INFO | [swiglu seed=1343] step=38750/61036 tokens=317440000 train_loss=1.59510 lr=0.000369 step_ms=17.978 tok/s=455662 peakMB=2385.1 wall=710.5s
+2027-01-01 13:05:44,533 | INFO | [swiglu seed=1343] step=39000/61036 tokens=319488000 train_loss=1.59278 lr=0.000364 step_ms=18.008 tok/s=454905 peakMB=2385.1 wall=715.0s
+2027-01-01 13:05:44,707 | INFO | [swiglu seed=1343] EVAL step=39000 tokens=319488000 val_loss=1.65544 ppl=5.24 (172.5 ms)
+2027-01-01 13:05:49,251 | INFO | [swiglu seed=1343] step=39250/61036 tokens=321536000 train_loss=1.59279 lr=0.000358 step_ms=18.101 tok/s=452577 peakMB=2385.1 wall=719.8s
+2027-01-01 13:05:53,783 | INFO | [swiglu seed=1343] step=39500/61036 tokens=323584000 train_loss=1.59043 lr=0.000353 step_ms=18.054 tok/s=453745 peakMB=2385.1 wall=724.3s
+2027-01-01 13:05:53,956 | INFO | [swiglu seed=1343] EVAL step=39500 tokens=323584000 val_loss=1.65263 ppl=5.22 (171.6 ms)
+2027-01-01 13:05:58,480 | INFO | [swiglu seed=1343] step=39750/61036 tokens=325632000 train_loss=1.59124 lr=0.000348 step_ms=18.024 tok/s=454496 peakMB=2385.1 wall=729.0s
+2027-01-01 13:06:02,990 | INFO | [swiglu seed=1343] step=40000/61036 tokens=327680000 train_loss=1.58930 lr=0.000343 step_ms=17.976 tok/s=455730 peakMB=2385.1 wall=733.5s
+2027-01-01 13:06:03,163 | INFO | [swiglu seed=1343] EVAL step=40000 tokens=327680000 val_loss=1.64892 ppl=5.20 (171.6 ms)
+2027-01-01 13:06:07,665 | INFO | [swiglu seed=1343] step=40250/61036 tokens=329728000 train_loss=1.58413 lr=0.000337 step_ms=17.949 tok/s=456409 peakMB=2385.1 wall=738.2s
+2027-01-01 13:06:12,181 | INFO | [swiglu seed=1343] step=40500/61036 tokens=331776000 train_loss=1.58026 lr=0.000332 step_ms=17.998 tok/s=455155 peakMB=2385.1 wall=742.7s
+2027-01-01 13:06:12,354 | INFO | [swiglu seed=1343] EVAL step=40500 tokens=331776000 val_loss=1.64835 ppl=5.20 (172.1 ms)
+2027-01-01 13:06:16,848 | INFO | [swiglu seed=1343] step=40750/61036 tokens=333824000 train_loss=1.58531 lr=0.000327 step_ms=17.918 tok/s=457184 peakMB=2385.1 wall=747.4s
+2027-01-01 13:06:21,340 | INFO | [swiglu seed=1343] step=41000/61036 tokens=335872000 train_loss=1.58293 lr=0.000322 step_ms=17.908 tok/s=457458 peakMB=2385.1 wall=751.9s
+2027-01-01 13:06:21,513 | INFO | [swiglu seed=1343] EVAL step=41000 tokens=335872000 val_loss=1.64347 ppl=5.17 (171.8 ms)
+2027-01-01 13:06:26,018 | INFO | [swiglu seed=1343] step=41250/61036 tokens=337920000 train_loss=1.57722 lr=0.000317 step_ms=17.958 tok/s=456166 peakMB=2385.1 wall=756.5s
+2027-01-01 13:06:30,526 | INFO | [swiglu seed=1343] step=41500/61036 tokens=339968000 train_loss=1.57646 lr=0.000312 step_ms=17.967 tok/s=455942 peakMB=2385.1 wall=761.0s
+2027-01-01 13:06:30,699 | INFO | [swiglu seed=1343] EVAL step=41500 tokens=339968000 val_loss=1.63810 ppl=5.15 (172.5 ms)
+2027-01-01 13:06:35,192 | INFO | [swiglu seed=1343] step=41750/61036 tokens=342016000 train_loss=1.57655 lr=0.000307 step_ms=17.913 tok/s=457323 peakMB=2385.1 wall=765.7s
+2027-01-01 13:06:39,718 | INFO | [swiglu seed=1343] step=42000/61036 tokens=344064000 train_loss=1.57885 lr=0.000302 step_ms=18.034 tok/s=454254 peakMB=2385.1 wall=770.2s
+2027-01-01 13:06:39,891 | INFO | [swiglu seed=1343] EVAL step=42000 tokens=344064000 val_loss=1.63452 ppl=5.13 (171.9 ms)
+2027-01-01 13:06:44,396 | INFO | [swiglu seed=1343] step=42250/61036 tokens=346112000 train_loss=1.57288 lr=0.000297 step_ms=17.958 tok/s=456176 peakMB=2385.1 wall=774.9s
+2027-01-01 13:06:48,905 | INFO | [swiglu seed=1343] step=42500/61036 tokens=348160000 train_loss=1.57032 lr=0.000293 step_ms=17.972 tok/s=455812 peakMB=2385.1 wall=779.4s
+2027-01-01 13:06:49,079 | INFO | [swiglu seed=1343] EVAL step=42500 tokens=348160000 val_loss=1.63160 ppl=5.11 (172.1 ms)
+2027-01-01 13:06:53,588 | INFO | [swiglu seed=1343] step=42750/61036 tokens=350208000 train_loss=1.56951 lr=0.000288 step_ms=17.973 tok/s=455789 peakMB=2385.1 wall=784.1s
+2027-01-01 13:06:58,113 | INFO | [swiglu seed=1343] step=43000/61036 tokens=352256000 train_loss=1.57157 lr=0.000283 step_ms=18.029 tok/s=454379 peakMB=2385.1 wall=788.6s
+2027-01-01 13:06:58,287 | INFO | [swiglu seed=1343] EVAL step=43000 tokens=352256000 val_loss=1.62909 ppl=5.10 (172.2 ms)
+2027-01-01 13:07:02,808 | INFO | [swiglu seed=1343] step=43250/61036 tokens=354304000 train_loss=1.56110 lr=0.000278 step_ms=18.018 tok/s=454663 peakMB=2385.1 wall=793.3s
+2027-01-01 13:07:07,341 | INFO | [swiglu seed=1343] step=43500/61036 tokens=356352000 train_loss=1.56619 lr=0.000274 step_ms=18.057 tok/s=453683 peakMB=2385.1 wall=797.9s
+2027-01-01 13:07:07,514 | INFO | [swiglu seed=1343] EVAL step=43500 tokens=356352000 val_loss=1.62533 ppl=5.08 (171.9 ms)
+2027-01-01 13:07:12,029 | INFO | [swiglu seed=1343] step=43750/61036 tokens=358400000 train_loss=1.55788 lr=0.000269 step_ms=17.996 tok/s=455220 peakMB=2385.1 wall=802.5s
+2027-01-01 13:07:16,590 | INFO | [swiglu seed=1343] step=44000/61036 tokens=360448000 train_loss=1.56262 lr=0.000265 step_ms=18.158 tok/s=451152 peakMB=2385.1 wall=807.1s
+2027-01-01 13:07:16,764 | INFO | [swiglu seed=1343] EVAL step=44000 tokens=360448000 val_loss=1.62204 ppl=5.06 (172.5 ms)
+2027-01-01 13:07:21,308 | INFO | [swiglu seed=1343] step=44250/61036 tokens=362496000 train_loss=1.55643 lr=0.00026 step_ms=18.101 tok/s=452571 peakMB=2385.1 wall=811.8s
+2027-01-01 13:07:25,854 | INFO | [swiglu seed=1343] step=44500/61036 tokens=364544000 train_loss=1.55948 lr=0.000256 step_ms=18.105 tok/s=452471 peakMB=2385.1 wall=816.4s
+2027-01-01 13:07:26,028 | INFO | [swiglu seed=1343] EVAL step=44500 tokens=364544000 val_loss=1.61893 ppl=5.05 (172.3 ms)
+2027-01-01 13:07:30,565 | INFO | [swiglu seed=1343] step=44750/61036 tokens=366592000 train_loss=1.55807 lr=0.000251 step_ms=18.073 tok/s=453280 peakMB=2385.1 wall=821.1s
+2027-01-01 13:07:35,110 | INFO | [swiglu seed=1343] step=45000/61036 tokens=368640000 train_loss=1.55083 lr=0.000247 step_ms=18.103 tok/s=452526 peakMB=2385.1 wall=825.6s
+2027-01-01 13:07:35,283 | INFO | [swiglu seed=1343] EVAL step=45000 tokens=368640000 val_loss=1.61822 ppl=5.04 (171.8 ms)
+2027-01-01 13:07:39,820 | INFO | [swiglu seed=1343] step=45250/61036 tokens=370688000 train_loss=1.54925 lr=0.000243 step_ms=18.072 tok/s=453308 peakMB=2385.1 wall=830.3s
+2027-01-01 13:07:44,342 | INFO | [swiglu seed=1343] step=45500/61036 tokens=372736000 train_loss=1.55046 lr=0.000239 step_ms=18.020 tok/s=454598 peakMB=2385.1 wall=834.9s
+2027-01-01 13:07:44,515 | INFO | [swiglu seed=1343] EVAL step=45500 tokens=372736000 val_loss=1.61458 ppl=5.03 (171.7 ms)
+2027-01-01 13:07:49,034 | INFO | [swiglu seed=1343] step=45750/61036 tokens=374784000 train_loss=1.54998 lr=0.000234 step_ms=18.009 tok/s=454879 peakMB=2385.1 wall=839.6s
+2027-01-01 13:07:53,570 | INFO | [swiglu seed=1343] step=46000/61036 tokens=376832000 train_loss=1.54852 lr=0.00023 step_ms=18.068 tok/s=453403 peakMB=2385.1 wall=844.1s
+2027-01-01 13:07:53,744 | INFO | [swiglu seed=1343] EVAL step=46000 tokens=376832000 val_loss=1.61191 ppl=5.01 (172.5 ms)
+2027-01-01 13:07:58,271 | INFO | [swiglu seed=1343] step=46250/61036 tokens=378880000 train_loss=1.54558 lr=0.000226 step_ms=18.036 tok/s=454194 peakMB=2385.1 wall=848.8s
+2027-01-01 13:08:02,858 | INFO | [swiglu seed=1343] step=46500/61036 tokens=380928000 train_loss=1.54194 lr=0.000222 step_ms=18.253 tok/s=448792 peakMB=2385.1 wall=853.4s
+2027-01-01 13:08:03,032 | INFO | [swiglu seed=1343] EVAL step=46500 tokens=380928000 val_loss=1.60642 ppl=4.98 (172.6 ms)
+2027-01-01 13:08:07,573 | INFO | [swiglu seed=1343] step=46750/61036 tokens=382976000 train_loss=1.54027 lr=0.000218 step_ms=18.093 tok/s=452771 peakMB=2385.1 wall=858.1s
+2027-01-01 13:08:12,112 | INFO | [swiglu seed=1343] step=47000/61036 tokens=385024000 train_loss=1.53982 lr=0.000214 step_ms=18.087 tok/s=452911 peakMB=2385.1 wall=862.6s
+2027-01-01 13:08:12,286 | INFO | [swiglu seed=1343] EVAL step=47000 tokens=385024000 val_loss=1.60345 ppl=4.97 (172.0 ms)
+2027-01-01 13:08:16,835 | INFO | [swiglu seed=1343] step=47250/61036 tokens=387072000 train_loss=1.53772 lr=0.00021 step_ms=18.125 tok/s=451971 peakMB=2385.1 wall=867.4s
+2027-01-01 13:08:21,358 | INFO | [swiglu seed=1343] step=47500/61036 tokens=389120000 train_loss=1.53608 lr=0.000207 step_ms=18.021 tok/s=454572 peakMB=2385.1 wall=871.9s
+2027-01-01 13:08:21,532 | INFO | [swiglu seed=1343] EVAL step=47500 tokens=389120000 val_loss=1.60080 ppl=4.96 (172.2 ms)
+2027-01-01 13:08:26,046 | INFO | [swiglu seed=1343] step=47750/61036 tokens=391168000 train_loss=1.53317 lr=0.000203 step_ms=17.992 tok/s=455311 peakMB=2385.1 wall=876.6s
+2027-01-01 13:08:30,544 | INFO | [swiglu seed=1343] step=48000/61036 tokens=393216000 train_loss=1.53540 lr=0.000199 step_ms=17.930 tok/s=456889 peakMB=2385.1 wall=881.1s
+2027-01-01 13:08:30,717 | INFO | [swiglu seed=1343] EVAL step=48000 tokens=393216000 val_loss=1.59786 ppl=4.94 (172.1 ms)
+2027-01-01 13:08:35,225 | INFO | [swiglu seed=1343] step=48250/61036 tokens=395264000 train_loss=1.53687 lr=0.000195 step_ms=17.974 tok/s=455767 peakMB=2385.1 wall=885.7s
+2027-01-01 13:08:39,728 | INFO | [swiglu seed=1343] step=48500/61036 tokens=397312000 train_loss=1.53473 lr=0.000192 step_ms=17.951 tok/s=456341 peakMB=2385.1 wall=890.2s
+2027-01-01 13:08:39,901 | INFO | [swiglu seed=1343] EVAL step=48500 tokens=397312000 val_loss=1.59497 ppl=4.93 (172.1 ms)
+2027-01-01 13:08:44,396 | INFO | [swiglu seed=1343] step=48750/61036 tokens=399360000 train_loss=1.52916 lr=0.000188 step_ms=17.923 tok/s=457073 peakMB=2385.1 wall=894.9s
+2027-01-01 13:08:48,886 | INFO | [swiglu seed=1343] step=49000/61036 tokens=401408000 train_loss=1.52560 lr=0.000185 step_ms=17.905 tok/s=457534 peakMB=2385.1 wall=899.4s
+2027-01-01 13:08:49,060 | INFO | [swiglu seed=1343] EVAL step=49000 tokens=401408000 val_loss=1.59182 ppl=4.91 (172.4 ms)
+2027-01-01 13:08:53,552 | INFO | [swiglu seed=1343] step=49250/61036 tokens=403456000 train_loss=1.52426 lr=0.000182 step_ms=17.915 tok/s=457269 peakMB=2385.1 wall=904.1s
+2027-01-01 13:08:58,042 | INFO | [swiglu seed=1343] step=49500/61036 tokens=405504000 train_loss=1.52361 lr=0.000178 step_ms=17.904 tok/s=457548 peakMB=2385.1 wall=908.6s
+2027-01-01 13:08:58,215 | INFO | [swiglu seed=1343] EVAL step=49500 tokens=405504000 val_loss=1.58975 ppl=4.90 (172.4 ms)
+2027-01-01 13:09:02,706 | INFO | [swiglu seed=1343] step=49750/61036 tokens=407552000 train_loss=1.52548 lr=0.000175 step_ms=17.908 tok/s=457456 peakMB=2385.1 wall=913.2s
+2027-01-01 13:09:07,199 | INFO | [swiglu seed=1343] step=50000/61036 tokens=409600000 train_loss=1.52274 lr=0.000172 step_ms=17.915 tok/s=457264 peakMB=2385.1 wall=917.7s
+2027-01-01 13:09:07,372 | INFO | [swiglu seed=1343] EVAL step=50000 tokens=409600000 val_loss=1.58700 ppl=4.89 (172.1 ms)
+2027-01-01 13:09:11,881 | INFO | [swiglu seed=1343] step=50250/61036 tokens=411648000 train_loss=1.52367 lr=0.000169 step_ms=17.974 tok/s=455764 peakMB=2385.1 wall=922.4s
+2027-01-01 13:09:16,376 | INFO | [swiglu seed=1343] step=50500/61036 tokens=413696000 train_loss=1.52275 lr=0.000166 step_ms=17.921 tok/s=457105 peakMB=2385.1 wall=926.9s
+2027-01-01 13:09:16,549 | INFO | [swiglu seed=1343] EVAL step=50500 tokens=413696000 val_loss=1.58438 ppl=4.88 (172.0 ms)
+2027-01-01 13:09:21,072 | INFO | [swiglu seed=1343] step=50750/61036 tokens=415744000 train_loss=1.51922 lr=0.000163 step_ms=18.021 tok/s=454587 peakMB=2385.1 wall=931.6s
+2027-01-01 13:09:25,594 | INFO | [swiglu seed=1343] step=51000/61036 tokens=417792000 train_loss=1.51929 lr=0.00016 step_ms=18.012 tok/s=454806 peakMB=2385.1 wall=936.1s
+2027-01-01 13:09:25,768 | INFO | [swiglu seed=1343] EVAL step=51000 tokens=417792000 val_loss=1.58272 ppl=4.87 (172.2 ms)
+2027-01-01 13:09:30,332 | INFO | [swiglu seed=1343] step=51250/61036 tokens=419840000 train_loss=1.51655 lr=0.000157 step_ms=18.160 tok/s=451113 peakMB=2385.1 wall=940.8s
+2027-01-01 13:09:34,856 | INFO | [swiglu seed=1343] step=51500/61036 tokens=421888000 train_loss=1.51377 lr=0.000154 step_ms=18.028 tok/s=454407 peakMB=2385.1 wall=945.4s
+2027-01-01 13:09:35,029 | INFO | [swiglu seed=1343] EVAL step=51500 tokens=421888000 val_loss=1.58084 ppl=4.86 (172.1 ms)
+2027-01-01 13:09:39,555 | INFO | [swiglu seed=1343] step=51750/61036 tokens=423936000 train_loss=1.51383 lr=0.000151 step_ms=18.040 tok/s=454095 peakMB=2385.1 wall=950.1s
+2027-01-01 13:09:44,078 | INFO | [swiglu seed=1343] step=52000/61036 tokens=425984000 train_loss=1.50663 lr=0.000149 step_ms=18.028 tok/s=454402 peakMB=2385.1 wall=954.6s
+2027-01-01 13:09:44,252 | INFO | [swiglu seed=1343] EVAL step=52000 tokens=425984000 val_loss=1.57859 ppl=4.85 (172.5 ms)
+2027-01-01 13:09:48,767 | INFO | [swiglu seed=1343] step=52250/61036 tokens=428032000 train_loss=1.51896 lr=0.000146 step_ms=17.997 tok/s=455195 peakMB=2385.1 wall=959.3s
+2027-01-01 13:09:53,288 | INFO | [swiglu seed=1343] step=52500/61036 tokens=430080000 train_loss=1.50907 lr=0.000143 step_ms=18.021 tok/s=454568 peakMB=2385.1 wall=963.8s
+2027-01-01 13:09:53,462 | INFO | [swiglu seed=1343] EVAL step=52500 tokens=430080000 val_loss=1.57540 ppl=4.83 (172.8 ms)
+2027-01-01 13:09:58,012 | INFO | [swiglu seed=1343] step=52750/61036 tokens=432128000 train_loss=1.50878 lr=0.000141 step_ms=18.127 tok/s=451923 peakMB=2385.1 wall=968.5s
+2027-01-01 13:10:02,530 | INFO | [swiglu seed=1343] step=53000/61036 tokens=434176000 train_loss=1.49946 lr=0.000139 step_ms=18.006 tok/s=454961 peakMB=2385.1 wall=973.0s
+2027-01-01 13:10:02,704 | INFO | [swiglu seed=1343] EVAL step=53000 tokens=434176000 val_loss=1.57273 ppl=4.82 (173.0 ms)
+2027-01-01 13:10:07,219 | INFO | [swiglu seed=1343] step=53250/61036 tokens=436224000 train_loss=1.50569 lr=0.000136 step_ms=17.993 tok/s=455285 peakMB=2385.1 wall=977.7s
+2027-01-01 13:10:11,723 | INFO | [swiglu seed=1343] step=53500/61036 tokens=438272000 train_loss=1.51227 lr=0.000134 step_ms=17.954 tok/s=456276 peakMB=2385.1 wall=982.2s
+2027-01-01 13:10:11,897 | INFO | [swiglu seed=1343] EVAL step=53500 tokens=438272000 val_loss=1.56991 ppl=4.81 (172.7 ms)
+2027-01-01 13:10:16,412 | INFO | [swiglu seed=1343] step=53750/61036 tokens=440320000 train_loss=1.50754 lr=0.000132 step_ms=17.998 tok/s=455163 peakMB=2385.1 wall=986.9s
+2027-01-01 13:10:20,902 | INFO | [swiglu seed=1343] step=54000/61036 tokens=442368000 train_loss=1.49970 lr=0.00013 step_ms=17.903 tok/s=457572 peakMB=2385.1 wall=991.4s
+2027-01-01 13:10:21,075 | INFO | [swiglu seed=1343] EVAL step=54000 tokens=442368000 val_loss=1.56842 ppl=4.80 (172.3 ms)
+2027-01-01 13:10:25,585 | INFO | [swiglu seed=1343] step=54250/61036 tokens=444416000 train_loss=1.49849 lr=0.000128 step_ms=17.976 tok/s=455730 peakMB=2385.1 wall=996.1s
+2027-01-01 13:10:30,080 | INFO | [swiglu seed=1343] step=54500/61036 tokens=446464000 train_loss=1.50111 lr=0.000126 step_ms=17.927 tok/s=456975 peakMB=2385.1 wall=1000.6s
+2027-01-01 13:10:30,254 | INFO | [swiglu seed=1343] EVAL step=54500 tokens=446464000 val_loss=1.56593 ppl=4.79 (172.6 ms)
+2027-01-01 13:10:34,747 | INFO | [swiglu seed=1343] step=54750/61036 tokens=448512000 train_loss=1.49912 lr=0.000124 step_ms=17.918 tok/s=457192 peakMB=2385.1 wall=1005.3s
+2027-01-01 13:10:39,242 | INFO | [swiglu seed=1343] step=55000/61036 tokens=450560000 train_loss=1.50070 lr=0.000122 step_ms=17.910 tok/s=457387 peakMB=2385.1 wall=1009.8s
+2027-01-01 13:10:39,416 | INFO | [swiglu seed=1343] EVAL step=55000 tokens=450560000 val_loss=1.56427 ppl=4.78 (172.7 ms)
+2027-01-01 13:10:43,968 | INFO | [swiglu seed=1343] step=55250/61036 tokens=452608000 train_loss=1.50607 lr=0.00012 step_ms=18.134 tok/s=451739 peakMB=2385.1 wall=1014.5s
+2027-01-01 13:10:48,564 | INFO | [swiglu seed=1343] step=55500/61036 tokens=454656000 train_loss=1.49272 lr=0.000118 step_ms=18.301 tok/s=447630 peakMB=2385.1 wall=1019.1s
+2027-01-01 13:10:48,738 | INFO | [swiglu seed=1343] EVAL step=55500 tokens=454656000 val_loss=1.56237 ppl=4.77 (172.4 ms)
+2027-01-01 13:10:53,263 | INFO | [swiglu seed=1343] step=55750/61036 tokens=456704000 train_loss=1.49611 lr=0.000117 step_ms=18.035 tok/s=454226 peakMB=2385.1 wall=1023.8s
+2027-01-01 13:10:57,775 | INFO | [swiglu seed=1343] step=56000/61036 tokens=458752000 train_loss=1.49804 lr=0.000115 step_ms=17.987 tok/s=455451 peakMB=2385.1 wall=1028.3s
+2027-01-01 13:10:57,949 | INFO | [swiglu seed=1343] EVAL step=56000 tokens=458752000 val_loss=1.55894 ppl=4.75 (172.2 ms)
+2027-01-01 13:11:02,463 | INFO | [swiglu seed=1343] step=56250/61036 tokens=460800000 train_loss=1.49088 lr=0.000114 step_ms=17.993 tok/s=455278 peakMB=2385.1 wall=1033.0s
+2027-01-01 13:11:06,979 | INFO | [swiglu seed=1343] step=56500/61036 tokens=462848000 train_loss=1.48994 lr=0.000112 step_ms=17.999 tok/s=455127 peakMB=2385.1 wall=1037.5s
+2027-01-01 13:11:07,152 | INFO | [swiglu seed=1343] EVAL step=56500 tokens=462848000 val_loss=1.55888 ppl=4.75 (172.2 ms)
+2027-01-01 13:11:11,698 | INFO | [swiglu seed=1343] step=56750/61036 tokens=464896000 train_loss=1.49842 lr=0.000111 step_ms=18.113 tok/s=452282 peakMB=2385.1 wall=1042.2s
+2027-01-01 13:11:16,212 | INFO | [swiglu seed=1343] step=57000/61036 tokens=466944000 train_loss=1.48904 lr=0.00011 step_ms=17.991 tok/s=455339 peakMB=2385.1 wall=1046.7s
+2027-01-01 13:11:16,386 | INFO | [swiglu seed=1343] EVAL step=57000 tokens=466944000 val_loss=1.55689 ppl=4.74 (172.5 ms)
+2027-01-01 13:11:20,905 | INFO | [swiglu seed=1343] step=57250/61036 tokens=468992000 train_loss=1.48725 lr=0.000109 step_ms=18.014 tok/s=454766 peakMB=2385.1 wall=1051.4s
+2027-01-01 13:11:25,415 | INFO | [swiglu seed=1343] step=57500/61036 tokens=471040000 train_loss=1.48698 lr=0.000108 step_ms=17.978 tok/s=455671 peakMB=2385.1 wall=1055.9s
+2027-01-01 13:11:25,589 | INFO | [swiglu seed=1343] EVAL step=57500 tokens=471040000 val_loss=1.55671 ppl=4.74 (172.5 ms)
+2027-01-01 13:11:30,096 | INFO | [swiglu seed=1343] step=57750/61036 tokens=473088000 train_loss=1.49455 lr=0.000107 step_ms=17.966 tok/s=455981 peakMB=2385.1 wall=1060.6s
+2027-01-01 13:11:34,606 | INFO | [swiglu seed=1343] step=58000/61036 tokens=475136000 train_loss=1.49570 lr=0.000106 step_ms=17.978 tok/s=455664 peakMB=2385.1 wall=1065.1s
+2027-01-01 13:11:34,779 | INFO | [swiglu seed=1343] EVAL step=58000 tokens=475136000 val_loss=1.55542 ppl=4.74 (172.3 ms)
+2027-01-01 13:11:39,289 | INFO | [swiglu seed=1343] step=58250/61036 tokens=477184000 train_loss=1.48761 lr=0.000105 step_ms=17.979 tok/s=455638 peakMB=2385.1 wall=1069.8s
+2027-01-01 13:11:43,812 | INFO | [swiglu seed=1343] step=58500/61036 tokens=479232000 train_loss=1.49014 lr=0.000104 step_ms=18.025 tok/s=454482 peakMB=2385.1 wall=1074.3s
+2027-01-01 13:11:43,985 | INFO | [swiglu seed=1343] EVAL step=58500 tokens=479232000 val_loss=1.55378 ppl=4.73 (172.2 ms)
+2027-01-01 13:11:48,486 | INFO | [swiglu seed=1343] step=58750/61036 tokens=481280000 train_loss=1.49401 lr=0.000103 step_ms=17.944 tok/s=456536 peakMB=2385.1 wall=1079.0s
+2027-01-01 13:11:52,988 | INFO | [swiglu seed=1343] step=59000/61036 tokens=483328000 train_loss=1.48672 lr=0.000103 step_ms=17.947 tok/s=456450 peakMB=2385.1 wall=1083.5s
+2027-01-01 13:11:53,162 | INFO | [swiglu seed=1343] EVAL step=59000 tokens=483328000 val_loss=1.55282 ppl=4.72 (172.4 ms)
+2027-01-01 13:11:57,686 | INFO | [swiglu seed=1343] step=59250/61036 tokens=485376000 train_loss=1.48512 lr=0.000102 step_ms=18.029 tok/s=454369 peakMB=2385.1 wall=1088.2s
+2027-01-01 13:12:02,190 | INFO | [swiglu seed=1343] step=59500/61036 tokens=487424000 train_loss=1.48508 lr=0.000101 step_ms=17.956 tok/s=456229 peakMB=2385.1 wall=1092.7s
+2027-01-01 13:12:02,364 | INFO | [swiglu seed=1343] EVAL step=59500 tokens=487424000 val_loss=1.55261 ppl=4.72 (172.6 ms)
+2027-01-01 13:12:06,863 | INFO | [swiglu seed=1343] step=59750/61036 tokens=489472000 train_loss=1.48185 lr=0.000101 step_ms=17.940 tok/s=456633 peakMB=2385.1 wall=1097.4s
+2027-01-01 13:12:11,374 | INFO | [swiglu seed=1343] step=60000/61036 tokens=491520000 train_loss=1.48398 lr=0.000101 step_ms=17.981 tok/s=455585 peakMB=2385.1 wall=1101.9s
+2027-01-01 13:12:11,548 | INFO | [swiglu seed=1343] EVAL step=60000 tokens=491520000 val_loss=1.55277 ppl=4.72 (172.7 ms)
+2027-01-01 13:12:16,060 | INFO | [swiglu seed=1343] step=60250/61036 tokens=493568000 train_loss=1.48324 lr=0.0001 step_ms=17.985 tok/s=455485 peakMB=2385.1 wall=1106.6s
+2027-01-01 13:12:20,553 | INFO | [swiglu seed=1343] step=60500/61036 tokens=495616000 train_loss=1.48023 lr=0.0001 step_ms=17.918 tok/s=457204 peakMB=2385.1 wall=1111.1s
+2027-01-01 13:12:20,727 | INFO | [swiglu seed=1343] EVAL step=60500 tokens=495616000 val_loss=1.55353 ppl=4.73 (172.2 ms)
+2027-01-01 13:12:25,242 | INFO | [swiglu seed=1343] step=60750/61036 tokens=497664000 train_loss=1.48019 lr=0.0001 step_ms=17.998 tok/s=455155 peakMB=2385.1 wall=1115.8s
+2027-01-01 13:12:29,751 | INFO | [swiglu seed=1343] step=61000/61036 tokens=499712000 train_loss=1.48600 lr=0.0001 step_ms=17.972 tok/s=455813 peakMB=2385.1 wall=1120.3s
+2027-01-01 13:12:29,924 | INFO | [swiglu seed=1343] EVAL step=61000 tokens=499712000 val_loss=1.55306 ppl=4.73 (172.5 ms)
+2027-01-01 13:12:30,578 | INFO | [swiglu seed=1343] step=61036/61036 tokens=500006912 train_loss=1.48966 lr=0.0001 step_ms=18.072 tok/s=453293 peakMB=2385.1 wall=1121.1s
+2027-01-01 13:12:30,752 | INFO | [swiglu seed=1343] EVAL step=61036 tokens=500006912 val_loss=1.55255 ppl=4.72 (172.6 ms)
+2027-01-01 13:12:30,757 | INFO | [swiglu seed=1343] DONE final_val_loss=1.55255 tokens/s(wall)=445929 peakMB=2385.1 wall=1121.3s
+2027-01-01 13:12:30,757 | INFO | [swiglu seed=1343] Crunch final params: []

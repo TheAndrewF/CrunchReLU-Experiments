@@ -1,0 +1,208 @@
+{
+  "finished": "2027-01-01T13:12:30.937039",
+  "experiment_dir": "/results/fused/20270101_115732_llm_500m_21m_4seed_modal_linux_swiglu",
+  "run_config": {
+    "args": {
+      "activations": [
+        "swiglu"
+      ],
+      "seeds": [
+        1340,
+        1341,
+        1342,
+        1343
+      ],
+      "run_label": "llm_500m_21m_4seed_modal_linux_swiglu",
+      "data_dir": "/data/tinystories_bpe8k_500m",
+      "results_dir": "/results/fused",
+      "max_tokens": 500000000,
+      "batch_size": 32,
+      "block_size": 256,
+      "n_layer": 10,
+      "n_head": 6,
+      "n_embd": 384,
+      "d_ff": 1536,
+      "lr": 0.001,
+      "min_lr_ratio": 0.1,
+      "warmup_steps": 500,
+      "weight_decay": 0.1,
+      "beta1": 0.9,
+      "beta2": 0.95,
+      "grad_clip": 1.0,
+      "eval_interval": 500,
+      "eval_batches": 32,
+      "val_batch_size": 32,
+      "log_interval": 250,
+      "crunch_init_a": null,
+      "crunch_init_b": null,
+      "amp_dtype": "bfloat16",
+      "compile": false,
+      "no_cuda_kernel": false,
+      "no_match_parameters": false,
+      "dry_run": false
+    },
+    "data_manifest": {
+      "created_utc": "2026-12-30T19:13:06.953459+00:00",
+      "dataset": "roneneldan/TinyStories",
+      "splits": {
+        "train": "train",
+        "validation": "validation"
+      },
+      "seed": 1337,
+      "streaming_shuffle": true,
+      "shuffle_buffer_size": 10000,
+      "tokenizer": {
+        "type": "byte-level BPE (tokenizers BPE + ByteLevel)",
+        "vocab_size": 8192,
+        "eos_token": "<|endoftext|>",
+        "eos_id": 0,
+        "training_stories": 20000,
+        "file": "tokenizer.json",
+        "sha256": "60f122523e3c8c92275a5c452fc805af15c9b099e8bee61dbce2d387a5ae3bcf"
+      },
+      "train": {
+        "file": "train.bin",
+        "dtype": "uint16",
+        "tokens": 467079077,
+        "stories": 2119489,
+        "sha256": "3f827ccf4b1248f4e2ea45e1e79c3fdd20223385e83177b4b7c28f16c8425888"
+      },
+      "validation": {
+        "file": "val.bin",
+        "dtype": "uint16",
+        "tokens": 2000000,
+        "stories": 10240,
+        "sha256": "ce2336e21a83032052b4773d584fcbd6e5b752f89dc3d9038f95019bf7afa52a"
+      }
+    },
+    "environment": {
+      "python": "3.12.16",
+      "torch": "2.12.0.dev20260408+cu128",
+      "cuda_available": true,
+      "cuda": "12.8",
+      "platform": "linux",
+      "triton": "3.7.0",
+      "gpu": "NVIDIA L40S",
+      "vram_gb": 44.44,
+      "compute_capability": [
+        8,
+        9
+      ]
+    },
+    "created": "2027-01-01T11:57:32.400550"
+  },
+  "runs": [
+    {
+      "subdir": "swiglu_seed1340",
+      "status": "completed",
+      "activation": "swiglu",
+      "seed": 1340,
+      "summary_path": "/results/fused/20270101_115732_llm_500m_21m_4seed_modal_linux_swiglu/swiglu_seed1340/summary.json",
+      "final_val_loss": 1.5500739589333534,
+      "training": {
+        "steps": 61036,
+        "tokens_requested": 500000000,
+        "tokens_seen": 500006912,
+        "total_wall_s": 1124.516070425,
+        "wall_tokens_per_sec": 444641.85541699483,
+        "peak_mem_allocated_mb": 2385.07958984375,
+        "peak_mem_reserved_mb": 2832.0,
+        "final_train_loss_interval": 1.4958522684044309,
+        "final_grad_norm_interval": 1.0069615244865417
+      },
+      "parameter_counts": {
+        "raw": 20946816,
+        "activation": 0,
+        "param_match_dummy": 20,
+        "total": 20946836,
+        "trainable": 20946836,
+        "matched_target": 20946836
+      },
+      "crunch_final_params": []
+    },
+    {
+      "subdir": "swiglu_seed1341",
+      "status": "completed",
+      "activation": "swiglu",
+      "seed": 1341,
+      "summary_path": "/results/fused/20270101_115732_llm_500m_21m_4seed_modal_linux_swiglu/swiglu_seed1341/summary.json",
+      "final_val_loss": 1.5509363301098347,
+      "training": {
+        "steps": 61036,
+        "tokens_requested": 500000000,
+        "tokens_seen": 500006912,
+        "total_wall_s": 1124.5962688220002,
+        "wall_tokens_per_sec": 444610.1466473392,
+        "peak_mem_allocated_mb": 2385.07958984375,
+        "peak_mem_reserved_mb": 2832.0,
+        "final_train_loss_interval": 1.4807683957947626,
+        "final_grad_norm_interval": 1.0274493942658107
+      },
+      "parameter_counts": {
+        "raw": 20946816,
+        "activation": 0,
+        "param_match_dummy": 20,
+        "total": 20946836,
+        "trainable": 20946836,
+        "matched_target": 20946836
+      },
+      "crunch_final_params": []
+    },
+    {
+      "subdir": "swiglu_seed1342",
+      "status": "completed",
+      "activation": "swiglu",
+      "seed": 1342,
+      "summary_path": "/results/fused/20270101_115732_llm_500m_21m_4seed_modal_linux_swiglu/swiglu_seed1342/summary.json",
+      "final_val_loss": 1.5427307337522507,
+      "training": {
+        "steps": 61036,
+        "tokens_requested": 500000000,
+        "tokens_seen": 500006912,
+        "total_wall_s": 1123.1015179800002,
+        "wall_tokens_per_sec": 445201.88424222573,
+        "peak_mem_allocated_mb": 2385.07958984375,
+        "peak_mem_reserved_mb": 2832.0,
+        "final_train_loss_interval": 1.4735726118087769,
+        "final_grad_norm_interval": 1.02181572218736
+      },
+      "parameter_counts": {
+        "raw": 20946816,
+        "activation": 0,
+        "param_match_dummy": 20,
+        "total": 20946836,
+        "trainable": 20946836,
+        "matched_target": 20946836
+      },
+      "crunch_final_params": []
+    },
+    {
+      "subdir": "swiglu_seed1343",
+      "status": "completed",
+      "activation": "swiglu",
+      "seed": 1343,
+      "summary_path": "/results/fused/20270101_115732_llm_500m_21m_4seed_modal_linux_swiglu/swiglu_seed1343/summary.json",
+      "final_val_loss": 1.5525498613715172,
+      "training": {
+        "steps": 61036,
+        "tokens_requested": 500000000,
+        "tokens_seen": 500006912,
+        "total_wall_s": 1121.2691707120002,
+        "wall_tokens_per_sec": 445929.4209279812,
+        "peak_mem_allocated_mb": 2385.07958984375,
+        "peak_mem_reserved_mb": 2832.0,
+        "final_train_loss_interval": 1.4896623922718897,
+        "final_grad_norm_interval": 1.0034465392430623
+      },
+      "parameter_counts": {
+        "raw": 20946816,
+        "activation": 0,
+        "param_match_dummy": 20,
+        "total": 20946836,
+        "trainable": 20946836,
+        "matched_target": 20946836
+      },
+      "crunch_final_params": []
+    }
+  ]
+}
